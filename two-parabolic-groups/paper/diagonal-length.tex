@@ -1,0 +1,231 @@
+\subsection{Linear length bounds for diagonal entries}
+
+Write \(N=|n|\ge3\), \(M=|n-1|>2\) and \(q=\pm M^2/N^2\)
+for an integer \(n\). Thus the two choices of sign of \(n\)
+allow both \(M=N-1\) and \(M=N+1\). We count syllables in
+\(A=L(q)\) and \(B=U(1)\). We may assume \(q>0\) throughout
+the constructions, as replacing \(A\) by its inverse handles
+the other sign.
+
+\begin{lemma}[Successive translations]\label{ar:successive}
+For every \(i\ge1\), the translation \(X_i=U(n^{-i})\)
+has a representative with at most \(L_i\) syllables. The bounds
+\(L_i\) are given by the following table for \(l\ge0\), omitting
+the column \(4l\) when \(l=0\).
+\[
+\begin{array}{c|cccc}
+ i & 4l & 4l+1 & 4l+2 & 4l+3\\ \hline
+ n\text{ odd}  & 8l+3 & 8l+7 & 8l+11 & 8l+15\\
+ n\text{ even} & 14l-1 & 14l+9 & 14l+13 & 14l+23
+\end{array}
+\]
+The representative can be written as an alternating product
+starting and ending in \(A\), with at most \(L_i\) factors if
+zero exponents are allowed as placeholders.
+\end{lemma}
+
+\begin{proof}
+The square identities in Theorem~\ref{ar:smilga-families}
+give \(X_1\) in seven factors for odd \(n\). For even \(n\)
+square the five-factor word for \(U(1/(2n))\), joining two
+adjacent powers of \(A\) to obtain nine factors.
+
+We use Proposition~\ref{ar:columns} with rational parameters,
+writing \(B^z=U(z)\) during the calculation. Its identity
+holds over \(\Q\) by the same multiplication. In each substitution
+below \(j=-n^{-i}\), so \(B^{-j}=X_i\) appears just once.
+Every other fractional translation will be \(X_1\).
+
+\smallskip
+\noindent\emph{Increasing the index by one.}
+For \(i\ge1\) set \(u=(n+1)/2\) and
+\[
+ b=
+ \begin{cases}
+  -1 & i\text{ odd},\\
+  -n & i\text{ even and }n\text{ odd},\\
+  -1/n & i\text{ even and }n\text{ even},
+ \end{cases}
+ \qquad K=\frac{n^{i+2}+n/b}{n^2-1}.
+\]
+The numerator is respectively \(n(n^{i+1}-1)\),
+\(n^{i+2}-1\) or \(n^2(n^i-1)\).
+Thus \(K\) is a nonzero integer. If \(n\) is even, so is
+\(K\), and in every case \(Ku\in\Z\). Take
+\[
+ (a,b,c,d,e,f)=(-Ku,b,Kn,-K,nb,Ku).
+\]
+The equalities \(a+c=d+f\) and \(abc=def\) follow from
+\(2u=n+1\) and \(e=nb\). Also \(a\ne d\) and
+\[
+  \frac1{jd}-\frac1{ja}-\frac1{ab}-\frac1{bc}
+   =\frac{n-1}{K(n+1)}
+       \left(n^i+\frac1{nb}\right)
+   =\frac{(n-1)^2}{n^2}.
+\]
+Since \(ad/(cf)=1/n\), formula~\eqref{ar:column-shift} reads
+\begin{equation}\label{ar:step-shift}
+ X_{i+1}=A^{-Kn} B^{-b} A^{Ku}\,X_i\, A^{-K} B^{nb} A^{Ku}.
+\end{equation}
+Joining the end powers of \(A\) in \(X_i\) to their neighbors
+adds at most four factors to its count when \(b\) is integral.
+If \(b=-1/n\), insert the nine-factor word for \(X_1\) in
+place of \(B^{-b}\) and again join adjacent powers of \(A\).
+This adds at most \(4-1+9-2=10\) factors to the count for \(X_i\).
+
+\smallskip
+\noindent\emph{Increasing the index by three.}
+When \(i\equiv1\bmod4\), put \(R=n^2+n+1\) and
+\(H=(n^{i+3}-1)/(n^4-1)\), a nonzero integer. Take
+\[
+\begin{aligned}
+ a&=H(n+1), & b&=nR, & c&=-Hn(n^2+1),\\
+ d&=H(n^2+1), & e&=R, & f&=-Hn^2(n+1).
+\end{aligned}
+\]
+Now \(a+c=d+f=H(1-n^3)\), \(abc=def\), \(a\ne d\), and
+\[
+  \frac1{jd}-\frac1{ja}-\frac1{ab}-\frac1{bc}
+  =\frac{(n-1)(n^{i+3}-1)}{Hn^2(n+1)(n^2+1)}
+  =q.
+\]
+Here \(ad/(cf)=1/n^3\). Thus
+\(X_{i+3}=A^{-c}B^{-b}A^{-a}X_i A^d B^e A^f\),
+adding at most four factors. Zero powers may be retained during
+the count and removed in the final reduction.
+
+From \(4l+1\) use the three-index increase to reach \(4l+4\)
+and then a single increase to reach \(4l+5\). The total increase
+is at most eight for odd \(n\) and fourteen for even \(n\).
+The intermediate bounds at \(4l+2,4l+3\) use one and two
+single increases from \(4l+1\), respectively.
+\end{proof}
+
+\begin{theorem}[Reciprocal diagonal entries]\label{ar:diagonal-cost}
+Let \(k\) be a positive integer. A diagonal entry of the form
+\(\pm N^{-k}\) occurs in \(\Gamma_q\) if and only if \(M\mid k\).
+When it occurs it equals \(n^{-k}\). For \(M\mid k\) write \(c_k\) for the
+minimum number of syllables of a word with this entry, and
+\(d_k\) for the minimum for the matrix \(D(n^k)\). Then
+\[
+  2\lceil k/2\rceil\le c_k\le L_{k-2}-1,\qquad
+  2\lceil k/2\rceil+2\le d_k\le L_{k-2}+1 .
+\]
+Both minima grow linearly in \(k\), uniformly in the parameter.
+In particular \(d_M\le2M+4\) for odd \(n\),
+and \(d_M\le(7M+13)/2\) for even \(n\).
+\end{theorem}
+
+\begin{proof}
+Reduction modulo \(M^2\) makes both diagonal entries one. Since
+\(n\equiv1\bmod M\) and \(M>2\), the sign is fixed as stated.
+Now \(n^k\equiv1+k(n-1)\bmod M^2\) forces \(M\mid k\).
+The degree bound of Proposition~\ref{ar:separation} gives
+\(k\le2\lfloor c_k/2\rfloor\). Indeed the denominator of a
+polynomial of degree \(l\) in \(q\) divides \(N^{2l}\).
+
+For the stronger lower bound on \(d_k\), consider a reduced
+representative of \(\operatorname{diag}(n^k,n^{-k})\).
+If the end generators coincide, strip both end powers. This
+keeps the bottom right entry, since the matrix is diagonal.
+The same entry is preserved if the first generator is \(B\)
+and the last is \(A\). In either case the preceding bound applies
+after stripping two syllables.
+The remaining case has the form
+\(A^{a_1} B^{b_1}\cdots A^{a_l} B^{b_l}\).
+Its upper right entry is a polynomial of degree \(l-1\)
+vanishing at \(q\), with leading coefficient
+\(b_1a_2b_2\cdots a_lb_l\), by direct multiplication.
+The case \(l=1\) is impossible. The rational root theorem forces
+\(N^2\) to divide this coefficient. Thus it also divides the
+leading coefficient \(a_1b_1\cdots a_lb_l\) of the bottom right
+polynomial of degree \(l\). Its value has denominator dividing
+\(N^{2l-2}\), so \(2l\ge 2\lceil k/2\rceil+2\).
+
+For the upper bounds take \(M\mid k\) and \(q>0\). Set
+\[
+            v=n^k,\qquad a=\frac{1-v}{M^2}\in\Z.
+\]
+Since \(k\ge M\ge3\), the preceding lemma applies and
+\begin{equation}\label{ar:exact-diagonal}
+          D(v)=B^{-n^2} A^a X_{k-2} A^{-av}.
+\end{equation}
+Indeed \(A^aX_{k-2}\) has bottom right entry \(1/v\) and upper
+right entry \(n^2/v\). The outer powers cancel the two
+off-diagonal entries. Combining the end powers of \(A\) in
+the lemma gives at most \(L_{k-2}+1\) factors. For the entry
+alone delete the initial \(B\) power and final \(A\) power.
+\end{proof}
+
+\begin{corollary}[Prime powers]\label{ar:prime-powers}
+If \(N=p^h\) is a prime power, except when \(N=4,\ M=3\),
+the least \(j>0\) with \(p^j\equiv\pm1\bmod M^2\) is \(hM\).
+Every diagonal entry \(\pm1/a\) with \(a>1\) integral is
+therefore covered by Theorem~\ref{ar:diagonal-cost}.
+In particular, the minimum syllable count for such an entry is
+at least \(2\lceil M/2\rceil\) and at most \(L_{M-2}-1\).
+\end{corollary}
+
+\begin{proof}
+Every such \(a\) is a power of \(p\). Modulo \(M\) the least
+positive exponent giving a sign is \(h\), since
+\(p^i+1<M\) for \(1\le i<h\) outside the stated exception.
+Thus \(p^j\equiv\pm1\bmod M^2\) implies \(h\mid j\).
+Writing \(j=hk\) now gives \(M\mid k\) by the same binomial
+expansion as above, and \(k=M\) works.
+In the exceptional case the least exponent giving a sign modulo
+\(9\) is \(3\), and at \(q=9/16\) one has
+\[
+                 B^{-8}A^2 B^{-1}A^{16}=D(-8).
+\]
+The two middle syllables already give the reciprocal entry
+\(-1/8\).
+\end{proof}
+
+\begin{theorem}[Shortest zero lists]\label{ar:seven}
+For \(q=\pm(n-1)^2/n^2\), \(n\in\Z,\ |n|>1\), one has
+\[
+ m(q)=
+ \begin{cases}
+  2 & n=2,\\
+  3 & n=3,4,\\
+  5 & n\ \text{even},\ n\notin\{2,4\},\ \text{or }n\in\{-3,5\},\\
+  7 & n\ \text{odd},\ n\notin\{-3,3,5\}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+By sign symmetry take \(q>0\). At \(n=2\) the list \((1,-4)\)
+gives zero. A one-term list never suffices, and for all other \(n\)
+the numerator exceeds one, ruling out even lengths by the constant
+term of the even continuant. For \(n=3,4\) use \((-2,1,18)\) and
+\((2,-1,16)\), respectively. The remaining cases admit no
+length-three zero. Indeed it would give
+\[
+                q=-1/(ab)-1/(bc)
+\]
+for nonzero integers \(a,b,c\). A summand of absolute value one
+would force \(q=1\) or \(q-1\) to be a signed unit fraction,
+impossible since \(|2n-1|>1\) and \(\gcd(n,2n-1)=1\).
+Here a negative unit cannot yield \(q>0\).
+Both absolute denominators must therefore be at least two, so
+\(q\le1\), excluding \(n<0\). For \(n\ge5\), \(q\ge16/25\)
+forces the smaller denominator to be at most three and the larger
+to be at most seven, since \(1/2+1/8<16/25\). Their product is
+less than \(n^2\), a contradiction.
+
+Theorem~\ref{ar:all-squares-shift} and \(m(q)\le b(q)\) now
+settle even \(n\) and \(n=5\). For \(n=-3\),
+\(A^2BA^{-1}BA^{207}\) is upper triangular with bottom right
+entry \(1/81\), giving \(m(16/9)=5\).
+In every remaining case a length-five zero gives an upper
+triangular matrix. Its bottom right entry cannot be one by
+Theorem~\ref{ar:all-squares-shift}, or minus one by reduction
+modulo \(M^2\). When \(N\) is an odd prime power, one of the
+diagonal entries is a signed reciprocal integer of absolute value
+less than one, contrary to Corollary~\ref{ar:prime-powers} since
+\(M\ge6\). In particular this disposes of \(n=-5\). The
+remaining odd cases follow from Proposition~\ref{ar:sparse-table}
+and Theorem~\ref{ar:odd-seven} below, independently of this
+prime power argument.
+\end{proof}

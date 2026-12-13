@@ -1,0 +1,28 @@
+\begin{corollary}\label{ar:sharp-six}
+Let \(t\) be a positive integer. The following implication holds for
+every \(z\in\C^\times\) if and only if \(6\mid t\).
+\[
+  \bigl(\exists g\in\Gamma_z\ \text{with}\ g_{21}=\pm1/t\bigr)
+      \quad\Longrightarrow\quad \Gamma_z=E_2(\Z[z]).
+\]
+Real quadratic parameters in \((0,4)\) suffice to witness every failure.
+\end{corollary}
+\begin{proof}
+The lower left entry of a fixed word is an integral polynomial in
+\(z\) vanishing at zero. The hypothesis therefore forces \(z\)
+to be algebraic. Sufficiency follows from Lemma~\ref{ar:six}.
+If \(t\) is odd, put
+\(z=1+\sqrt{1+1/t}\). The integer \(t(t+1)\) lies strictly between
+\(t^2\) and \((t+1)^2\), so \(z\) has degree two.
+Now \(C_2(z)=-1/t\), which occurs as the lower left entry of
+\((L(z)U(-1))^2\). Theorem~\ref{ar:main} gives a proper subgroup of
+\(\SL(\Z[z])=E_2(\Z[z])\), using Lemma~\ref{ar:order}.
+
+If \(t\) is even and \(3\nmid t\), take \(z=\sqrt2/t\). The lower
+left entry of \(L(z)U(-t/2)L(-z)\) is \(tz^2/2=1/t\).
+Consequently \(\Z[z]=\Z[\sqrt2,1/t]\), and
+Theorem~\ref{ar:sqrt2} gives index six in the special linear group
+over this ring. Lemma~\ref{ar:order} again identifies that group
+with the elementary group. Both examples lie in \((0,4)\), and
+taking the inverse of the word changes the sign of its lower left entry.
+\end{proof}

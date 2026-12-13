@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.Freeness.Challenge",
+  "solution_module": "Palomar.Freeness.Solution",
+  "theorem_names": [
+    "Audit.rational",
+    "Audit.kimKoberda",
+    "Audit.kernel",
+    "Audit.oneParabolic",
+    "Audit.yaari",
+    "Audit.discreteFree",
+    "Audit.discreteVirtuallyFree",
+    "Audit.cuspGap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

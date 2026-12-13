@@ -1,0 +1,141 @@
+\subsection{Real parameters of prescribed exact degree}
+
+The degree cutoff in Corollary~\ref{de:four} includes the rationals.
+We now fix the degree itself. For \(d\ge2\) define
+\begin{equation}\label{de:radius}
+   2d\alpha_d+\arcsin(\tan\alpha_d)=\pi,\qquad
+   0<\alpha_d<\frac{\pi}{2d+1},\qquad R(d)=4\cos^2\alpha_d .
+\end{equation}
+Existence and uniqueness follow by strict increase of the left
+side, using \(\arcsin(\tan\alpha)>\alpha\) for
+\(0<\alpha<\pi/4\). These radii increase to four with
+\(4-R(d)\sim\pi^2/d^2\). For a real algebraic number \(z\), let
+\(\mathcal H(z)\) be the largest absolute coefficient of its
+primitive integral minimal polynomial.
+
+\begin{theorem}\label{de:exact}
+For every \(d\ge2\) the real relation parameters of degree exactly
+\(d\) are dense in \([-R(d),R(d)]\), where \(R(2)=1+\sqrt3\).
+In each open interval \(I\) meeting this closed interval there are
+\(\gg_{I,d}H^2\) distinct such parameters with
+\[
+        \mathcal H(z)\le H,\qquad r(z)\ge2\kappa(H)+4,\qquad
+        m(z)\ge\kappa(H)+1
+\]
+for all sufficiently large \(H\). In some interval about zero
+depending on \(d\), the same conclusions hold with all conjugates
+real. In particular every open interval meeting \((-4,4)\)
+contains relation parameters of every sufficiently large exact degree.
+\end{theorem}
+
+\begin{proof}
+For a string \(\mathbf a\) of \(2d-1\) nonzero integers, put
+\(\mathbf n=(a_1,-a_2,a_3,\ldots,-a_{2d-2},a_{2d-1})\) and
+\[
+  G(z)=zD(\mathbf n;z),\qquad
+  G(x^2)=(-1)^{d-1}xK_{2d-1}^{\mathbf a}(x).
+\]
+Here the superscript records the digits for the usual recurrence
+in Section~\ref{co:sec}. The second identity follows from
+\eqref{co:change}. The polynomial \(G\) has degree \(d\), integral
+coefficients and zero constant term.
+
+Let \(W\) be the alternating product with digits \(\mathbf n\)
+starting at \(A_z\). Its lower left entry is \(G(z)\). The
+unipotent \(WBW^{-1}\) has lower left entry \(-G(z)^2\).
+If this is nonzero, conjugating by an upper translation commuting
+with \(B\) makes the upper left entry one and hence gives
+\(A_{-G(z)^2}\). Thus every root of \(G(z)=r\), with \(r\in\Q\)
+and \(0<|r|<2\), gives a nonfree subgroup by
+Corollary~\ref{rel:rational}. The ambient group cannot be free by
+the Nielsen--Schreier theorem. This works for all conjugates, even
+nonreal ones.
+
+\smallskip
+\noindent\emph{Choosing the digits.}
+For any transcendental \(z\in(0,R(d))\), put
+\(x=\sqrt z=2\cos\alpha\), so \(\alpha_d<\alpha<\pi/2\).
+Transcendence guarantees that no continuant vanishes during the
+construction. With all digits equal to one we have
+\(S_i(x)=\sin((i+1)\alpha)/\sin\alpha\).
+For \(\alpha\le\pi/(2d+1)\) this choice already gives
+\[
+        |G(z)|=2\cot\alpha\,\sin(\pi-2d\alpha)<2
+\]
+by \eqref{de:radius}, since \(0<\pi-2d\alpha<\arcsin(\tan\alpha)\).
+
+Otherwise put \(l=\lfloor\pi/\alpha\rfloor-1\), so that
+\(1\le l\le2d-1\). Start with \(l\) unit digits.
+For \(\beta=\pi-(l+1)\alpha\in[0,\alpha)\) we have
+\[
+      0<K_l=S_l(x)=\frac{\sin\beta}{\sin\alpha}\le1,\qquad
+      K_{l-1}=\frac{\sin(\beta+\alpha)}{\sin\alpha}\ge K_l .
+\]
+For \(l=1\) the latter follows from \(K_0=1\). Otherwise
+\(\alpha\le\pi/3\) and \(\beta+\alpha/2<\pi/2\), so the sine
+difference is positive. At each further step, given
+\(|K_{i-1}|\ge |K_i|>0\), choose an integer \(a_{i+1}\) nearest to
+\(K_{i-1}/(xK_i)\). Its target has modulus at least \(1/x>1/2\),
+so the chosen integer is nonzero. The recurrence gives
+\[
+                |K_{i+1}|\le(x/2)|K_i|<|K_i|.
+\]
+We reach \(2d-1\) digits with \(0<|G(z)|\le x<2\).
+Inversion of \(A_z\) allows reflection to negative parameters.
+
+The radius is sharp for this particular polynomial construction.
+If \(R(d)\le z<4\), then \(0<\alpha\le\alpha_d\) and
+\(S_i(x)>0\) through \(i=2d-1\). For any digits, induction gives
+\[
+     \left|\frac{K_i}{K_{i-1}}\right|
+           \ge\frac{S_i(x)}{S_{i-1}(x)}>0
+\]
+by the reverse triangle inequality and \(|a_i|\ge1\).
+Thus \(|G(z)|\ge xS_{2d-1}(x)\ge2\).
+Indeed \(\sin(2d\alpha)\ge\tan\alpha\) here, since
+\(\arcsin(\tan\alpha)\le 2d\alpha\le\pi-\arcsin(\tan\alpha)\).
+For the first inequality one may use
+\(\arcsin(\tan\alpha)\le2\alpha\) on \([0,\pi/4]\).
+For \(d=2\) the unit polynomial is \(z(2-z)\), giving the stated
+\(R(2)\). No upper bound on arbitrary relation parameters of degree
+\(d\) is implied by this restriction on \(G\).
+
+\smallskip
+\noindent\emph{Forcing the exact degree and counting.}
+After reflection if needed, choose a transcendental point of
+\(I\cap(0,R(d))\) and fix the resulting \(G\). By continuity there
+is a compact subinterval of positive length on which \(G\) is
+strictly monotone with image \(D\subset(-2,2)\setminus\{0\}\).
+Choose a prime \(p\) not dividing the leading coefficient of \(G\).
+Take reduced \(r=a/b\in D\) with \(b=pl\le X\), \(p\nmid l\).
+The reciprocal polynomial of \(bG-a\) is Eisenstein at \(p\).
+Every root therefore has exact degree \(d\).
+There are \(\gg_{D,p} X^2\) such rationals. Indeed, the preceding
+inclusion-exclusion count uses \(\varphi(pl)=(p-1)\varphi(l)\)
+and
+\[
+ \sum_{\substack{l\le Y\\p\nmid l}}\varphi(l)
+  =\frac{1-1/p}{2}Y^2
+       \prod_{\substack{\ell\ {\rm prime}\\\ell\ne p}}(1-\ell^{-2})
+          +O_p(Y\log(2Y)).
+\]
+This follows by inserting
+\(\varphi(l)=\sum_{e\mid l}\mu(e)l/e\)
+and summing integers coprime to \(p\) up to \(Y/e\).
+
+The heights are at most \(C_G X\) since \(|a|<2b\). Take
+\(X=H/C_G\) with \(C_G\ge1\). The image rationals are separated
+by \(X^{-2}\), so a fixed Lipschitz bound for \(G\) on the
+chosen interval gives separation \(\gg_{I,d}H^{-2}\) between
+the selected roots. By Lemma~\ref{de:cover} at a sufficiently small
+constant multiple of \(H^{-2}\), the two length conditions exclude
+only \(o(H^2)\) choices, since
+\(T_{\kappa(H)}=O((\kappa(H)+3)!)\).
+Finally, for all unit digits the polynomial \(G\) has simple
+real zeros at zero and at \(4\cos^2(i\pi/(2d))\), \(1\le i<d\).
+Hence all roots of \(G-r\) remain real for sufficiently small
+\(|r|\). Use this fixed polynomial near zero and reflect to conclude.
+\end{proof}
+
+Theorem~\ref{de:exact} gives growing intervals of density as \(d\)
+increases. This argument does not bound the index of the generated group.

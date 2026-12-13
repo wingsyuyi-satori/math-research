@@ -1,0 +1,3 @@
+t <= 22: 599 zero and identity pairs, 14691 digits, largest lengths 51 and 100.
+2 <= t <= 100: 12172 triangular returns, 2376 with diagonal other than +/-1, 9796 with fractional closing exponent and unit sign. Maximum 555 at 387/97.
+Requested searches reproduced every certificate.

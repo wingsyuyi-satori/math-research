@@ -1,0 +1,176 @@
+\subsection{The length of a translation certificate}
+
+For \(q\in\Q\setminus\Z\) let \(b(q)\) be the least syllable
+count of a word representing \(U(x)\) for some \(x\notin\Z\).
+Set \(b(q)=+\infty\) in the absence of such a word.
+By Theorem~\ref{ar:lift}, finiteness is equivalent to arithmeticity.
+Conjugating by \(T_q\) gives the same minimum for words representing
+\(L(qx)\) with \(x\notin\Z\). Also \(b(-q)=b(q)\), by inverting
+the lower generator.
+
+\begin{proposition}[Short translations and long diagonal certificates]
+\label{ar:separation}
+Let \(p\ge5\) be prime, \(m=p-1\) or \(p+1\), and
+\(q=\pm m^2/p^2\). Then \(U(1/p)\) has a representative of
+at most seven syllables. Every word with a diagonal entry
+\(\pm1/k\) for an integer \(k>1\) has at least \(m\) syllables.
+In particular this lower bound holds for every triangular element
+whose diagonal entries have absolute value different from one.
+\end{proposition}
+
+\begin{proof}
+For positive \(q\) take \(n=p\) or \(-p\) in the odd square identity
+in the proof of Theorem~\ref{ar:smilga-families}, and invert the
+word if necessary. Replacing \(A\) by \(A^{-1}\) handles negative \(q\).
+
+If a diagonal entry is \(\pm1/k\), the coefficient ring forces
+\(k=p^j\) with \(j\ge1\). Modulo \(m^2\) both generators are
+upper unitriangular, so \(p^j\equiv\pm1\bmod m^2\).
+Write \(p=m+\eta\), \(\eta\in\{1,-1\}\). Reduction modulo \(m>2\)
+fixes the sign as \(\eta^j\), and
+\[
+      p^j\equiv\eta^j+jm\eta^{j-1}\pmod{m^2}
+\]
+gives \(m\mid j\). In a product of \(r\) syllables the diagonal
+entries are integer polynomials in \(q\) of degree at most
+\(\lfloor r/2\rfloor\), since each term uses equally many upper
+and lower off-diagonal entries. Thus
+\(m\le j\le 2\lfloor r/2\rfloor\le r\). The two diagonal
+entries of a triangular element are inverse units in \(\Z[1/p]\),
+so one is such a reciprocal unless both have absolute value one.
+\end{proof}
+
+Primality cannot simply be dropped from the reciprocal-entry bound.
+At \(q=25/36\), replacing \(p\) by \(6\) and taking \(m=5\), the
+four-syllable word \(A^{-1}B^2A^{-3}B^3\) has lower right entry
+\(1-14q+18q^2=-1/24\). The prime power case
+is treated in Corollary~\ref{ar:prime-powers} below.
+
+\begin{proposition}[Translation length near the endpoints]
+\label{ar:translation-length}
+For \(q\in\Q\setminus\Z\) with \(0<|q|<4\), put
+\(\theta=\arccos(\sqrt{|q|}/2)\). Then
+\[
+     b(q)\ge m(q),\qquad
+     b(q)\ge 2\left\lceil\frac{\pi}{2\theta}\right\rceil-1 .
+\]
+In particular, for \(n\ge2\), \(b(\pm(4-1/n^2))\ge 6n+1\), and
+\[
+ \liminf_{n\to\infty}\frac{b(\pm(4-1/n^2))}{n}\ge2\pi,\qquad
+ \liminf_{n\to\infty}
+       \frac{b\big(\pm(2-1/n)^2\big)}{\sqrt n}\ge\pi .
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose \(b(q)<\infty\). A shortest word starts and ends with
+powers of \(A\), as stripping an outer power of \(B\) preserves
+nonintegrality of the translation. Thus \(b(q)\) is odd.
+After interchanging the generators, this word starts and ends
+with powers of \(B\) and represents \(L(qx)\). Its upper right
+entry is \(D_{b(q)}(q)=0\), giving \(m(q)\le b(q)\).
+Equation~\eqref{co:root} yields \(b(q)+1\ge\pi/\theta\).
+Rounding to an even integer proves the stated bound.
+
+For \(|q|=4-1/n^2\) we have
+\(\theta=\arcsin(1/(2n))<\pi/(6n)\) by strict convexity,
+so the even integer \(b(q)+1\) exceeds \(6n\).
+Here \(n\theta\to1/2\). For \(|q|=(2-1/n)^2\) we have
+\(\theta=2\arcsin(1/(2\sqrt n))\) and
+\(\sqrt n\,\theta\to1\). This proves the two lower limits.
+The estimates allow infinite lengths and do not assume
+arithmeticity for either sequence.
+\end{proof}
+
+\begin{theorem}[Exact translation lengths]\label{ar:all-squares-shift}
+Let \(n\) be an integer with \(|n|>1\), and put
+\(q=\pm(n-1)^2/n^2\). Then
+\[
+ b(q)=
+ \begin{cases}
+ 5 & \text{if \(n\) is even or \(n\in\{3,5\}\)},\\
+ 7 & \text{otherwise}.
+ \end{cases}
+\]
+In every case with \(b(q)=7\), there is no list of five nonzero
+integers with \(D_5(q)=0\) and \(D_4(q)=1\), even if the inner
+value is allowed to be integral.
+\end{theorem}
+\begin{proof}
+It suffices to take \(q>0\), since inverting the lower generator
+preserves the length and the represented matrix after changing
+the sign of the parameter. A shortest fractional translation starts
+and ends at \(A\). Length one is impossible, and \(A^aB^bA^c\)
+has bottom right entry \(1+abq\ne1\). The square identities in
+Theorem~\ref{ar:smilga-families} give the upper bounds five for
+even \(n\) and seven for odd \(n\). For \(n=3\) we have
+\[
+               A^{18}BA^{-1}B^{-2}A^{-9}=U(-1/9),
+\]
+and for \(n=5\) we have
+\[
+                 A^{25}B^{-1}A^2B^{-5}A^5=U(2/5).
+\]
+
+Now let \(n\) be odd with \(n\notin\{3,5\}\). Set \(N=|n|\),
+\(w=2n-1\), and \(W=|w|\). We have \(q=1-w/n^2>1/2\),
+\(q\ne1\) and \(W>5\). Suppose that \(A^aB^bA^cB^dA^e\)
+is upper unipotent with all exponents nonzero. Its bottom row gives
+\[
+        q=-\frac1{ab}-\frac1{bc}-\frac1{cd},\qquad
+        e=\frac{ab}{d}\in\Z .
+\]
+This unit fraction condition is related to the two-step tests in
+\cite[Section~7.B]{ar:hao}. The bottom right entry gives the expression
+for \(q\), and substitution gives bottom left entry \(q(e-ab/d)\).
+
+If a summand is an integer it must be \(+1\). Indeed, with a
+summand \(-1\) the sum can exceed \(1/2\) only if both others are
+\(+1\), giving \(q=1\). If \(ab=-1\), then \(d=\pm1\), so
+\(q-1=-(b+d)/c\) is zero or \(\pm2/c\). This is impossible since
+\(\gcd(w,n)=1\) and \(W>5\).
+If \(bc=-1\) or \(cd=-1\), then \(d\mid a\), since \(b\) or
+\(d\) is a unit and \(d\mid ab\). For \(M=a/d\) we have
+\[
+       -\frac{w}{n^2}=q-1=\frac1{bd}-\frac1{ab}
+                      =\frac{M-1}{Mbd}.
+\]
+Thus \(M\mid n^2\) and \(M\equiv1\bmod W\). As \(M\) is odd
+and \(M\ne1\), we have \(|M|\ge2W-1\).
+Also \(4n^2/M\equiv1\bmod W\), since \(4n^2=(w+1)^2\).
+This integer is divisible by four, so its absolute value is at least
+\(W-1\). We obtain
+\[
+       (W+1)^2\ge4n^2\ge(2W-1)(W-1)>(W+1)^2 ,
+\]
+a contradiction.
+
+It remains to sort the three absolute denominators as
+\(2\le d_1\le d_2\le d_3\). Their least common multiple is divisible
+by \(N^2\). If \(n=-3\), the sum is at most \(3/2<16/9\).
+If \(n=-5\), then \(d_3\ge25\), giving at most \(1+1/25<36/25\).
+
+If \(N=7,9,11\), the prime power \(N^2\) divides one of the
+denominators, so \(d_3\ge N^2\). This excludes \(n<0\) since
+then \(q>1+1/N^2\). For \(n>0\), the bound \(q\ge36/49\)
+forces \(d_1=2,\ d_2\le4\) and both first signs positive, as
+\(2/3+1/49,\ 1/2+1/5+1/49<36/49\). We cannot have \(d_2=2\)
+since \(1-q>1/N^2\). The first two terms therefore sum to
+\(1-1/h\), \(h\in\{4,6\}\). Then
+\[
+                |N^2-2hN+h|=hN^2/d_3\le h.
+\]
+Of these six pairs, only \((N,h)=(7,4),(11,6)\) satisfy the
+inequality. In both cases \(N=2h-1\), so
+\(d_3=hN^2/(h-1)\) is not integral.
+
+Finally, for \(N\ge13\) we have \(q\ge144/169\), so \(d_1\le3\).
+If \(d_1=3\), then \(1/d_3\ge144/169-2/3>1/6\), whence
+\(d_1d_2d_3\le125<N^2\). Thus \(d_1=2\), and oddness gives
+\(N^2\mid d_2d_3\). If \(d_2=2\), both first signs must be
+positive and \(|q-1|=1/d_3\), contradicting \(W>1\) and
+\(\gcd(w,n)=1\). If \(d_2=3\), then
+\(1/d_3\ge144/169-5/6=19/1014\), so \(d_2d_3\le159<N^2\).
+If \(d_2\ge4\), then \(1/d_3\ge144/169-3/4>1/10\), so
+\(d_2d_3\le81<N^2\). This exhausts all cases.
+\end{proof}

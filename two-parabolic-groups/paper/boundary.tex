@@ -1,0 +1,98 @@
+\section{Which subwords are forced at the Riley boundary?}\label{bd:sec}
+
+This section extends the results on complex parameters in the collected
+edition. It treats both the unit-exponent conclusion and the more
+restrictive periodic conclusion in Yaari's question
+\cite[Theorem~1.2 and Section~4, question~(1)]{yaari}.
+We give a written argument. The geometric input for the case of an
+infinite-volume convex core includes the 2023 revision of Bowditch's
+preprint \cite{ct:bow}.
+
+Use \(\rho_q(a)=L(q),\ \rho_q(b)=U(1)\) as before.
+When we act on hyperbolic three-space we take their projective classes.
+A pair of shears with nonzero parameters has the same marking up to
+conjugacy as this pair with \(q\) equal to their product, after fixing
+the names of the lower and upper generators.
+Let \(\mathcal R'\) denote the locus of discrete, projectively faithful
+representations in this parameter plane. This agrees with the
+nonzero free discrete locus. Indeed a noncommuting generating pair
+of a free group is a basis, and a free subgroup of \(\SL(\C)\)
+contains no \(-I\). Conversely a projectively faithful marking is
+faithful. Passing between the two matrix groups preserves discreteness.
+
+We recall three facts about this normalization. The locus is the
+closure of the Riley slice, its boundary is a Jordan curve, and
+parameters with an additional cusp are dense on that curve.
+See \cite[Section~4]{yaari}, \cite[p.~220]{cu:ems} and
+\cite[p.~12]{bd:approx} for these statements and their relationship
+to the results of Ohshika and Miyachi and of McMullen \cite{bd:mcm}.
+In particular the boundary points themselves give free discrete
+groups. The cusp points have an extra maximal parabolic class, beyond
+the conjugates of \(\langle a\rangle,\langle b\rangle\).
+The two possibilities for the geometry are described below.
+
+For a reduced word, a syllable is a maximal nonzero power of one of
+the generators. Fix \(q_*\in\partial\mathcal R'\).
+Call a nonempty finite string of syllables \emph{forced} if there
+is a neighborhood of \(q_*\) in which \emph{every} nonempty reduced
+word of value \(\pm I\) contains this string as consecutive complete
+syllables. The words are linear, without rotating them, and the
+exponents at the two ends of the string must also match.
+We say \emph{forced up to inversion} when either the string or its
+inverse must occur. We use the inverse of a word in the group sense,
+reversing order and changing all signs.
+
+\begin{theorem}[Forced subwords]\label{bd:theorem}
+At every \(q_*\in\partial\mathcal R'\) and for every \(N\ge1\),
+every projective relation sufficiently near \(q_*\) contains
+\(N\) consecutive complete syllables with all exponents in
+\(\{1,-1\}\). In fact the following lists are exact.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item
+At an additional cusp choose a cyclically reduced generator \(W\)
+of its maximal parabolic subgroup, up to conjugacy.
+The strings forced up to inversion are the factors of the periodic
+words \(W^\infty,(W^{-1})^\infty\). Here we take their union.
+The directed forced strings are the intersection of their two
+factor sets.
+\item
+At any other boundary point there is an irrational number
+\(0<\beta<1\). For either choice of the first generator take
+alternating generators with successive exponents
+\begin{equation}\label{bd:code}
+                   (-1)^{\lfloor x+j\beta\rfloor},
+            \qquad 0\le j<n,\quad x+j\beta\notin\Z .
+\end{equation}
+As \(x\) varies these are precisely the forced strings of length
+\(n\). The same list works up to inversion. It has \(4n\) distinct
+directed strings. The number \(\beta\) is uniquely determined.
+\end{enumerate}
+Both classifications remain valid if the test uses only relations
+of value \(I\). For each forced string, or pair of inverse strings
+forced together, the words avoiding the indicated occurrences have
+operator norm at least \(\lambda^s\), uniformly in some neighborhood
+of \(q_*\), for some \(\lambda>1\), where \(s\) is the syllable count.
+\end{theorem}
+
+\begin{corollary}\label{bd:yaari}
+For a nonempty cyclically reduced \(V\) involving both generators,
+arbitrarily high powers of \(V\) are forced up to inversion at \(q_*\)
+if and only if \(\rho_{q_*}(V)\) is parabolic projectively.
+Allowing cyclic shifts of the period gives the same test.
+In particular the opposite-sign powers in part~(1) of
+\cite[Theorem~1.2]{yaari} occur in this sense exactly at \(q_*=4\).
+The same-sign test gives \(-4\), and the commutator test gives
+\(\pm2i\). Part~(2), with arbitrary unit exponents, holds at every
+boundary point. The least syllable count tends to infinity there.
+\end{corollary}
+
+We prove the geometric assertion first, derive expansion for words
+omitting a specified pattern, and then show why no other patterns can
+be forced. The proof will also give an effective form of the
+unit-exponent assertion. At an additional cusp the last subsection
+obtains the sharp leading constant for powers of the peripheral word.
+
+\input{ct-geometric}
+\input{boundary-expansion}
+\input{boundary-language}
+\input{cusp-rate}

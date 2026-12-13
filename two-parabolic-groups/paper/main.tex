@@ -1,0 +1,140 @@
+\def\LUTitle{Relations in two-parabolic groups}
+\def\LUSubject{Trace criteria, uniform laws and arithmeticity}
+\def\LURunning{TWO-PARABOLIC GROUPS}
+\input{style}
+\begin{document}
+\color{body}
+\thispagestyle{empty}
+\pdfbookmark[1]{Title and abstract}{title}
+\noindent{\sffamily\bfseries\small\color{teal}PREPRINT \enspace 1.0.0\hfill 13 DECEMBER 2026}\par
+\noindent\chapterline
+\vspace{5mm}
+\noindent{\sffamily\bfseries\fontsize{27}{31}\selectfont\color{ink}Relations in two-parabolic groups\par}
+\vspace{2mm}
+\noindent{\sffamily\color{slate}\fontsize{15}{19}\selectfont
+Trace criteria, uniform laws and arithmeticity\par}
+\vspace{5mm}
+\noindent{\sffamily\bfseries\large\color{ink}wingsyuyi-satori}\par
+\minorheading{Abstract}
+\noindent
+Consider the lower and upper shears
+\[
+          A_q=\begin{pmatrix}1&0\\q&1\end{pmatrix},
+          \qquad B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+A counting argument in a fixed real matrix box recovers the rational
+Lyndon--Ullman theorem. We extend it to all marked pairs
+\(X,Y\in\SL(\Q)\) with \(\operatorname{tr}Y=2\). Writing
+\(t=\operatorname{tr}X\) and \(d=\operatorname{tr}(XY)-t\), the pair
+freely generates exactly when \(d\ne0\) and the progression
+\(t+d\Z\) misses \((-2,2)\). The test uses just two adjacent terms.
+We give a criterion for either determinant sign. In arbitrary rank,
+a subgroup of \(\SL(\Q)\) containing a nonidentity unipotent is free
+exactly when it is discrete and torsion-free.
+
+In any unital associative ring take \(x^2=y^2=0\) and impose
+\(P(xy+yx)^m=0\) for a nonzero integer polynomial \(P\). A single
+nonempty reduced word in \(1+x,1+y\) works for all such pairs if and
+only if every complex root \(q\) admits a relation on \(A_q,B\).
+For fixed \(P\ne\pm1\) satisfying this test the shortest length
+grows linearly in the positive integer \(m\).
+
+We determine when the sets excluding short relations are open,
+study forced subwords and give exact length calculations. We also
+identify the congruence groups for Smilga's families and every
+nonintegral rational in \((-4,4)\) of denominator at most \(100\).
+For \(q=\pm(n-1)^2/n^2\), \(|n|>1\), we determine both the shortest
+nonintegral translation and the shortest vanishing continuant.
+For odd \(|n|\ge7\) both lengths are seven. We reduce the general
+rational arithmeticity question to one prescribed parabolic per
+nonintegral rational in \((2,4)\).
+A single Galois orbit of any sufficiently large degree can
+simultaneously approximate finitely many complex relation parameters
+by arithmetic ones. For each nonzero algebraic \(\alpha\) we give a
+positive integer \(M_\alpha\) such that for every positive multiple
+\(k\) of \(M_\alpha\),
+\[
+       \langle A_{\alpha/k},B\rangle =
+       \SL\bigl(\mathcal O_{\Q(\alpha)}[1/k]\bigr).
+\]
+
+\minorheading{Verification and authorship}
+\noindent
+Lean 4 checks the relative growth theorem, the rational trace
+criterion in determinant one, both square-family minima, selected
+membership results and the uniform law with its length bounds. Section~\ref{sec:verification}
+distinguishes formal proofs, written arguments and exact computations.
+
+\noindent
+OpenAI Codex provided substantial assistance with derivation,
+formalization, testing and preparation of this manuscript. This
+preprint has not been peer reviewed.
+\href{https://github.com/wingsyuyi-satori/math-research/releases/tag/v1.0.0}{Sources and proofs.}
+\vfill
+\noindent{\color{rulecolor}\rule{\linewidth}{.6pt}}\par
+\noindent{\footnotesize\sffamily\color{slate}Mathematics Subject Classification 2020\quad
+20H10 \enspace 20E05 \enspace 11F06 \enspace 20F67 \hfill Lean 4.35.0}
+\clearpage
+\markboth{Contents and reading guide}{}
+\pdfbookmark[1]{Contents and reading guide}{contents}
+{\small\tableofcontents}
+\minorheading{Reading guide}
+\noindent
+\textbf{Freeness and uniformity.}
+Compare Corollary~\ref{rel:rational} with Theorem~\ref{pa:trace}.
+Theorem~\ref{pa:abstract} removes finite generation. See
+Theorems~\ref{sim:linear} and \ref{un:growth} for linear length bounds.
+
+\noindent
+\textbf{Short and long words.}
+Theorem~\ref{co:iff} fixes the indexing of \cite{cjkl}.
+See Theorem~\ref{yd:trace} for alternating subwords,
+Theorem~\ref{yc:even} for the central sign, Table~\ref{ru:table}
+for rational examples and Corollary~\ref{de:thresholds} for openness.
+
+\noindent
+\textbf{Structure of the image.}
+Theorem~\ref{ng:product} concerns normal subgroups.
+See Theorems~\ref{ar:lift}, \ref{ar:reduction} and \ref{ar:smilga-families} for rational inputs,
+and Theorems~\ref{ar:main}, \ref{ar:denominators} and \ref{ar:avoid}
+for algebraic parameters. Theorem~\ref{ar:orbit} gives simultaneous
+approximation in the complex plane by a single Galois orbit.
+
+\minorheading{Conventions}
+\noindent
+A marked relation is a nonempty freely reduced word with value
+\(I\) in \(\SL\). At \(q=0\) the letter \(a\) suffices, although the
+image is infinite cyclic. For \(q\ne0\) the generators do not commute.
+If the image were free it would have rank two, and the pair would be
+a basis by the Hopf property. A projective relation has value
+\(\pm I\). Squaring removes a negative sign but changes the length.
+Unless specified, lengths here concern \(I\). Inverting \(A_q\)
+replaces \(q\) by \(-q\). For upper entry \(\lambda\) and lower
+entry \(2\), a basis change and exchange of generators give
+\(q=2\lambda\).
+\clearpage
+
+\input{relative}
+\input{parabolic}
+\input{discrete}
+\input{continuants}
+\input{deformation}
+\input{complex}
+\input{runs}
+\input{table13}
+\input{six}
+\input{six-pole}
+\input{six-units}
+\input{atlas}
+\input{simultaneous}
+\input{uniform}
+\input{density}
+\input{quantitative}
+\input{normal}
+\input{arithmetic}
+\input{quadratic}
+\input{denominator-example}
+\input{orbits}
+\input{verification}
+\input{references}
+\end{document}

@@ -1,0 +1,53 @@
+\def\LUTitle{Uniform relations for square-zero pairs and length bounds for two parabolics}
+\def\LUSubject{Polynomial constraints, multiplicities and rational denominators}
+\def\LUDisplay{Uniform relations for square-zero pairs and length bounds for two parabolics}
+\def\LUNumber{II}
+\def\LURunning{UNIFORM RELATIONS}
+\def\LUKeywords{polynomial identities, unipotent units, uniform relations, free groups, word length}
+\input{series}
+\begin{document}
+\articlefront
+Let \(x,y\) be square-zero elements of an associative ring with
+identity and let \(Z=xy+yx\). Given a nonzero \(P\in\Z[T]\) and
+\(m\ge1\), we ask for one nonempty freely reduced word that evaluates to the identity
+on \(1+x,1+y\) in every such ring satisfying \(P(Z)^m=0\).
+We show that this is equivalent to the existence, at each complex
+root \(q\) of \(P\), of a relation on the two elementary shears
+with lower parameter \(q\) and upper parameter one. For fixed
+\(P\ne\pm1\) passing this test the shortest uniform relation has
+length \(\Theta_P(m)\).
+
+For individual rational parameters \(s/t\) in lowest terms,
+\(0<|s|<4t\), we also give upper bounds in terms of the prime
+factorization of \(t\). In particular a relation of letter length
+at most
+\[
+      2^{(c+o(1))\sqrt t},\qquad
+      c=\tfrac78\bigl(\log_2(7/3)+\ln2\bigr)
+\]
+exists uniformly in the numerator.
+
+\minorheading{Reading guide}
+\noindent See Theorem~\ref{sim:joint} for a single relation at many parameters,
+Theorem~\ref{un:law} for split constraints, Proposition~\ref{un:poly}
+for general polynomials, Theorem~\ref{un:growth} for growth in \(m\),
+and Theorems~\ref{qt:uniform} and~\ref{qt:finite}
+for the separate estimates at rational arguments.
+\articlelinks
+
+\input{rational-input}
+\input{tools-laws}
+\input{simultaneous}
+\input{uniform}
+\input{quantitative}
+
+\articlechecks{The simultaneous congruences appear in
+\code{LU.Simultaneous.joint\_certificate}. The ring criteria and
+the two bounds for growth in the multiplicity are checked against
+\code{Statement.splitLaw}, \code{Statement.polynomialLaw} and
+\code{Statement.lengthWindow}. The trace obstruction is also
+formalized. The uniform estimates as the denominator grows are
+written proofs. The program \code{quantitative\_alt.py} provides
+exact auxiliary checks.}
+\input{tmp/pdfs/refs-laws}
+\end{document}

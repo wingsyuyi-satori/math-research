@@ -1,0 +1,8 @@
+output/hexagon/01-freeness-v1.0.0.zip  main.tex  21 pages  matching PDF text
+SHA256 c12f4dda0f6b591f88f005a4f0e3fd3ea03dc88b6e67739cc96499eccba9ae13
+output/hexagon/02-uniform-relations-v1.0.0.zip  main.tex  21 pages  matching PDF text
+SHA256 349265c34d75cec41622a976847047b6218b6da3e4940645fdf22c50a0bfb50e
+output/hexagon/03-short-relations-v1.0.0.zip  main.tex  51 pages  matching PDF text
+SHA256 915c04ff8c67256811f3f90fcf82a99a5f3751488acfba2e69477c0b566367ec
+output/hexagon/04-arithmeticity-v1.0.0.zip  main.tex  61 pages  matching PDF text
+SHA256 55f297235343cfc94b9a7d179f9654a61ab008471eac3ce0f258ce7ce2531fd4

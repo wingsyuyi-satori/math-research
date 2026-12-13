@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.Laws.Challenge",
+  "solution_module": "Palomar.Laws.Solution",
+  "theorem_names": [
+    "Audit.splitLaw",
+    "Audit.polynomialLaw",
+    "Audit.lengthWindow"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

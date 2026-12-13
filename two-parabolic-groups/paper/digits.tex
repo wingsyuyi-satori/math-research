@@ -1,0 +1,26 @@
+Use the indexing of Choi, Jo, Kim and Lee \cite[Definition 2.1]{cjkl}.
+For \(\mathbf n=(n_1,\ldots,n_k)\) with all \(n_i\in\Z\setminus\{0\}\),
+put \(K_{-1}=0,\ K_0=1\) and
+\[
+ K_j(X)=n_j X K_{j-1}(X)-K_{j-2}(X).
+\]
+Thus \(K_j=s^{\mathbf n}_{j+1}\) in their notation. It has degree \(j\)
+and leading coefficient \(\prod_{i=1}^j n_i\). Its parity is \(j\bmod 2\).
+For computation without adjoining a square root use
+\[
+ D_{-1}=0,\quad D_0=1,\qquad
+ D_j(q)=
+ \begin{cases}
+  n_j D_{j-1}(q)+D_{j-2}(q)&j\text{ odd},\\
+  n_j q D_{j-1}(q)+D_{j-2}(q)&j\text{ even}.
+ \end{cases}
+\]
+If \(u^2=-q\), induction gives
+\begin{equation}\label{co:change}
+ K_{2l}(u)=(-1)^l D_{2l}(q),\qquad
+ K_{2l+1}(u)=(-1)^l u D_{2l+1}(q).
+\end{equation}
+We write \(D(\mathbf n;q)\) for the terminal value and
+\(\|\mathbf n\|_1=\sum_i|n_i|\). A syllable is a maximal run of powers
+of the same generator in a freely reduced word. Let \(\sigma(w)\) count
+these runs and \(|w|\) count individual signed letters.

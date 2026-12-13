@@ -1,0 +1,178 @@
+\subsection{A test using one matrix entry}\label{ar:normalizers}
+
+Write \(N_z\) for the normalizer of \(\Gamma_z\) in \(\SL(\C)\).
+Two symmetries will be useful. Conjugation by
+\(T_z=\left(\begin{smallmatrix}0&1\\z&0\end{smallmatrix}\right)\)
+interchanges \(U(v)\) and \(L(zv)\), and conjugation by
+\(\operatorname{diag}(-1,1)\) reverses the signs of both parameters.
+Both preserve \(\Gamma_z\) and \(N_z\).
+
+\begin{lemma}\label{ar:normalentry}
+Let \(z\in\C^\times\) and
+\(g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in N_z\).
+If \(d^2=1/m\) for some nonzero integer \(m\), then
+\[
+ U(b/d),\ L(c/d)\in N_z,\qquad
+ U(\Z[1/m]),\ L(z\Z[1/m])\subseteq\Gamma_z .
+\]
+\end{lemma}
+\begin{proof}
+Set \(X=U(b/d)\). Direct multiplication gives
+\[
+          gL(z)g^{-1}=X L(z/m)X^{-1}\in\Gamma_z .
+\]
+Taking the \(m\)-th power shows that \(X L(z)X^{-1}\in\Gamma_z\).
+As \(X\) commutes with \(U(1)\), we have
+\(X\Gamma_z X^{-1}\subseteq\Gamma_z\). The sign symmetry gives
+the reverse inclusion, so \(X\in N_z\). This also gives
+\(L(z/m)\in\Gamma_z\), and hence \(U(1/m)\in\Gamma_z\) by
+interchange. Conjugation by \(\operatorname{diag}(m,1)\) and its
+inverse now preserve \(\Gamma_z\), by testing the two generators.
+Iteration proves the translation claims. Finally
+\[
+ g=X\operatorname{diag}(1/d,d)L(c/d).
+\]
+The middle factor normalizes \(\Gamma_z\), since its action on
+the two generators agrees with that of \(\operatorname{diag}(m,1)\).
+Thus \(L(c/d)\in N_z\).
+\end{proof}
+
+For the rest of this subsection let \(q=s/t\) be reduced with
+\(s\ne0\) and \(t>1\). Put \(R_t=\Z[1/t]\), \(A=L(q)\), \(B=U(1)\).
+We use the arithmeticity criterion in Theorem~\ref{ar:lift}.
+
+\begin{corollary}[A fixed continuant value]\label{ar:fixedentry}
+Let \(h\) be the order of \(t\) modulo \(|s|\), with \(h=1\)
+if \(|s|=1\). The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \(\Gamma_q\) is arithmetic.
+\item There is an even list of nonzero integers of length \(2k\ge2\)
+with \(D_{2k}(q)=t^{-h}\).
+\item Some matrix in \(N_q\) has a diagonal entry \(1/n\) with
+\(n\in\Z\) and \(|n|>1\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By (i) we have \(\Gamma_q=\Gamma_1(s,R_t)\), so
+\(\operatorname{diag}(t^h,t^{-h})\in\Gamma_q\).
+In a word for this matrix remove any initial power of \(B\) and
+terminal power of \(A\). Neither operation changes the bottom right
+entry. Since that entry is not one, the remaining word starts with
+\(A\) and ends with \(B\). Its bottom right entry is \(D_{2k}(q)\)
+by alternating multiplication. This proves (ii) and also shows
+that (ii) implies (iii). For (iii), take the inverse if necessary
+to put \(1/n\) in the bottom right corner. Lemma~\ref{ar:normalentry}
+gives \(U(1/n^2)\in\Gamma_q\). Every prime \(p\mid n\) divides \(t\)
+since \(\Gamma_q\subseteq\SL(R_t)\). Taking a power gives \(U(1/p)\),
+which proves (i).
+\end{proof}
+
+\begin{proposition}[A bound on denominators]\label{ar:normalbound}
+Put \(P_q=\{x\in\C\mid U(x)\in N_q\}\). If \(\Gamma_q\) is
+arithmetic, then \(P_q=R_t\). Otherwise \(P_q=\frac1N\Z\) for an
+integer \(N\ge1\) supported on the primes dividing \(t\). No divisor
+\(m>1\) of \(tN^2\) satisfies \(m\equiv\pm1\pmod{|s|}\).
+In particular, for each prime \(p\mid t\),
+\[
+ v_p(t)+2v_p(N)<\min\{j\ge1\mid p^j\equiv\pm1\pmod{|s|}\}.
+\]
+In fact the positive divisors of \(tN^2\) have distinct residues
+modulo \(|s|\) up to sign. In particular \(|s|>2\), and with
+\(\tau\) denoting the number of positive divisors,
+\[
+                   \tau(tN^2)\le\varphi(|s|)/2 .
+\]
+\end{proposition}
+\begin{proof}
+For \(x\in P_q\) the upper left entry \(1+qx\) of
+\(U(x)AU(-x)\in\Gamma_q\) lies in \(1+sR_t\).
+Thus \(\Z\subseteq P_q\subseteq R_t\), and arithmeticity gives
+equality with \(R_t\).
+
+Suppose \(\Gamma_q\) is not arithmetic. If \(x\in P_q\) has
+reduced denominator \(n\), then \(1/n\in P_q\) by B\'ezout.
+Interchange gives \(L(q/n)\in N_q\). If \(m>1\) divides \(tn^2\)
+and \(m\equiv\epsilon\pmod{|s|}\) with \(\epsilon=\pm1\), put
+\(j=(\epsilon-m)tn^2/(sm)\in\Z\). The matrix
+\[
+               L(q/n)U(j/n)\in N_q
+\]
+has bottom right entry \(1+jq/n^2=\epsilon/m\), contradicting
+Corollary~\ref{ar:fixedentry}. Applying this exclusion to powers of
+each \(p\mid t\) gives the displayed bound with \(n\) in place
+of \(N\). Hence \(P_q\) lies in a cyclic group of rational numbers.
+It contains one and therefore equals \(\frac1N\Z\) for some \(N\).
+Taking \(n=N\) proves the exclusion for \(tN^2\). In particular
+\(|s|>2\), since otherwise \(t\) itself would be excluded.
+
+For the sharper assertion write \(D=tN^2\), and suppose distinct
+positive divisors \(u,v\) of \(D\) satisfy
+\(u\equiv\epsilon v\pmod{|s|}\), \(\epsilon=\pm1\).
+Set \(d=\epsilon u/v\). Both
+\[
+             k=D(d-1)/s,\qquad l=D(d^{-1}-1)/s
+\]
+are integers. The product
+\[
+                  L(q/N)^k U(1/N) L(q/N)^l
+\]
+lies in \(N_q\). Its bottom right entry is \(d\), and its bottom
+left entry is \((q/N)(k+dl)=0\). Conjugating \(U(1)\) by the product
+and its inverse therefore puts both \(U(d^2)\) and \(U(d^{-2})\) in
+\(\Gamma_q\). Since \(|d|\ne1\), at least one translation is
+nonintegral, a contradiction. All divisors are units modulo \(|s|\),
+giving the claimed bound.
+\end{proof}
+
+\begin{proposition}[Matrices with bottom right entry one]\label{ar:adjacent}
+Suppose \(\Gamma_q\) is not arithmetic. There exist a divisor
+\(n\mid N\) and an integer \(w\) with \(w^2\equiv1\pmod n\)
+such that for all \(x,y\in\Q\)
+\[
+ \begin{pmatrix}1+qxy&x\\qy&1\end{pmatrix}\in\Gamma_q
+ \quad\Longleftrightarrow\quad
+               nx\in\Z,\qquad y-wx\in\Z .
+\]
+Thus the reduced denominators of \(x,y\) must agree. If their
+common denominator is \(l\), then \((lx)^2\equiv(ly)^2\pmod l\).
+\end{proposition}
+\begin{proof}
+The displayed matrix is \(U(x)L(qy)\).
+By Lemma~\ref{ar:normalentry}, membership forces \(x,y\in P_q\).
+In \(N_q/\Gamma_q\) the condition becomes equality of the images of
+\(U(x)\) and \(L(-qy)\). These are homomorphisms from \(P_q/\Z\)
+to the quotient. Both are injective, since a nonintegral translation
+in \(\Gamma_q\) gives \(U(1/p)\) for some \(p\mid t\) by interchange
+if necessary and B\'ezout.
+
+The pairs of classes satisfying this equality form a subgroup of
+\((P_q/\Z)^2\) with both projections injective. It is symmetric in the
+two coordinates, by inversion, interchange and sign reversal. It is
+therefore the graph of an involutive automorphism of a subgroup of
+\(P_q/\Z\). This subgroup is \((\frac1n\Z)/\Z\) for some \(n\mid N\).
+Its automorphism is multiplication by a single \(w\) as claimed.
+\end{proof}
+
+\begin{corollary}[Four alternating powers]\label{ar:fourpowers}
+Let \(a,b,c,d\) be nonzero integers and suppose
+\[
+               q=-\frac{ab+ad+cd}{abcd}\notin\Z.
+\]
+If \(a\nmid cd\) or \(d\nmid ab\), then \(\Gamma_q\) is arithmetic.
+\end{corollary}
+\begin{proof}
+The product \(A^aB^bA^cB^d\) has bottom right entry one.
+Write its upper right entry as \(x\) and its lower left entry as \(qy\). Then
+\[
+                 x=-cd/a,\qquad y=-ab/d.
+\]
+Since \(xy=bc\in\Z\), their reduced denominators are coprime.
+At least one is greater than one. This contradicts the necessary
+equality of denominators in Proposition~\ref{ar:adjacent}.
+\end{proof}
+
+For instance, taking \(b=c=1\) and coprime \(a,d>1\) gives
+arithmeticity at both signs of \(1+1/a+1/d\).
+The reduced numerator \(ad+a+d\) exceeds the denominator \(ad\)
+by more than one, so no divisor greater than one of the denominator
+is congruent to \(\pm1\) modulo the numerator.

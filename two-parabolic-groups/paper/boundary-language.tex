@@ -1,0 +1,252 @@
+\subsection{Determination of the forced language}\label{bd:language}
+
+Put the product topology on the space of bi-infinite sequences over
+\(a,a^{-1},b,b^{-1}\). We use the term \emph{language} of a set of
+sequences for the set of all their nonempty finite consecutive strings.
+A two-sided sequence may be shifted or read in the inverse direction,
+reversing its order and inverting every symbol.
+
+At an additional cusp let \(\mathcal C\) consist of all shifts of
+the two periodic sequences with periods \(W,W^{-1}\). In the
+geometrically infinite case use the crossing sequences of the
+projected ending lamination on the four-punctured sphere from
+Section~\ref{ct:geometry}, in both orientations, with any crossing
+taken as index zero. Thus all sequences in \(\mathcal C\) alternate
+generators and have unit exponents.
+
+\paragraph{Recurrence}
+In either case \(\mathcal C\) is nonempty, compact and minimal for the
+joint action of shift and inversion. More precisely each of its rays
+contains every finite string in the language up to inversion,
+arbitrarily far out. This is immediate in the periodic case.
+In the other case take the tangent vectors in the two orientations
+of the lamination at the two crossing arcs. This is a compact set
+since the support is compact and the arcs are proper. Crossings are
+transverse since a geodesic tangent to an arc would be that ideal
+arc. Each leaf crosses infinitely often in both directions.
+Each given finite itinerary is therefore locally constant on this
+section by transversality, including the signs. Consequently the set
+of codes is compact. The forward limit set of any tangent vector
+on the lamination under geodesic flow is nonempty, closed and flow
+invariant. Its projection is a sublamination and hence is the full
+support by minimality. Any prescribed compact leaf segment is thus
+approximated arbitrarily late, in one orientation or the other.
+Taking segments with the prescribed crossings in their interiors
+proves the assertion. In particular any nonempty closed subset
+invariant under the two operations contains every sequence in
+\(\mathcal C\) if it is contained in \(\mathcal C\).
+
+\paragraph{Forcing up to inversion}
+For a string \(u\) in this language, let \(\mathcal B\) consist of
+all nonempty reduced words avoiding both \(u\) and \(u^{-1}\) as
+strings of complete syllables. This collection is closed under
+nonempty blocks of whole syllables. If a limit at cuts had coincident
+ideal images, the proof of Proposition~\ref{ct:twoends} would give
+a tail read from \(\mathcal C\). Indeed the line changes generator
+at the cut, so at least one ray is not a power tail. In the finite
+case it then lies on an additional peripheral axis. In the infinite
+case it eventually agrees with a half-leaf code. By recurrence,
+arbitrarily far out there is an occurrence of \(u\) or \(u^{-1}\),
+flanked on both sides by changes of generator. This finite pattern
+is present in the approximating words, possibly read in reverse
+with inverse letters. The flanking changes guarantee completeness
+of the syllables. This contradicts avoidance. Lemma~\ref{bd:expand}
+proves the claimed norm growth, and hence forcing up to inversion.
+It also proves the unit-run conclusion for every \(N\) by taking
+any string of length \(N\) from the language.
+
+If \(u\) itself appears arbitrarily far out on every such oriented
+tail, we can forbid \(u\) alone in the same proof. For the left ray
+of a cut use the two-sided sequence in its orientation toward the
+cut, or equivalently require \(u^{-1}\) in the outward reading.
+This works for every string in the intersection in part~(i), and
+will work for the full language in part~(ii).
+
+\paragraph{Relations approaching a cusp}
+For a cyclically alternating extra peripheral word \(W\) of length
+\(2e\), its trace polynomial has degree \(e\). Rotating to write
+\(W=\prod_{i=1}^e a^{u_i}b^{v_i}\) gives leading coefficient
+\(\prod_i u_iv_i\) by matrix multiplication. Choose the sign making
+the trace two at the cusp. By the open mapping theorem the signed
+trace takes values \(2\cos(\pi/k)\) arbitrarily near the cusp for
+all sufficiently large \(k\) in each neighborhood. The signed
+matrix has distinct eigenvalues at these parameters and its
+\(k\)-th power is \(-I\). Thus \(W^{2k}\) and \(W^{-2k}\) give
+linear words of value \(I\). Every syllable is a single letter.
+If a string is absent from either periodic language, the
+corresponding words disprove directed forcing. If absent from both,
+they also disprove forcing up to inversion. This proves part~(i).
+
+\paragraph{Aperiodicity at a geometrically infinite point}
+Suppose \(\mathcal C\) contained a periodic sequence. The finite
+orbit under shifts and inversion would be the entire set by joint
+minimality. A common ideal image at a change of generator would now
+give an eventually periodic ray with both generators in the period.
+The corresponding end is an attracting fixed end of some \(g\in F\)
+conjugate to that period. Its image under the continuous orbit
+extension is the attracting fixed point of a loxodromic element.
+Indeed the only parabolics in this case are conjugates of powers
+of \(a,b\), and the image is discrete and torsion-free.
+This ideal point has a singleton fiber. Otherwise iterating \(g^{-1}\)
+on another preimage gives the repelling tree end while its ideal
+image stays at the attracting point, contradicting continuity.
+Here the orbit extension obtained using a subgroup of index two
+is equivariant for all of \(F\), since odd prefixes remain a bounded
+distance from adjacent even prefixes and every end is a ray limit.
+Thus no such coincident images could exist. Lemma~\ref{bd:expand}
+for all reduced words would make the parameter interior to
+\(\mathcal R'\), a contradiction. There are no periodic sequences
+in \(\mathcal C\).
+
+\paragraph{Passage from cusps to rotations}
+Choose additional cusp parameters \(q_i\to q_*\) by cusp density.
+Write \(\mathcal C_i\) for their periodic codes in the same abstract
+alphabet, taking all shifts and both orientations. Pass to a
+subsequence with a Hausdorff limit \(\mathcal K\) in the compact
+sequence space. Equivalently, by diagonal extraction the lists of
+factors of every fixed length have stabilized along the subsequence.
+The limiting lists are exactly the language of \(\mathcal K\), by
+compactness and shift invariance. We have
+\begin{equation}\label{bd:inc}
+                        \mathcal C\subseteq\mathcal K .
+\end{equation}
+In fact each factor in the language of \(\mathcal C\) is forced up
+to inversion in some neighborhood of \(q_*\). Every sufficiently
+late \(q_i\) is there, and arbitrarily close to \(q_i\) are the
+power relations just constructed for that particular cusp. Hence
+the factor belongs to the language of \(\mathcal C_i\), which is
+closed under inversion. This yields \eqref{bd:inc}, since a closed
+shift-invariant set is determined by its language.
+
+We describe the signs of the codes of \(\mathcal C_i\) using the
+flat model of Section~\ref{ct:geometry}. Parametrize a nonhorizontal
+straight lift of the additional simple curve by \(x=x_0+\alpha y\),
+with \(y\) increasing. At level \(j\in\Z\) the point is never a
+lattice point. The generator name depends only on the parity of
+\(j\). The sign is
+\[
+                  \epsilon_{j\bmod 2}
+                  (-1)^{\lfloor x_0+j\alpha\rfloor}
+                  \qquad(\epsilon_0,\epsilon_1\in\{1,-1\}).
+\]
+Indeed a translation by even integers preserves the crossing sign,
+and the half-turn taking the next unit interval back to the first
+reverses the transverse direction. The two constants account for
+the choices of coorientation of the disks. The basis comparison in
+Section~\ref{ct:geometry} allows also a swap of generator names.
+Absorb \(\epsilon_{j\bmod 2}=(-1)^{b+cj}\) into \(x_0,\alpha\)
+by adding integers. Reduce the slope modulo two and reflect it if
+necessary using
+\(\lfloor1-z\rfloor=-\lfloor z\rfloor\) for \(z\notin\Z\).
+Shifting only changes the intercept and possibly the first name.
+Reading in reverse and inverting also preserves the normalized slope,
+since \(\lfloor-z\rfloor=-1-\lfloor z\rfloor\) off the integers.
+Thus there is a common \(\beta_i\in[0,1]\) for the sequences of
+\(\mathcal C_i\), with signs as in \eqref{bd:code} at all integer
+indices. Pass to a further subsequence with \(\beta_i\to\beta\).
+
+If \(\beta=p/d\) were rational with \(d>0\), every sequence in
+\(\mathcal K\) would have eventually periodic tails. Indeed take
+approximating sequences and inspect the indices \(j=j_0+2dk\).
+Subtract the even integer \(2pk\) inside the floor. As a function
+of \(k\) the resulting step is \(2d(\beta_i-\beta)\to0\).
+On any fixed finite interval of indices \(k\), for all sufficiently
+large \(i\) there is at most one sign change. The limit therefore
+has at most one change on this entire residue class, proving the
+claim. Shifting a sequence of \(\mathcal C\) out along such a tail
+would put a periodic sequence in \(\mathcal C\). This is impossible.
+
+For irrational \(\beta\) let \(\mathcal K_\beta\) be the closure
+of the codes \eqref{bd:code} for both initial names and intercepts
+nonsingular at every integer index. Then
+\(\mathcal K\subseteq\mathcal K_\beta\). For each approximating
+sequence of codes pass to a limit of the intercepts modulo two.
+At most one index is singular for that intercept. Either possible
+sign at it is realized on any finite window by arbitrarily small
+one-sided perturbations of the intercept, chosen globally nonsingular.
+This proves inclusion. The shift alone is minimal on
+\(\mathcal K_\beta\). Every finite pattern in the closure occurs on
+an open interval of intercepts at a fixed parity. Even shifts act
+on the intercept circle \(\R/2\Z\) by rotation through \(2\beta\),
+with dense forward and backward orbits. An odd shift first adjusts
+the generator name if needed. Even for a singular limiting sequence
+we can visit the interval arbitrarily often in either direction
+while missing its one exceptional index. This proves minimality.
+By \eqref{bd:inc} we have
+\[
+                  \mathcal C=\mathcal K=\mathcal K_\beta .
+\]
+In particular the directed forcing argument now applies to each
+factor. Every omitted string is absent from \(\mathcal C_i\) for all
+large indices along the chosen subsequence, as is its inverse.
+Power relations of value \(I\) arbitrarily near those cusps therefore
+disprove forcing even up to inversion.
+
+For fixed first generator and first sign the intercept ranges in
+one open interval of length one, modulo two. The other \(n-1\)
+indices each cut this interval at one point, all distinct by
+irrationality. Crossing such a point changes exactly one sign which
+never changes back. There are exactly \(n\) patterns, giving
+\(4n\) in all. On a nonsingular segment of length \(n\) the number
+of sign changes equals
+\(\lfloor x+(n-1)\beta\rfloor-\lfloor x\rfloor\).
+Consequently the limiting proportion of changes is \(\beta\),
+uniformly over the language. This proves uniqueness and completes
+Theorem~\ref{bd:theorem}.\hfill\(\square\)
+
+\begin{proof}[Proof of Corollary~\ref{bd:yaari}]
+Take the syllables of each freely reduced power, combining adjacent
+powers of the same generator. If unboundedly many powers occur in
+the indicated language, then it contains the periodic sequence of
+the word in letters. Indeed, it must alternate also at the joins,
+and one can shift the middle of arbitrarily long repetitions to the
+origin and pass to a limit. This argument also allows varying the
+cyclic shift or orientation, since there are only finitely many
+such choices. The geometrically infinite case is therefore excluded.
+At an extra cusp this requires \(V\) to be conjugate to a nonzero
+power of \(W\). To see this, \(W\) is not a proper power since a
+root would preserve the same parabolic point. Its periodic sequence
+thus has least period \(|W|\), which must divide \(|V|\). Conversely
+all those conjugacy classes have cyclically reduced representatives
+which are cyclic shifts of powers of \(W^{\pm1}\), and all their
+powers are forced up to inversion. This is precisely the parabolic
+test for words involving both generators.
+
+The traces of \(ab^{-1},ab,[a,b]\) are respectively
+\(2-q,2+q,2+q^2\). A nontrivial word at a boundary parameter is
+parabolic exactly when its trace is \(2\) or \(-2\).
+The point zero is excluded and the four nonzero solutions are on
+the boundary \cite[Section~4]{yaari}. Trimming an inverse occurrence
+of \((ab^{-1})^{k+1}\) gives \((a^{-1}b)^k\), and similarly for
+the other sign choice. An alternating unit string of length
+\(2N+2\) can be trimmed to \(N\) pairs beginning with either
+prescribed generator. The effective search of
+Section~\ref{bd:expansion} applies also to a period up to inversion,
+by forbidding the two relevant powers at each length.
+\end{proof}
+
+\begin{corollary}[Maximum forced power at a noncusp]\label{bd:max}
+Let \(V\) be a forced string of length \(d\) in case~\textup{(ii)}.
+Let \(I_V\) be the open interval of intercepts modulo two realizing
+its signs in \eqref{bd:code}, excluding singularities only at indices
+\(0,\ldots,d-1\). For even \(d\) the largest \(m\) such that the
+concatenated string \(V^m\) is forced is
+\[
+        \left\lceil \frac{|I_V|}{\operatorname{dist}(d\beta,2\Z)}
+        \right\rceil .
+\]
+For odd \(d\) the largest such \(m\) is one.
+\end{corollary}
+\begin{proof}
+The cut-point argument above gives a single open interval of length
+at most one. An odd length prevents alternation at the join. For
+even \(d\) the starting name of each copy is correct. We need
+\(x,x+d\beta,\ldots,x+(m-1)d\beta\) all in \(I_V\) modulo two.
+In a fixed lift of the interval every consecutive difference has
+absolute value less than one, so it must be the unique representative
+of \(d\beta\) in \((-1,1)\). Its magnitude
+\(\delta=\operatorname{dist}(d\beta,2\Z)\) is positive. Such points
+fit exactly when \((m-1)\delta<|I_V|\), with strict inequality
+because the interval is open. If desired choose the starting point
+outside the countable set of all other singularities as well.
+\end{proof}

@@ -1,0 +1,51 @@
+\def\LUTitle{Freeness and discreteness of rational matrix groups with a unipotent element}
+\def\LUSubject{A trace criterion, normal subgroups and hyperbolic actions}
+\def\LUDisplay{Freeness and discreteness\\of rational matrix groups\\with a unipotent element}
+\def\LUNumber{I}
+\def\LURunning{FREENESS}
+\def\LUKeywords{parabolic generators, rational matrices, free groups, relative growth, acylindrical actions}
+\input{series}
+\begin{document}
+\articlefront
+Let \(X,Y\in\SL(\Q)\) with \(\operatorname{tr}Y=2\), and write
+\(t=\operatorname{tr}X\), \(d=\operatorname{tr}(XY)-t\).
+We prove that \(X,Y\) freely generate if and only if
+\[
+                 d\ne0,\qquad |t+nd|\ge2\quad(n\in\Z).
+\]
+Two adjacent terms suffice to decide the inequalities. The rational
+Lyndon--Ullman theorem follows by taking \(t=2\). We give a related
+test allowing either determinant sign and determine the rational
+parameters in a hyperbolic deformation proposed by Yaari.
+
+For a subgroup of \(\SL(\Q)\) containing a nonidentity unipotent,
+freeness is equivalent to discreteness and absence of torsion.
+Virtual freeness is equivalent to discreteness alone. Neither result
+requires finite generation. If the subgroup is dense in \(\SL(\R)\),
+each noncentral normal subgroup contains a finitely generated dense
+subgroup that is not virtually free. Every acylindrical action of the
+original group on a hyperbolic space has bounded orbits.
+
+\minorheading{Reading guide}
+\noindent Theorem~\ref{rel:tail} counts words in a fixed real box.
+Theorem~\ref{pa:trace} gives the two-generator test, and
+Theorem~\ref{pa:abstract} treats arbitrary rank. For the passage to
+normal subgroups and actions see Theorems~\ref{ng:rational}
+and~\ref{ng:no-wpd}.
+\articlelinks
+
+\input{relative}
+\input{parabolic}
+\input{discrete}
+\input{normal}
+
+\articlechecks{Lean proves the relative growth estimate in
+\code{LU.Relative.eventual\_growth} and its three rational consequences.
+For the trace test and deformation see \code{Audit.oneParabolic} and
+\code{Audit.yaari}. The discreteness implications and trace gap are
+\code{Audit.discreteFree}, \code{Audit.discreteVirtuallyFree} and
+\code{Audit.cuspGap}. The converse implications, finite indices,
+determinant of negative sign and results on normal subgroups and
+actions have written proofs.}
+\input{tmp/pdfs/refs-freeness}
+\end{document}

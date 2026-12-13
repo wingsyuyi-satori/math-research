@@ -1,0 +1,57 @@
+Local comparison of separately exported Challenge and Solution files.
+Windows x86-64, Lean 4.35.0. No Linux sandbox. Trusted local exports only.
+The verification used scripts/compare.py --built --trusted-local-exports --kernels.
+These are selected lines from the local consistency tests. They are not Palomar reports.
+
+Comparing Freeness (8 theorems)
+Freeness Challenge SHA256 e9853964724da5d05540337170b0c2df2bfe9c117e99e74aaac511ceff5539c8
+Freeness Solution SHA256 dd5ee9d8cc46c7763481647221ae0e79592ef074e44dc81bea802f61977d95dd
+WARNING: Sandbox disabled, this run is not trustworthy.
+Lean default kernel accepts the solution
+Your solution is okay!
+lake exit 0 after 195.4 s
+con-ron: accepted 50094 declarations (--verified)
+con-ron exit 0 after 37.0 s
+nanoda_bin exit 0 after 214.3 s
+Passed Freeness: Audit.rational, Audit.kimKoberda, Audit.kernel, Audit.oneParabolic, Audit.yaari, Audit.discreteFree, Audit.discreteVirtuallyFree, Audit.cuspGap
+
+Comparing Laws (3 theorems)
+Laws Challenge SHA256 b2a630a786bfda5b6aab5d87136d5545fd4208428d69a660cda562881f7b4cb9
+Laws Solution SHA256 09a7c524c963e5b65d3fd55523979dbb4ed185f755c0d885166a791ebfa61ff8
+WARNING: Sandbox disabled, this run is not trustworthy.
+Lean default kernel accepts the solution
+Your solution is okay!
+lake exit 0 after 337.2 s
+con-ron: accepted 50115 declarations (--verified)
+con-ron exit 0 after 30.8 s
+nanoda_bin exit 0 after 306.0 s
+Passed Laws: Audit.splitLaw, Audit.polynomialLaw, Audit.lengthWindow
+
+Comparing Relators (4 theorems)
+Relators Challenge SHA256 0bbb15411863fe718bca55751d2a844025f2a4ac78f5d0e15df08785d41a1565
+Relators Solution SHA256 9e426624daf26ddfbc3cbb5593b81cbfcccfacdf04ecf343c73a818329289e17
+WARNING: Sandbox disabled, this run is not trustworthy.
+Lean default kernel accepts the solution
+Your solution is okay!
+lake exit 0 after 136.1 s
+con-ron: accepted 49358 declarations (--verified)
+con-ron exit 0 after 17.2 s
+nanoda_bin exit 0 after 55.8 s
+Passed Relators: Audit.continuants, Audit.atlas22, Audit.fractional22, Audit.denominator22
+
+Comparing Arithmeticity (11 theorems)
+Arithmeticity Challenge SHA256 e7b26d3e5bdac30bac0b6d71527f94671e7d5a888cb90ccf083f057202d91a7d
+Arithmeticity Solution SHA256 0817ca55266ef8ba87ab6006c26210b70a0380f60dcba0e63cd31ec88cead0af
+WARNING: Sandbox disabled, this run is not trustworthy.
+Lean default kernel accepts the solution
+Your solution is okay!
+lake exit 0 after 1270.7 s
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 50441 declarations (--verified)
+con-ron exit 0 after 418.8 s
+Resumed NanoDa on the same Arithmeticity export after a local interruption.
+nanoda_bin exit 0 after 1065.1 s
+Rechecked both saved Arithmeticity digests before and after NanoDa.
+Passed Arithmeticity: Audit.squareTranslation, Audit.integralTarget, Audit.denominatorLifting, Audit.allShifts, Audit.prescribedTarget, Audit.innerSpectrum, Audit.exactEven, Audit.shortestShift, Audit.shortestZero, Audit.shortestDegree, Audit.parabolicReduction
+
+Successful local comparisons recorded here: 26/26 targets.

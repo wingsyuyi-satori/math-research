@@ -1,0 +1,371 @@
+\subsection{Local coordinates for arbitrary denominators}\label{ar:ellipse-extra}
+
+Take \(0<q=s/t<4\) in lowest terms with \(t>1\).
+Let \(S\) be the set of primes dividing \(t\), let \(r=|S|\), and put
+\(\mathbf e=(v_p(t))_{p\in S}\). Retain
+\[
+ E=A_qB^{-1},\qquad \mathcal V=\Gamma_q e_1,\qquad
+ Q(a,c)=a^2-ac+c^2/q,\qquad b=2t-s,\qquad D=s(4t-s).
+\]
+For \(n\ge1\) prime to \(t\), let \(\mathcal V_n\) consist of the
+columns \(v\in\mathcal V\) with \(Q(v)/n\in R_t^\times\).
+We obtain a finite certificate even when different denominator
+primes occur to unrelated powers.
+
+Let \(u\) be a root of \(X^2-bX+t^2\), with conjugate \(\bar u\).
+The discriminant is \(-D\), where \(D\ge4t-1\ge7\). Set
+\(\mathcal O=\Z[u]\) and \(\mathcal O_t=R_t[u]\).
+Identify each column \(v=(a,c)^{\mathsf T}\) with
+\[
+       z=x+yu,\qquad x=a-tc/s,\qquad y=c/s.
+\]
+Then \(z\bar z=x^2+bxy+t^2y^2=Q(v)\), and \(E\) acts by
+multiplication by \(u/t\). For \(v\in\mathcal V\), \(x,y\)
+generate the unit ideal of \(R_t\), since \(a,c\) do and
+\(c\in sR_t\). In particular \(z\in\mathcal O_t\).
+Multiplication by \(\alpha+\beta u\) is the matrix
+\(\alpha I+t\beta E\) in the original column coordinates.
+
+For each \(p\in S\) the two roots \(u_p^+,u_p^-\in\Z_p\)
+reduce to \(0,b\) respectively. They exist by simple root lifting,
+including at \(p=2\) since \(p\nmid b\). Their valuations are
+\(2e_p,0\). For \(z=x+yu\ne0\) in \(\Q(u)\), set
+\[
+       \delta_p(z)=v_p(x+yu_p^+)-v_p(x+yu_p^-),\qquad
+       \delta(z)=(\delta_p(z))_{p\in S}.
+\]
+This is additive under multiplication, vanishes on rational
+scalars, and satisfies \(\delta(u/t)=2\mathbf e\).
+Write \(\delta(v)\) for the vector associated to a column.
+
+\begin{theorem}[Counting with several denominator primes]\label{ar:localorbits}
+Let \(C\) be any subgroup of the centralizer of \(E\) in
+\(\Gamma_q\). Put
+\[
+ L_C=\{\delta(g e_1)\mid g\in C\},\qquad
+ \mathcal R_n=\{\rho\in\Z/n\Z\mid \rho^2+b\rho+t^2=0\},
+\]
+with \(\mathcal R_1\) a singleton. Use its sole element for the residue
+when \(n=1\). The map
+\[
+ C\backslash\mathcal V_n\longrightarrow
+       (\Z^S/L_C)\times\mathcal R_n,\qquad
+ Cv\longmapsto \bigl(\delta(v)+L_C,\ x/y\bmod n\bigr)
+\]
+is well defined. In the nonarithmetic case it is injective.
+In the arithmetic case each nonempty fiber contains infinitely
+many distinct values of \(Q\).
+\end{theorem}
+
+\begin{proof}
+Every rational matrix commuting with \(E\) has the form
+\(\alpha I+t\beta E\), as its action on the basis \(e_1,Ee_1\)
+is determined by its first column. Thus elements of \(C\) act
+by multiplication by elements of \(\mathcal O_t\) of norm one,
+since the multiplier is the image of \(e_1\) and its norm is the
+determinant.
+In particular \(L_C\) is a subgroup and the first coordinate is
+well defined. For \(n>1\), \(y\) is invertible modulo \(n\), since
+a prime dividing \(n\) and \(y\) would divide \(x\) by the norm
+equation. Thus \(\rho=x/y\bmod n\) belongs to \(\mathcal R_n\).
+Multiplication by \(\alpha+\beta u\) changes the coordinates to
+\[
+           x'=\alpha x-t^2\beta y,\qquad
+           y'=\beta x+(\alpha+b\beta)y.
+\]
+If \(x\equiv\rho y\bmod n\), then \(x'\equiv\rho y'\bmod n\).
+This proves invariance.
+
+Suppose two columns have the same label. After acting by \(C\)
+assume \(\delta(z_1)=\delta(z_2)\).
+Their common residue implies
+\(z_1\overline{z_2}\in n\mathcal O_t\), since modulo \(n\) this
+product is \(y_1 y_2(\rho+u)(\rho+\bar u)=0\).
+Thus \(w=z_1/z_2\) and its inverse belong to \(\mathcal O_t\).
+At every \(p\in S\) the two valuations of \(w\) are equal, say to
+\(k_p\). Hence \(w_0=w\prod_{p\in S}p^{-k_p}\) and its inverse
+lie in \(\mathcal O\). Indeed their two components are integral
+at each \(p\in S\), and \(u_p^+-u_p^-\) is a unit, so both rational
+coefficients are integral there and already integral away from \(S\).
+The norm of \(w_0\) is one. The identity
+\[
+              4(x+yu)(x+y\bar u)=(2x+by)^2+Dy^2
+\]
+shows that \(\mathcal O^\times=\{\pm1\}\). Thus \(w\) is rational.
+
+If the columns are \(g_i e_1\), the matrix \(g_2^{-1}g_1\) has
+first column \(w e_1\). In the nonarithmetic case this forces
+\(w=1\). Indeed if \(w\ne\pm1\), conjugating \(B\) by this matrix
+and its inverse gives the multipliers \(w^2,w^{-2}\), at least
+one nonintegral, contradicting Theorem~\ref{ar:lift}.
+The sign \(-1\) would force \(s\mid2\), also an arithmetic case
+by Corollary~\ref{ar:fixedentry} applied to \(A_q U((1-t)/s)\).
+This proves injectivity.
+
+In the arithmetic case take \(h>0\) with \(t^h\equiv1\pmod s\).
+Right multiplication by \(\operatorname{diag}(t^h,t^{-h})\)
+and its powers rescales a first column without changing either
+label. This gives infinitely many distinct norms, all preserved
+by \(C\).
+\end{proof}
+
+\begin{corollary}[A certificate using commuting matrices]\label{ar:localdet}
+The group \(\Gamma_q\) is arithmetic if and only if there are
+\(r\) matrices \(g_1,\ldots,g_r\in\Gamma_q\) commuting with \(E\)
+for which
+\[
+    J=\big|\det(\delta(g_1 e_1),\ldots,\delta(g_r e_1))\big|>0
+    \quad\text{and}\quad
+    \#\{Q(v)\mid v\in\mathcal V_1\}>J.
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{ar:localorbits} to the group generated by
+the \(g_i\). The index of \(L_C\) is \(J\), so in the nonarithmetic
+case at most \(J\) different norms occur.
+
+Conversely suppose \(\Gamma_q=\Gamma_1(s,R_t)\).
+Since \(e_1\in\mathcal V_1\), infinitely many norms occur.
+We give an elementary construction of a matrix for each \(p\in S\)
+with only its \(p\)-coordinate nonzero in the determinant test.
+For \(j\ge1\), pigeonhole the residues of \(X+Y u_p^+\bmod p^j\)
+for \(0\le X,Y\le\lfloor p^{j/2}\rfloor\).
+Taking differences gives \(z_j=x_j+y_j u\ne0\) with
+\[
+          v_p(x_j+y_j u_p^+)\ge j,\qquad
+          z_j\bar z_j=c_jp^j,\qquad
+          1\le c_j\le(1+t)^2,
+\]
+since \(|u|=t\). Here \(c_j\) is an integer.
+On an infinite subsequence fix \(c_j=c\) and \(z_j\bmod c\mathcal O\).
+Then \(\delta_p(z_j)\ge j-v_p(c)\), so choose two terms with
+different \(p\)-coordinates. Their quotient \(w=z_j/z_i\)
+lies in \(\mathcal O[1/p]^\times\), since \(z_j\bar z_i\) and
+\(z_i\bar z_j\) belong to \(c\mathcal O\). The unit \(w/\bar w\)
+has norm one and nonzero \(p\)-coordinate, and all its other
+coordinates vanish. Raise it to a positive power congruent to
+one modulo \(s\mathcal O_t\), possible by finiteness of the quotient.
+The resulting multiplication matrix has determinant one and is
+congruent to \(I\) modulo \(sR_t\). It belongs to \(\Gamma_q\)
+and commutes with \(E\), as required.
+\end{proof}
+
+\paragraph{A bound using just the original elliptic element}
+Fix \(p_0\in S\) and write \(e_0=e_{p_0}\). For \(v\in\mathcal V_n\)
+put
+\[
+    B_0(v)=\max_{p\in S}
+      |e_0\delta_p(v)-e_p\delta_{p_0}(v)|.
+\]
+In the nonarithmetic case the number of \(\langle E\rangle\)-orbits
+with \(B_0(v)\le H\), for \(H\ge0\), is at most
+\[
+      2e_0\,\#\mathcal R_n\,\bigl(1+\lfloor 2H/e_0\rfloor\bigr)^{r-1}.
+\]
+Indeed take \(C=\langle E\rangle\), so \(L_C=2\Z\mathbf e\).
+Fix the residue of \(\delta_{p_0}\) modulo \(2e_0\).
+Each signed difference in the maximum is then fixed modulo \(e_0\),
+giving the stated number of choices in \([-H,H]\).
+Together these data determine \(\delta\) modulo \(2\Z\mathbf e\).
+
+\begin{corollary}[Small integral representatives]\label{ar:localheight}
+For \(v\in\mathcal V_n\) put
+\[
+       M(v)=\min_{j\in\Z}
+                     \prod_{p\in S}p^{|\delta_p(v)+2j e_p|}.
+\]
+Every column with \(B_0(v)=0\) has \(M(v)\le t\).
+In particular the bound \(M(v)\le t\) is automatic for a prime
+power denominator. In general \(n>1\) implies \(4nM(v)\ge D\).
+
+Suppose \(\Gamma_q\) is nonarithmetic. The columns in
+\(\mathcal V_1\) with \(M(v)\le t\) form the orbit of \(e_1\),
+with at most one additional \(\langle E\rangle\)-orbit when
+\(s=4t-1\). Such an additional orbit must contain
+\[
+             \lambda(2t,s)^{\mathsf T},\qquad
+             \lambda\in R_t^\times,\qquad
+             \lambda\equiv2\pmod{sR_t},
+\]
+and has constant norm \(t\lambda^2\ne1\).
+\end{corollary}
+\begin{proof}
+When \(B_0(v)=0\), \(\delta(v)\) is a rational multiple of
+\(\mathbf e\). Adding a multiple of \(2\mathbf e\) makes the
+absolute value of this coefficient at most one. The resulting
+product is at most \(t\).
+
+For general \(v\), first act by \(E^j\) for a minimizing \(j\).
+Multiply the coordinates \(x,y\) by a common rational unit in
+\(R_t\) to obtain a primitive pair \(X,Y\in\Z\).
+This is possible because \(x,y\) generate the unit ideal of \(R_t\).
+At each \(p\in S\) the valuations of \(X+Y u_p^\pm\) are both
+nonnegative and at least one is zero. Indeed if both residues
+vanished, subtracting them would give \(p\mid Y\), since
+\(u_p^+-u_p^-\) is a unit, and then \(p\mid X\).
+The sum of the two valuations is the absolute value of their
+difference.
+The prime factors away from \(S\) are unchanged, so
+\[
+                4nM(v)=(2X+bY)^2+DY^2.
+\]
+If \(Y=0\), primitivity forces \(X=\pm1\) and \(n=M(v)=1\).
+This proves the bound for \(n>1\). In the nonarithmetic case
+such a column with \(Y=0\) belongs to the orbit of \(e_1\),
+by the proportionality argument in Theorem~\ref{ar:localorbits}.
+
+Take \(n=1\), \(M(v)\le t\) and \(Y\ne0\).
+Then \(D\le4t\), which, excluding the arithmetic case \(s=1\),
+forces \(s=4t-1\). Thus \(|Y|=1\), \(M(v)=t\) and
+\(2X+bY=\pm1\). Up to sign the pairs are \((t,1),(t-1,1)\),
+exchanged up to sign by one step of \(E\) or its inverse.
+Consequently each such orbit contains a rational unit multiple
+of \((2t,s)^{\mathsf T}\). There can be only one such orbit by
+the same proportionality argument. The first coordinate gives
+\(2t\lambda\equiv1\pmod{sR_t}\), equivalent to the stated
+congruence. If \(t\lambda^2=1\), then \(t\) is a square and the
+first coordinate is \(\pm2\sqrt t\), neither of which is one
+modulo \(4t-1\).
+\end{proof}
+
+In the arithmetic case rescaling \(e_1\) as in
+Theorem~\ref{ar:localorbits} gives infinitely many norms already at
+\(n=M(v)=1\). With several denominator primes there is no claim
+that all the columns have \(M(v)\le t\).
+
+\paragraph{Which labels are possible}
+There is a finite test for whether a given label
+\((\mathbf d+L_C,\rho)\) is attained in the arithmetic case.
+Take the specified representative \(\mathbf d\) and enumerate
+the primitive integer pairs with
+\[
+           X^2+bXY+t^2Y^2=n\prod_{p\in S}p^{|d_p|}.
+\]
+Keep the pairs with \(\delta(X+Yu)=\mathbf d\),
+\(X\equiv\rho Y\pmod n\), and \(X+tY\bmod s\) in the subgroup
+of \((\Z/s\Z)^\times\) generated by \(-1\) and the primes in \(S\).
+Omit the last condition when \(s=1\).
+The signs of nonzero \(d_p\) can be checked modulo \(p\)
+alone. For such a prime, \(d_p>0\) corresponds to \(p\mid X\)
+and \(d_p<0\) to \(p\mid X+bY\).
+
+If a column in the fiber exists, act by \(C\) to give it the chosen
+\(\mathbf d\), then clear denominators and common factors by an
+\(R_t\)-unit as in Corollary~\ref{ar:localheight}. The resulting
+pair passes all three tests, whether or not \(\Gamma_q\) is
+arithmetic. Conversely, a surviving pair gives an \(R_t\)-unit
+multiple of \((X+tY,sY)^{\mathsf T}\) with first entry congruent
+to one modulo \(sR_t\). Its entries generate \(R_t\), since the
+pair was primitive and the first entry is prime to \(s\).
+Complete this column to a matrix in \(\SL(R_t)\). The determinant
+condition forces its lower right entry to be one modulo \(sR_t\),
+so in the arithmetic case the matrix belongs to \(\Gamma_q\).
+
+\begin{proposition}[A congruence obstruction at the endpoint]\label{ar:endpointcong}
+Let \(s=4t-1\) with \(t\) odd. In the nonarithmetic case any
+additional orbit of Corollary~\ref{ar:localheight} has
+\(\lambda<0\). In particular the residue \(-2\) must belong
+to the subgroup of \((\Z/s\Z)^\times\) generated by the primes
+in \(S\).
+
+For \(t=p^e\), with \(p\) an odd prime, one must have
+\[
+          \lambda=-p^k,\qquad p^k\equiv-2\pmod s,\qquad
+          Q=t p^{2k}>t^{1+\log_2 t},\qquad k\ge1.
+\]
+Writing \(h\) for the order of \(p\) modulo \(s\), the only
+possible values of \(Q\) on this orbit are odd positive powers
+of \(p^h\), and \(p^h>t^{1+\log_2 t}\).
+The congruence has the following exact tests.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item If \(e\) is odd, it is soluble if and only if the order
+of \(-2\) modulo \(s\) is odd. In particular it fails if \(s\)
+has a prime divisor congruent to \(5\) or \(7\) modulo \(8\).
+\item If \(e=2d\), the congruence is soluble if and only if
+\(h\) is even and
+\(p^{h/2}\equiv-2p^d\pmod s\).
+\end{enumerate}
+For example, an additional orbit is excluded when
+\(p\equiv4\pmod5\) and \(e\) is odd, or when
+\(p\equiv2,8\pmod{15}\) and \(e\equiv2\pmod4\).
+\end{proposition}
+\begin{proof}
+Since \(s\equiv3\pmod8\), quadratic reciprocity gives, for each
+\(p\in S\), the Jacobi symbols
+\[
+      \left(\frac{p}{s}\right)
+        =(-1)^{(p-1)/2}\left(\frac{-1}{p}\right)=1,\qquad
+      \left(\frac{2}{s}\right)=\left(\frac{-1}{s}\right)=-1.
+\]
+Thus \(\lambda\equiv2\pmod{sR_t}\) forces the negative sign.
+If \(t\equiv-1\pmod5\) and every \(p\in S\) is \(\pm1\pmod5\),
+then \(5\mid s\) and \(-2\) cannot lie in the indicated subgroup.
+This includes the first example. In the second example both \(3\)
+and \(5\) divide \(s\). They force \(k\) even and odd respectively.
+
+For \(t=p^e\) write \(\lambda=-p^k\). The power \(Q=p^{e+2k}\)
+cannot be less than one, as the matrix
+\(g^*A_q^{-1}g\) with \(g e_1=\lambda(2t,s)^{\mathsf T}\)
+has top left entry \(Q\), where
+\(g^*=\operatorname{diag}(1,q)g^{\mathsf T}\operatorname{diag}(1,1/q)\)
+reverses products and interchanges \(A_q,B\).
+This would contradict Corollary~\ref{ar:fixedentry}.
+Since \(Q\ne1\) and \(Q\equiv1\pmod s\), one has \(Q\ge4t\)
+and \(k\ge1\).
+
+If \(e\) is odd, the congruence implies
+\(p^{2k+e}\equiv1\pmod s\), so \(p\) and hence \(-2\) have odd
+order. Conversely an element of odd order is a power of its
+square. Here that square is \(4\equiv p^{-e}\pmod s\).
+Modulo a prime congruent to \(5\) or \(7\) modulo \(8\),
+\(-2\) is a nonsquare and thus has even order.
+
+If \(e=2d\), the condition is \(p^{k+d}\equiv-2p^d\pmod s\).
+Its right hand side has order two, since \(4p^{2d}=s+1\)
+and \(2p^d+1<s\). The cyclic group generated by \(p\) contains
+this element exactly under the test in \textup{(ii)}.
+
+In either case \(2k+e\) is an odd multiple of \(h\).
+For odd \(e\) this follows by parity, and for even \(e\) it follows
+from \(k+d\equiv h/2\pmod h\). Also \(h>e\), since \(p^e<s\).
+For the least nonnegative solution \(k_0<h\), the odd multiple
+\(2k_0+e\) is strictly less than \(3h\), hence equals \(h\).
+Write \(k_0=me+j\), \(0\le j<e\).
+As \(4t\equiv1\pmod s\), one has
+\[
+         s\mid p^j+2\cdot4^m,\qquad
+         4^m\ge (4t-1-t/p)/2>t .
+\]
+Consequently \(Q\ge p^h\ge t^{1+2m}>t^{1+\log_2 t}\).
+\end{proof}
+
+The tests concern the congruence alone. Solubility does not
+supply a column of the orbit.
+
+\begin{lemma}[The matrix in the additional orbit]\label{ar:endpointmatrix}
+Suppose \(s=4t-1\) and \(\Gamma_q\) is nonarithmetic.
+If \(v=\lambda(2t,s)^{\mathsf T}\in\mathcal V\), put \(a=2t\lambda\).
+All the matrices in \(\Gamma_q\) with first column \(v\) are
+\[
+         L(q/2)\operatorname{diag}(a,a^{-1})U(1/2) B^j,
+                          \qquad j\in\Z .
+\]
+\end{lemma}
+\begin{proof}
+Write \(g=\left(\begin{smallmatrix}a&b'\\qa/2&d\end{smallmatrix}\right)\)
+for one such matrix. The sign change \(J=\operatorname{diag}(1,-1)\)
+normalizes \(\Gamma_q\), and the determinant identity gives
+\[
+                  g^{-1}A_qJgJ=U(-2b'/a)\in\Gamma_q.
+\]
+Therefore \(2b'/a\) is integral by Theorem~\ref{ar:lift}.
+If it were even, right multiplication by a power of \(B\) would
+give a lower triangular matrix with diagonal \(a,a^{-1}\).
+The value \(a=-1\) is impossible by reduction modulo \(s\).
+For \(a=1\) we obtain \(L(q/2)\). Otherwise conjugating \(A_q\)
+by the triangular matrix and its inverse gives a lower
+translation \(L(qx)\) with \(x\notin\Z\).
+Interchange of the generators contradicts Theorem~\ref{ar:lift}.
+Thus \(b'/a\in1/2+\Z\), and the determinant condition gives
+exactly the displayed family.
+\end{proof}

@@ -1,0 +1,40 @@
+\paragraph{An arithmetic consequence of the certificates}
+For these six inputs one can recover all the elementary powers with
+denominators supported on \(t\) directly from the shorter lists.
+For the product \(W\) represented by the list \texttt{zero}, write
+\[
+       W=\begin{pmatrix}u&0\\q e&u^{-1}\end{pmatrix}.
+\]
+The same rational matrix multiplication gives the following entries.
+\[
+\begin{array}{c@{\quad}cc}
+\toprule
+ q & u & e \\
+\midrule
+ 51/13 &13^{-4}&-267/13^{15}\\
+ 67/17 &1&-1712/17^{15}\\
+ 74/19 &1&1/19^{13}\\
+ 75/19 &1&1/19^{17}\\
+ 83/21 &3/7^9&-3158/(3^{18}7^{14})\\
+ 87/22 &11^8/2^4&-23/(2^{13}11^{17})\\
+\bottomrule
+\end{array}
+\]
+Here \(A_q^z=L(qz)\) and \(B^z=U(z)\) for rational \(z\).
+If \(u=1\), then \(W=A_q^e\), and the denominator of \(e\)
+in lowest terms is divisible by \(t\). Thus the integer span of
+\(1,e\) contains \(1/t\). Otherwise \(W^{\pm1}A_q W^{\mp1}
+=A_q^{u^{\mp2}}\). For \(u=a/b\) in lowest terms the integer span
+of \(u^2,u^{-2}\) is \((ab)^{-2}\Z\), since \(\gcd(a^4,b^4)=1\).
+In all three such rows \(t\mid a^2b^2\). Hence \(A_q^{1/t}\) is
+in the group in every case. Conjugation by \(\operatorname{diag}(t,1)\)
+takes the generators to \(A_q^{1/t},B^t\), so by iteration and
+interchange of the two generators we obtain
+\[
+       \langle A_q,B\rangle
+           =\langle L(s\Z[1/t]), U(\Z[1/t])\rangle.
+\]
+This deduction uses only the displayed certificate data.
+The elementary coefficients are checked in \code{scripts/six\_units.py}.
+The final identification with the congruence group follows from
+\cite[Theorem~D]{ar:hao}.

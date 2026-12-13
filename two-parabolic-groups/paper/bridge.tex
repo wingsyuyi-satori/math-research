@@ -1,0 +1,161 @@
+\subsection{One prescribed parabolic on the upper half of the interval}
+\label{ar:bridge}
+
+Write
+\[
+ H_x(r)=U(x)L(r)U(-x)=
+ \begin{pmatrix}1+rx&-rx^2\\r&1-rx\end{pmatrix}.
+\]
+We will use two elementary facts. First, for each integer \(m\),
+\(\Gamma_{mr}\subseteq\Gamma_r\). Second,
+\begin{equation}\label{ar:cusp}
+            H_x(r)\in\Gamma_r\quad\Longleftrightarrow\quad
+            U(x)\in N_r .
+\end{equation}
+Indeed, the forward implication gives inclusion under conjugation
+by \(U(x)\), by testing the generators. Sign reversal gives the same
+inclusion for \(U(-x)\). The converse follows from the definition of
+the normalizer.
+
+\begin{theorem}[A global reduction]\label{ar:reduction}
+The following assertions are equivalent. All fractions in the
+statements are in lowest terms.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For every \(q=s/t\) with \(t>1\) and \(0<|q|<4\),
+one has \(U(1/t)\in\Gamma_q\).
+\item For every \(q=s/t\) with \(t>1\) and \(2<q<4\),
+writing \(p\) for the least prime divisor of \(t\), one has
+\[
+                \begin{pmatrix}1+q/p&-q/p^2\\q&1-q/p\end{pmatrix}
+                        \in\Gamma_q .
+\]
+\end{enumerate}
+For a fixed \(q\) in \textup{(ii)}, put \(k=\operatorname{ord}_s(p)\).
+The conclusion in \textup{(i)} at \(q\) follows from at most \(k\)
+tests in \textup{(ii)}, all with the same prime \(p\).
+\end{theorem}
+
+Theorem~\ref{ar:lift} identifies \textup{(i)} with arithmeticity for all
+these rational parameters. The equivalence leaves the universal
+membership assertion in \textup{(ii)} open. Its reverse direction
+uses the assertion at several inputs.
+
+\begin{proof}
+Given \textup{(i)}, take the \(t/p\)-th power to obtain \(U(1/p)\)
+and conjugate \(L(q)\). For the reverse direction we start with a
+single step.
+
+\emph{Transport of an entry.} Let \(r\ne0\) and suppose
+\(H_{1/p}(r)\in\Gamma_r\). By \eqref{ar:cusp} and interchange,
+\(U(1/p)\) and \(L(r/p)\) lie in \(N_r\). Conjugation by
+\(T_{r/p}\) is the map
+\[
+ F:\begin{pmatrix}a&b\\c&d\end{pmatrix}
+ \longmapsto\begin{pmatrix}d&pc/r\\rb/p&a\end{pmatrix}.
+\]
+It sends \(L(r/p^2), U(1)\) to \(U(1/p), L(r/p)\), respectively.
+Thus \(F(\Gamma_{r/p^2})\subseteq N_r\).
+
+Suppose \(g\in\Gamma_{r/p^2}\) has bottom right entry \(p^{-k}\),
+where \(k>0\). The bottom right entry of \(F(g^{-1})\) is again
+\(p^{-k}\). Lemma~\ref{ar:normalentry} applied in \(N_r\) gives
+\(U(1/p^{2k})\in\Gamma_r\). Taking powers and using interchange puts
+both \(U(1/p)\) and \(L(r/p)\) in \(\Gamma_r\). This improves the
+inclusion to \(F(\Gamma_{r/p^2})\subseteq\Gamma_r\), so the same
+entry is now realized in \(\Gamma_r\).
+
+\emph{Producing the tests.} Assume \textup{(ii)} and fix \(2<q=s/t<4\)
+with \(t>1\). Write \(q_j=q/p^{2j}\). The test at \(q_0=q\) is
+given. For each \(1\le j<k\), use the test at the additional point
+\[
+ r_j=\begin{cases}
+ q+q_j &\text{if } q\le3,\\
+ q-q_j &\text{if } q>3 .
+ \end{cases}
+\]
+Since \(p^{2j}\ge4\), each point is in \((2,4)\). Before reduction
+its numerator \(s(p^{2j}\pm1)\) is prime to \(p\), and its
+denominator \(tp^{2j}\) has least prime factor \(p\). Thus the
+reduced denominator still has least prime factor \(p\).
+Both \(r_j\) and \(q\) are integral multiples of \(q_j\). The two
+matrices \(H_{1/p}(r_j)\) and \(H_{1/p}(q)\) therefore belong to
+\(\Gamma_{q_j}\). The identity
+\[
+                  H_x(u)H_x(v)^{-1}=H_x(u-v)
+\]
+gives \(H_{1/p}(q_j)\in\Gamma_{q_j}\) in the appropriate order.
+
+\emph{Starting the descent.} Write \(p^k=1+sC\). At level \(k\) the
+matrix
+\[
+                  L(q_k)^{-Ctp^k} U(1)
+\]
+has bottom right entry \(1-Cs/p^k=p^{-k}\). Applying the transport
+step for \(j=k-1,\ldots,0\) gives \(U(1/p)\in\Gamma_q\).
+The elementary implication \textup{(iv)} to \textup{(iii)} in
+Theorem~\ref{ar:lift} gives \(U(1/t)\). This argument works with any
+positive \(k\) such that \(p^k\equiv1\pmod s\).
+
+\emph{Covering the interval.} It remains to consider \(0<q=s/t<2\).
+Take \(m=\lfloor2/q\rfloor+1\), so \(2<mq\le2+q<4\). If \(mq\)
+is nonintegral, its group supplies a nonintegral translation in
+\(\Gamma_q\), and Theorem~\ref{ar:lift} applies. Otherwise
+\(ms=3t\) and \(t\le s\). Coprimality gives \(s\mid3\), hence
+\(s=3,t=2\). Here \(L(-3/2)U(1)\) has bottom right entry \(-1/2\).
+Lemma~\ref{ar:normalentry} suffices. Finally
+\(\Gamma_{-q}=\Gamma_q\).
+\end{proof}
+
+\begin{remark}[Fewer tests]\label{ar:shortbridge}
+The descent itself works for any reduced positive \(s/t\), \(t>1\),
+with the required tests available at the levels in question.
+For this refinement let \(e=v_p(t)\), and take any \(h>0\)
+such that \(p^h\equiv\epsilon\pmod s\) with \(\epsilon=\pm1\).
+Set
+\[
+              J=\max\{0,\lceil(h-e)/2\rceil\}.
+\]
+Only the levels \(0\le j<J\) require tests. Indeed,
+\(p^h\mid tp^{2J}\), so
+\(m=(\epsilon-p^h)tp^{2J}/(sp^h)\) is an integer, and
+\(L(q_J)^mU(1)\) has bottom right entry \(\epsilon p^{-h}\).
+The transport argument uses the square of this entry. For \(J=0\),
+Lemma~\ref{ar:normalentry} already supplies the required translation.
+\end{remark}
+
+\begin{corollary}[A test without a prescribed prime]\label{ar:terminal}
+The assertions of Theorem~\ref{ar:reduction} are also equivalent
+to the following statement. For every nonintegral rational \(q\)
+in \((0,4)\), there is a rational \(x\notin\Z\) with
+\(H_x(q)\in\Gamma_q\).
+\end{corollary}
+
+\begin{proof}
+The forward direction uses \(x=1/t\). Conversely, suppose that
+\(\Gamma_q\) is nonarithmetic for some such \(q=s/t\).
+By \eqref{ar:cusp} and Proposition~\ref{ar:normalbound},
+\(P_q\ne\Z\) gives a prime \(p\mid t\) with \(U(1/p)\in N_q\).
+Then \(\Gamma_{q/p^2}\) is nonarithmetic as well. Otherwise it
+contains a diagonal matrix with bottom right entry \(p^{-h}\)
+for some \(h>0\) with \(p^h\equiv1\pmod s\), by
+Theorem~\ref{ar:lift}. The transport step above contradicts the
+choice of \(q\).
+
+Repeat while the normalizer admits a fractional translation.
+After \(j\) steps the new denominator is \(tM^2\) for a product \(M\)
+of \(j\) primes dividing \(t\), and the numerator is still \(s\).
+By Proposition~\ref{ar:normalbound},
+\[
+                  2j+1\le\tau(tM^2)\le\varphi(s)/2 .
+\]
+Thus the process stops at a nonintegral parameter in \((0,4)\)
+whose normalizing translations are exactly the integers. This
+contradicts the proposed test.
+\end{proof}
+
+There is an equivalent description using only entries of elements
+of the group. Every determinant-one matrix of trace two with lower
+left entry \(q\ne0\) is \(H_x(q)\) for a unique \(x\), obtained by
+subtracting one from its upper left entry and dividing by \(q\).
+Integer \(x\) give exactly the conjugates of \(L(q)\) by powers of
+\(B\). The corollary asks for one further such matrix at each input.

@@ -1,0 +1,147 @@
+\begin{proposition}[First derived set at fixed length]\label{de:firstderived}
+Membership of an algebraic point in \(R_h'\) is decidable. Over the
+real line \(R_h'=E_h\) for even \(h\). In either space the following
+finite criterion describes the only undecided layer in
+Theorem~\ref{de:closure}.
+
+Let \(m(q)=h\). For each length \(h\) string singular at \(q\),
+take the matrix \(H\) used in Theorem~\ref{de:closure}, now as a
+polynomial in \(z\). Put \(\epsilon=(-1)^{h+1}\).
+Then \(q\in R_h'\) if and only if there are two such matrices
+\(H_i=\left(\begin{smallmatrix}a_i&b_i\\c_i&d_i\end{smallmatrix}\right)\)
+and a sign \(\delta\) such that
+\begin{equation}\label{de:pair}
+ c_1=-\epsilon c_2,\qquad
+ N=\frac{\epsilon d_2-a_1}{c_1},\qquad
+ M=\frac{\epsilon a_2-d_1}{c_1}=\delta N
+\end{equation}
+as rational functions, with \(N\) having a pole at \(q\).
+\end{proposition}
+
+\begin{proof}
+Whenever \(c_1=-\epsilon c_2\), define \(N,M\) by the two
+quotients, temporarily without requiring \(M=\delta N\).
+At \(z\ne0\) with \(c_1(z)\ne0\) they are the unique exponents
+solving
+\[
+          U(N)H_1 U(M)=\epsilon\operatorname{adj}(H_2).
+\]
+Indeed the three entries other than the upper right give precisely
+these equations. The determinants then determine the remaining
+entry. For nonzero integer exponents this gives a cyclic relation
+of length \(2h+2\). In even length the factors \(J\) are removed
+using \(J B^M J=z A_z^M\) and \(J^2=zI\), interchanging the
+generator types of the second string. Thus \eqref{de:pair} suffices,
+by taking points tending to the pole where \(N\) is a nonzero
+integer, as in \eqref{de:pole}.
+
+Conversely, approach \(q\) by distinct points of \(R_h\).
+In the first argument of Theorem~\ref{de:closure} both halves
+beside the chosen divergent exponent have length exactly \(h\),
+since \(m(q)=h\). Arrange the divergent power as \(B^N\), writing
+the opposite exponent as \(M\). The two intervening strings give
+the displayed matrix equation. For even \(h\), the second block
+\(W'\) starting at \(B\) gives \(H_2=JW'=(JW'J^{-1})J\).
+At least one string is fixed and singular at \(q\) on a subsequence,
+since any zero reciprocal digit within a half would have split
+that half into shorter factors in \eqref{de:split}. The equation
+\(c_1=-\epsilon c_2\) at the approaching points now implies that
+the other lower left entry tends to zero as well. Dividing this
+entry by \(z\) and the product of its digits and applying
+\eqref{de:split} again forces this string also to be fixed and
+singular after passage to a subsequence. The lower left equation
+therefore holds identically. Discarding the finitely many zeros
+of \(c_1\), the exponents are given by the stated rational functions,
+and \(N\) must have a pole.
+
+Put \(g_i=(d_i-a_i)/c_i\). If one \(g_i\) has a pole at \(q\),
+use that block \(H\) followed by the block with all digits negated.
+The second matrix is \(\epsilon S H S\) in the notation of
+Theorem~\ref{de:closure}. This gives \(N=g_i,\ M=-N\).
+Otherwise \(N-M=g_1-g_2\) is bounded near \(q\).
+It takes integer values along the sequence, so is identically
+constant. The constant is zero since \(\deg a_i,\deg d_i<\deg c_i\).
+This proves necessity. At a positive real root and even \(h\)
+the determinant \(-q<0\) forces distinct diagonal entries, so the
+single-block pole construction always applies. Reflect to handle
+negative \(q\). For the decision claim, apply the finite singular
+search in Proposition~\ref{de:decision} until the first singular
+length or the cutoff \(h\). Use Theorem~\ref{de:closure} off the
+layer \(m(q)=h\), including at zero, and test the finite list of
+pairs on that layer.
+\end{proof}
+
+\begin{proposition}[Rational accumulation on the last layer]\label{de:ratlim}
+If \(q\in\R\) and \(m(q)=h\), the condition
+\(q\in (R_h\cap\Q)'\) is decidable and implies
+\([\Q(q):\Q]\le2\). In particular, for the witnesses of
+Theorem~\ref{de:infinite} of degree at least three, there is an
+interval about each witness in which every nonzero rational parameter
+requires at least \(2h+4\) syllables, with \(h=m(q)\).
+\end{proposition}
+
+\begin{proof}
+Use the finite list of pairs in Proposition~\ref{de:firstderived},
+retaining \(c_1=-\epsilon c_2\) and the two quotient formulas, without
+requiring \(M=\delta N\). If there are rational approximants,
+the necessity argument there supplies such a fixed pair with
+\(N\) having a pole at \(q\), and \(N,M\) both taking nonzero
+integer values simultaneously at the approximants. Consider only
+pairs with this pole and \(M\) not identically zero.
+
+Write \(N=A/B,\ M=C/B\) with integral polynomials, cancelling all
+common polynomial factors over \(\Q\). Both numerators have degree
+less than \(d=\deg B\). Homogenize all three to degree \(d\), denoting
+the resulting forms by a tilde. If \(z=a/b\) in lowest terms gives
+two integer values then
+\(\widetilde B(a,b)\) divides both \(\widetilde A(a,b)\)
+and \(\widetilde C(a,b)\). By a polynomial B\'ezout identity
+and clearing denominators, \(\widetilde B(a,b)\) divides \(K b^l\)
+for fixed effectively computable integers \(K\ne0,\ l\ge0\).
+Since \(\gcd(\widetilde B(a,b),b)\) divides the leading coefficient
+\(b_d\) of \(B\), we have
+\[
+              0<|\widetilde B(a,b)|\le |K b_d^l|.
+\]
+Let \(P\) be the primitive minimal polynomial of \(q\).
+It divides \(B\). Along a sequence tending to \(q\), the absolute
+value of the homogenization of any other irreducible factor
+tends to infinity with the denominator. Thus necessarily
+\(B=\lambda P^s\) for a nonzero integer \(\lambda\) and \(s\ge1\).
+If \(\deg P\ge3\), Thue's theorem \cite{thue} gives only finitely many
+integer solutions for the finitely many nonzero values of
+the binary form \(P^{\rm hom}\) allowed by the bound.
+This proves the degree restriction.
+
+For the converse and decision procedure suppose \(B=\lambda P^s\)
+with \(\deg P=1\) or \(2\), and let \(f=P^{\rm hom}\).
+For each allowed nonzero value \(t=f(a,b)\) test whether the integer
+level \(f=t\) contains a vector on which both numerator forms vanish
+modulo \(|\lambda t^s|\). Coprimality need no longer be imposed,
+since the quotients are homogeneous of degree zero.
+
+For a linear form the level is an affine integer line and the
+congruences are periodic along it. One solution yields infinitely
+many distinct rational slopes tending to \(q\).
+For \(f(X,Y)=uX^2+vXY+wY^2\), the discriminant
+\(D=v^2-4uw\) is positive and nonsquare.
+Choose positive integers \(a_0,b_0\) satisfying
+\(a_0^2-D b_0^2=1\) by Pell's theorem. The matrix
+\[
+ \begin{pmatrix}
+ a_0-vb_0&-2wb_0\\2ub_0&a_0+vb_0
+ \end{pmatrix}
+\]
+has determinant one, preserves \(f\), and has the two zero lines of
+\(f\) as eigenlines. Take a positive power congruent to the identity
+modulo \(|\lambda t^s|\). In eigenvector coordinates it acts by
+\((X,Y)\mapsto(\eta X,Y/\eta)\) for some \(\eta>1\), and the level
+has equation \(XY=\text{constant}\ne0\).
+Every orbit under integer powers meets \(1\le |X|<\eta\),
+a computably bounded part of the level, so a finite test suffices.
+From any hit the powers in one direction give slopes converging
+to \(q\). In both degrees finitely many exceptional slopes, including
+infinity, zero and the zeros of the numerators and \(c_1\), can
+be discarded. The matrix equation then supplies the required
+rational points of \(R_h\).
+\end{proof}

@@ -1,0 +1,315 @@
+\subsection{Two ends with the same ideal limit}\label{ct:geometry}
+
+Write \(F=\langle a,b\rangle\) for the abstract free group, \(T\) for
+its Cayley tree, and \(\partial F\) for the space of ends of \(T\).
+Call a ray \emph{alternating} if consecutive letters have different
+generator names, with either sign allowed. A \emph{power tail} is a
+ray which eventually repeats a single letter.
+
+\begin{proposition}\label{ct:twoends}
+Let \(\rho:F\longrightarrow\mathrm{PSL}_2(\C)\) be discrete and faithful,
+with both generators parabolic. Suppose \(x,y\in\partial F\) are distinct
+and the two ends of the line \((x,y)\) have the same limit under the
+orbit map \(g\mapsto\rho(g)o\) into \(\mathbb H^3\).
+Every end of this line which is not a power tail is eventually
+alternating. In particular, if the line contains a change of generator,
+it contains arbitrarily long alternating segments.
+\end{proposition}
+
+We give the geometric details of the proof. The input concerning
+compressible ends is Bowditch's bilipschitz theorem
+\cite[Theorem~4.5.2, p.~194]{ct:bow}, in the 2023 revision of his
+preprint. We check the model hypothesis in the published
+Cannon--Thurston theorem of Mj \cite[Theorem~5.6, pp.~41--42]{ct:mj}.
+
+\paragraph{The compact core and its marking}
+Let \(M=\mathbb H^3/\rho(F)\). By relative tameness
+\cite[Theorem~1.4.4, p.~16]{ct:bow}, the noncuspidal part of \(M\)
+has a compact core \(H\) with product ends, and the parabolic locus on
+\(\partial H\) consists of annuli. There are no torus cusps since
+\(F\) has no \(\Z^2\). The core is an orientable irreducible
+handlebody of genus two. Indeed its interior is homeomorphic to \(M\).
+Compressing along disks until the boundary is incompressible leaves
+only balls. Otherwise the loop theorem and van Kampen would embed a
+closed positive-genus surface group into a free group. Gluing back
+the handles gives the assertion, with the genus read off from the rank.
+
+The two distinguished annuli have cores representing \(a,b\) up to
+conjugation and inversion, since these are primitive and belong to
+distinct maximal parabolic classes. Remove just the interiors of these
+annuli, keeping any further annuli on the resulting surface \(S\).
+The complement is connected. Otherwise the oriented boundary of a
+component would give a nontrivial relation between the two classes in
+\(H_1(H;\Z)\). Thus \(S\) is a four-holed sphere.
+
+In fact \(S\) compresses. If \(\pi_1S\) injected into \(F\), consider
+the cover of the two-petal rose corresponding to its image. Each of the
+four boundary classes is conjugate in \(F\) to a letter, so after
+removing the initial and final inverse paths its cyclic path in the
+cover is a single loop edge. The four loop edges are distinct, since
+the four boundary classes are pairwise nonconjugate even up to
+inversion in \(\pi_1S\). They give four independent homology classes,
+whereas \(\pi_1S\) has rank three.
+
+The loop theorem now gives a compressing disk with boundary in
+\(\operatorname{int}S\). Its boundary separates the four holes into
+two pairs. Abelianization in \(H\) forces each pair to come from a
+single annulus. The disk therefore separates \(H\) into two solid
+tori. In each one the distinguished annulus runs once longitudinally,
+since a proper power in that torus could not represent a primitive
+element of \(F\). Take a meridian disk in each torus disjoint from
+the scar of the separating disk and meeting its annulus in one
+spanning arc. Their traces on \(S\) are disjoint arcs \(\alpha,\beta\),
+each joining the two holes of its own pair. Cutting \(H\) along the
+two meridian disks gives a ball. Consequently signed crossings with
+\(\alpha,\beta\) read the image of a path in the dual tree, and for
+closed paths they read its conjugacy class in \(F\).
+
+This disk basis agrees with the given basis up to simultaneous
+conjugation, inversion of individual generators and interchange.
+Indeed, after adjusting signs and conjugating, it has the form
+\(a,w b w^{-1}\). Take \(w\) shortest in
+\(\langle a\rangle w\langle b\rangle\), using a further simultaneous
+conjugation by a power of \(a\) if necessary. If \(w\) is nonempty
+it starts with a \(b\)-letter and ends with an \(a\)-letter. Expanding
+any reduced product of nonzero powers of these two basis elements
+leaves every occurrence of \(w\) and \(w^{-1}\) uncancelled, so the
+subgroup cannot contain \(b\). If the disk basis read at a cut ball
+\(D\) is \(uau^{-1},ubu^{-1}\), taking \(u^{-1}D\) as the identity
+ball gives the original basis. This identifies the dual tree
+\(F\)-equivariantly with \(T\).
+
+\paragraph{Reading simple geodesics}
+View the holes as punctures and straighten the two ideal arcs for a
+complete finite-area hyperbolic metric. After truncation this isotopy
+extends across a collar, so we can still use these arcs as the disk
+traces. An essential nonperipheral
+simple closed geodesic on \(S\) either misses both arcs or crosses them
+alternately, also across the cyclic join. To see this, use the model
+\[
+  (\R^2\setminus\Z^2)/
+       \langle z\longmapsto 2u-z:\ u\in\Z^2\rangle .
+\]
+We can take \(\alpha,\beta\) to be the images of the horizontal unit
+segments at heights zero and one. Indeed, cutting along either such
+system of two arcs joining disjoint pairs gives an annulus with the
+same boundary identifications. Every essential simple closed curve
+has a straight representative of rational or infinite slope
+\cite[p.~6]{ct:ls}. A horizontal one misses both arcs. Every other
+one meets successive integer horizontal levels, so the letters read
+are cyclically alternating. The resulting word is already cyclically
+reduced. Its length is a lower bound for the number of crossings of
+any representative of that class. The geodesic representative
+minimizes intersections with each ideal arc, so it achieves this
+bound. Its crossing word is therefore the same up to cyclic change
+and reversal of orientation.
+
+The same alternation holds along every leaf in the support of a
+compactly supported filling measured lamination without closed leaves
+on \(S\). In fact, approximate the measure by weighted simple closed
+geodesics \cite[p.~6]{ct:klarreich}. Each finite transverse crossing
+pattern on a leaf occurs on some approximant. In the universal cover
+an open set of geodesics following the chosen compact segment and
+making exactly those crossings has positive transverse measure,
+hence positive measure for sufficiently close approximants.
+Here the lifts of the ideal arcs are locally finite on compact sets.
+Each half-leaf makes infinitely many crossings. Otherwise its forward
+limit set in the unit tangent bundle would support a nonempty
+sublamination disjoint from the arcs. The support is minimal, and
+it cannot lie in the annulus cut out by the arcs, since it fills.
+
+\paragraph{Ordinary and relative boundaries}
+For \(J=F\), or for a finite-index subgroup \(J\), use the canonical
+identification \(\partial J=\partial F\). Write \(P_J\) for a set of
+representatives of all maximal parabolic subgroups of \(\rho(J)\),
+regarded as subgroups of \(J\). They are maximal cyclic, form a
+malnormal family, and are quasiconvex. Thus the relative boundary is
+the quotient
+\[
+  \pi_J:\partial F\longrightarrow \partial(J,P_J)
+\]
+collapsing just the two ends of each conjugate peripheral axis
+\cite[Theorem~1.3, p.~1]{ct:manning}. The same pairs occur at finite
+index, since a positive power of every parabolic lies in \(J\).
+
+We record how to use this boundary description for an orbit.
+Suppose that \(J\) acts properly on a proper hyperbolic space \(X\)
+and \(f:\partial F\to\partial X\) is continuous and \(J\)-equivariant
+with at least three image points. If \(j_i\in J\) tends to \(x\in\partial F\)
+in the tree, then \(j_i o_X\to f(x)\). Indeed, after taking subsequences
+let \(j_i^{-1}\to y_0\) in the tree and
+\(j_i^{\pm1}o_X\to z_\pm\) in the visual compactification. Pick
+\(u\ne y_0\) with \(f(u)\ne z_-\). By the convergence action property
+in the two spaces,
+\[
+        f(x)=\lim_i f(j_i u)=\lim_i j_i f(u)=z_+ .
+\]
+The argument applies to every subsequential limit. In particular it
+applies to \(\pi_J\) in the universal cover of an augmented core
+(the core with its cusps attached), whose boundary is the relative
+boundary \cite[Theorem~5.6, p.~42]{ct:mj}.
+
+\paragraph{Geometrically finite groups}
+In this case the relative boundary for \(F\) identifies equivariantly
+with the limit set \cite[p.~3]{ct:mj}. The orbit observation gives
+\(\pi_F(x)=\pi_F(y)\), so the line is a peripheral axis.
+For the two original cusps the line has just one generator name.
+Any further cusp is represented by the core of an additional annulus
+on \(S\). This is an essential nonperipheral simple closed curve with
+nontrivial image in \(F\), so its cyclic word alternates by the
+crossing argument. The entire axis then alternates.
+
+\paragraph{A cover of the degenerate end}
+Suppose \(M\) is geometrically infinite. There are no further annuli.
+Indeed, cutting along a further annulus would leave two pairs of
+pants, whose ends are necessarily geometrically finite
+\cite[p.~22]{ct:bow}. Thus there is a unique noncuspidal end and
+it is degenerate. Pass to
+\[
+       J=\ker\big(F\longrightarrow\Z/2,\quad a,b\longmapsto 1\big).
+\]
+The induced cover \(S'\to S\) is connected and each of the four
+punctures has just one preimage, since its peripheral loop has
+nonzero image in \(\Z/2\). Hence \(\chi(S')=-4\) and \(S'\) has
+genus one and four punctures. The end of \(M'=\mathbb H^3/\rho(J)\)
+is unique and degenerate, as is also seen by lifting closed geodesics
+exiting the end, taking squares if necessary. Its surface has
+complexity \(3\cdot1-3+4=4\). In particular we will use only the
+complexity at least two case of Bowditch's analysis of compressible
+degenerate ends.
+
+Fix the product marking lifted from the end of \(M\). Bounded-length
+simple curves exiting in this marked end determine a unique point
+\(\omega\) of the curve graph boundary of \(S'\)
+\cite[Propositions~1.5.2--1.5.3, pp.~21--22, and
+3.7.2--3.7.3, pp.~164--165]{ct:bow}. The curves are labelled by
+their free homotopy classes \emph{in the product end}. This avoids
+the ambiguity of changing representatives by disk twists in the
+compact core \cite[pp.~19--20]{ct:mj}. By Klarreich's identification
+\cite[Theorems~1.3--1.4, pp.~3--4]{ct:klarreich}, as described in
+\cite[p.~25]{ct:bow}, \(\omega\) gives the unmeasured support
+\(\lambda'\) of the ending lamination. It is minimal, filling
+and compactly supported, with no closed leaves.
+
+The deck involution of \(M'\) is an isometry and on the product end
+acts by the deck involution \(\iota\) of \(S'\) on every level.
+Applying it to an exiting sequence proves \(\iota\omega=\omega\).
+With the metric lifted from \(S\) it follows that
+\(\iota\lambda'=\lambda'\) as geodesic laminations. Thus the projection
+of \(\lambda'\) to \(S\) has no transverse self-intersections.
+It is minimal and fills, since a disjoint essential curve downstairs
+would lift to disjoint essential curves upstairs. Summing a full-support
+transverse measure with its transform by \(\iota\) gives a measure
+which descends. The preceding crossing argument now applies to the
+projection of every leaf.
+
+\paragraph{The model hypothesis}
+Mj explicitly refers to Bowditch's construction for general groups
+\cite[p.~12]{ct:mj} and retains a model hypothesis
+\cite[pp.~19, 21, 41--42]{ct:mj}. Here is also a comparison with the
+surface-group model that checks this hypothesis without identifying
+two constructions by terminology.
+
+Bowditch constructs a model end on \(S'\times[0,\infty)\) from
+\(\omega\), an initial pants decomposition and a complete annulus
+system. In the compressible case the construction starts sufficiently
+far out and then uses the same end construction as in the
+incompressible case \cite[Lemma~2.14.3 and Sections~2.14.4--5,
+pp.~132--134, Section~3.7, pp.~163--164, and Section~3.8,
+p.~167]{ct:bow}. The metric on this model end is fixed before attaching
+it to a compact core. Theorem~4.5.2 of \cite[p.~194]{ct:bow}
+gives a marked bilipschitz homeomorphism taking the noncuspidal
+part to the noncuspidal part. In particular a neighborhood of the
+end of \(M'\) is bilipschitz to this model end.
+
+Realize the same marked ending lamination on one end of a Kleinian
+surface group for \(S'\), taking any conformal structure on the other
+end and precisely the punctures as cusps. This is the product case
+of Ohshika \cite[Theorem~1.2, p.~830]{ct:ohshika}. Indeed, the compact
+product of the holed surface with an interval is a handlebody, so
+one can start with a Schottky uniformization. Its vertical annuli
+give the product pared structure, the horizontal surfaces are
+incompressible, and one end is geometrically finite. Thus the Masur
+domain and the extra product restriction of that theorem impose no
+further condition here.
+
+For this surface group use the \emph{same} initial decomposition
+and annulus system in Bowditch's construction. The restriction on
+initial curves in Section~2.14.5 is automatic, since there are no
+accidental parabolics. This gives the same marked model end with
+the same metric. A second application of Theorem~4.5.2 therefore
+identifies neighborhoods of the two degenerate ends bilipschitzly.
+Finally the Bilipschitz Model Theorem of Brock, Canary and Minsky
+\cite[p.~113]{ct:bcm} applies to the surface group. Its augmented
+convex core contains a neighborhood of the degenerate end after cusp
+truncation, since the truncated convex boundary facing the finite
+end is compact. Composing and restricting farther out if necessary
+gives a bilipschitz Minsky model for the end of \(M'\).
+One may restrict to a deeper split level surface on the model side,
+using matching horospherical truncations on the two sides. The
+identifications respect the vertical cusp boundaries and extend over
+the cusps by the normal ray extension. Only the existence of a finite bilipschitz
+constant for this fixed end is needed.
+
+\paragraph{Lifting the endpoint information}
+Apply \cite[Theorem~5.6, pp.~41--42]{ct:mj} to \(J\). It gives a
+continuous equivariant map \(c:\partial(J,P_J)\to\Lambda(\rho(J))\).
+We use only the necessary direction of its description of identified
+pairs. Starting at a nonperipheral relative point identified with a
+different relative point, take the first nonconstant step in the
+chain of identifications from lifted ending laminations. We allow
+ideal boundary points of a lifted complementary region as well as
+endpoints of a lifted leaf. See \cite[Definition~5.1 and proof of
+Theorem~5.6]{ct:mj} and compare the surface case in
+\cite[Appendix, Theorem~A.4]{ct:md}.
+
+For clarity, in the present setting every such nonperipheral starting
+point is an endpoint of a lifted leaf. Indeed the projected measured
+support on \(S\) is recurrent with no closed leaf. Its complementary
+regions are four once-punctured monogons
+\cite[Proposition~26]{ct:bz}. Each lifts to a once-punctured bigon
+on \(S'\), since the loop about its puncture has nonzero monodromy.
+In the universal cover of the surface the tips of a lift of such a
+region form two orbits under its cusp group. The only accumulation
+point is the corresponding parabolic point, which gives a
+peripheral relative point in the augmented core. Every other
+ideal vertex is the endpoint of a side. This reasoning allows
+a parabolic point to have a nonsingleton fiber.
+
+The map \(c\pi_J\) computes the limits of our original rays by
+the orbit observation, using the even-length prefixes from the
+identity, which belong to \(J\). Hence
+\(c\pi_J(x)=c\pi_J(y)\). If \(\pi_J(x)=\pi_J(y)\), the line is a
+conjugate generator axis. Otherwise suppose, for instance, that
+\(x\) is not a power tail. Its relative point is nonperipheral and
+has singleton preimage under \(\pi_J\). Choose the lifted half-leaf
+with that relative endpoint. We use the product marking fixed
+above to attach the surface to the core. Changing its representative
+by a disk twist extending over the core has trivial outer action
+on the core group. After a choice of lift this changes points on
+a lifted compact part by a bounded distance, by equivariance and
+compactness. It therefore leaves their relative ideal limits unchanged.
+
+Its projection to \(S\) crosses \(\alpha,\beta\) infinitely often
+and alternately. In the lifted compact core these crossings therefore
+trace a reduced alternating ray in the dual tree, with some endpoint
+\(x'\in\partial F\). More explicitly, the universal covers of the two
+compact cores are the same, and the lifted cut balls are labelled
+by vertices \(g\in F\). The half-leaf stays over a compact portion
+of the punctured surface. We may truncate farther into the cusps
+so that this portion lies in the compact core. Points of the
+half-leaf in successive cut balls labelled by \(g\in J\) are
+uniformly close to \(g o_H\) in the lifted augmented core, for a
+fixed point \(o_H\) of the identity ball. This follows from the
+finite diameter of the cut ball. Every other ball has label in \(J\).
+The orbit observation for \(\pi_J\) now shows that the relative
+endpoint of the half-leaf is \(\pi_J(x')\). Thus \(x'=x\). Rays in
+a tree with a common end eventually agree, proving the assertion
+at \(x\) and likewise at \(y\) whenever applicable.
+
+Finally, if both ends are power tails, each has limit the fixed
+point of its corresponding conjugate generator. A parabolic
+stabilizer here is cyclic, so equality of these points gives the
+same maximal cyclic subgroup. The line is its axis and has no
+change of generator. This completes the proof of
+Proposition~\ref{ct:twoends}.\hfill\(\square\)

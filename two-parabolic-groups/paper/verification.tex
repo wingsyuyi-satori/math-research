@@ -1,0 +1,162 @@
+\clearpage
+\section{Formal statements and reproducibility}\label{sec:verification}
+\begingroup
+\small
+The Lean toolchain and mathlib are pinned to \code{v4.35.0}.
+With Elan and Python 3.10 or later, open \code{two-parabolic-groups/}
+in a fresh checkout and run
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env python verify.py --kernels
+lake env python scripts/check_statements.py
+python scripts/check_examples.py
+\end{verbatim}
+The third command builds the project, checks axiom dependencies,
+exports proofs and runs six checkers. Omit \code{--kernels} for
+the build and axiom audit alone. The fourth command applies each proof in a
+fresh Lean process. We scan 128 proof and audit files. Four separate
+Comparator question files contain specifications, with one
+placeholder per question. No proof imports a question file.
+The audit lists 220 declarations, including proofs of 26 separately stated
+targets in \code{Statement.lean}. That file imports only mathlib.
+\code{Audit.lean} imports the four solution modules. The allowed
+axioms are \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+The audit checks proof terms, leaving the interpretation of the
+statements and the correspondence with the literature to the reader.
+
+\minorheading{Scope of the Lean proofs}
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=2pt]
+\raggedright
+\item
+\code{LU.Relative.eventual\_growth} proves the tail assertion of
+Theorem~\ref{rel:tail} with \(H\le32\). The rational consequences
+include \code{rational\_relation}, \code{rational\_kernel} and
+\code{kim\_koberda}. They use counting lemmas of \cite{wang}
+without importing its final theorem.
+\item
+\code{LU.Parabolic.criterion}, \code{test\_iff} and \code{yaari}
+cover the marked rational criterion in determinant one, its finite
+test and Corollary~\ref{pa:yaari}. The results
+\code{discrete\_of\_free}, \code{discrete\_of\_virtually\_free}
+and \code{commutator\_gap} give the necessity of discreteness
+in arbitrary rank and the trace gap in \(\SL(\Q)\).
+\item
+\code{LU.Continuant.rational\_root\_iff} and \code{rational\_test\_iff}
+give the two existence tests. See \code{witness\_minimal} for the
+minimum digit norm under normalization, \code{root\_bound} and
+\code{syllable\_gap} for separation, and
+\code{syllables\_four\_sub\_inv\_sq} for the \(6n\) bound.
+\code{verified13}, \code{full\_range13}, \code{roots13} and
+\code{printed33} check the 46 upper certificates and the printed
+list at \(33/13\). The theorem \code{LU.Continuant.atlas22}
+also covers Theorem~\ref{ru:finite}(i) and the extra triangular
+test for its \(596\) nonintegral inputs.
+\item
+\code{LU.Arithmetic.denominator22} gives the prescribed \(U(1/t)\)
+on all 596 inputs. \code{square\_translation} gives \(U(1/n)\)
+for both parities in Theorem~\ref{ar:smilga-families}.
+The minimum in Theorem~\ref{ar:all-squares-shift} is
+\code{LU.Arithmetic.square\_minimum}, with both signs and both
+starting generators in \code{Statement.shortestShift}.
+Theorem~\ref{ar:seven} has two precise formulations.
+\code{shortestZero} uses the rational recurrence.
+\code{shortestDegree} minimizes the actual polynomial degree at
+a complex root. Their link is \code{LU.Squares.degrees\_eq}.
+The five-term exclusion in \code{LU.Squares.excludeFive}
+combines a signed divisor sieve, a reduction to the central
+triple and the two asymmetric cases. Lean checks every finite
+test in this exclusion by kernel reduction.
+\code{signed\_lifting} and \code{local\_shifts} prove denominator
+lifting, including the prime change and the case \(r=2\).
+\code{prescribed\_target} includes solvability of the two equations
+from Corollary~\ref{ar:integraltarget}. For rational inputs,
+\code{inner\_spectrum} and \code{inner\_spectrum\_long} give the
+inner values and unbounded lengths in Theorem~\ref{ar:inner}.
+\code{exact\_even} gives the even test for \(s>0\).
+\code{Audit.parabolicReduction} proves the equivalence in
+Theorem~\ref{ar:reduction} between the two universal membership tests.
+\code{LU.Bridge.finite\_test} shows how to descend from a reciprocal
+entry. The formal construction can use \(k=\varphi(s)\).
+The sharper test count and Corollary~\ref{ar:terminal} are written results.
+The identification with the full congruence group is a written
+argument using \eqref{ar:vl}.
+\item
+\code{LU.Simultaneous.joint\_certificate} includes simultaneous
+congruences for one word. \code{LU.Trace.linear\_window} gives
+the length bounds, and \code{algebraic\_degree\_bound} and
+\code{all\_conjugates} apply to complex parameters.
+\item
+\code{LU.Uniform.square\_zero\_iff} and \code{polynomial\_law\_iff}
+check the two existence criteria. See \code{pair\_iff\_universal}
+and \code{universal\_iff\_coeffs} for the single test pair,
+\code{lift\_linear}, \code{polynomial\_lower}, \code{endpoint\_lower}
+and \code{length\_window} for growth, and \code{sharp\_at\_X} for
+the first-order example. The equivalences quantify over small rings,
+which include the obstruction matrices. Sufficiency is universe polymorphic.
+\end{itemize}
+
+\clearpage
+\normalsize
+\minorheading{Written arguments and finite computations}
+The projective tests, sufficiency of discreteness with the stated
+torsion condition, the free indices, the real and complex subword bounds,
+the strengthened \(12n\) estimate, closure and openness, quantitative
+upper bounds, hyperbolic actions and arithmeticity use written proofs.
+The programs in \code{scripts/} check finite calculations including
+Theorem~\ref{ru:finite}(ii) and Proposition~\ref{ar:sparse-table}.
+The diagonal bounds and density estimates use written proofs.
+The separate integer computations for five-term zeros use \code{scripts/squares.py} in the
+initial range and \code{scripts/five.py} for the finite tests in
+Theorem~\ref{ar:odd-seven}. In particular,
+minimality in Table~\ref{ru:table} uses the exclusion search and the
+completeness argument in the text. No Riemann hypothesis is assumed.
+
+\minorheading{How to read a membership certificate}
+For instance, the input \(q=75/19\) gives an odd list \(z\) in
+\code{Atlas22.lean}. The calculation shows \(D(z;q)=0\), which
+alone would only imply non-freeness. At a lower initial block the
+two entries in the second row are \(qD(z;q)\) and the preceding
+continuant. A diagonal square different from one produces a
+fractional shift by conjugation in one of the two directions.
+When the diagonal is one the upper right entry can be read
+directly from the inner list. The test
+\code{useful\_strong} checks this disjunction before
+\code{fractional\_of\_zero} passes to membership in the actual
+subgroup. The step to \(U(1/19)\) uses \code{lifting}.
+This is why the calculation for the loose length bounds and the
+calculation for the image group admit different conclusions.
+
+\minorheading{Distinguishing the checks}
+The statements \code{innerSpectrum}, \code{exactEven} and
+\code{shortestZero} in the independent file use their own two-term recurrence.
+The audit identifies it with the library recursion by induction.
+For \code{oneParabolic} the marked condition means absence of a
+nonempty freely reduced word in the kernel. For
+\code{discreteFree} the hypothesis is abstract freeness. Comparing
+these definitions is part of checking the mathematical interpretation.
+The verification directory records the export digest and the results
+of the finite checks separately.
+
+\minorheading{Rechecking the two minima}
+For a square parameter start with
+\code{Statement.shortestShift} and \code{Statement.shortestDegree}.
+The first statement counts the length of the list given to
+\code{alternating}. An exponent of either sign costs one syllable,
+even when its absolute value is large. The second statement builds
+a polynomial in \(\Z[X]\) by the recursion of \cite[Definition~2.1]{cjkl}.
+It reads the degree of that polynomial and evaluates it at every
+choice of \(u\) with \(u^2=-q\). The leading coefficient and both
+parities in the evaluation rule are checked in
+\code{LUPlus/Continuant/Polynomial.lean}.
+
+For the longest exclusion, \code{LU.Squares.Sieve.certified}
+covers the finite parameter interval in \(90\) batches.
+The divisor test in \code{SieveSound.lean} is justified before
+it is applied. The remaining three cases are handled by
+\code{Prefix.no\_prefix}. For \(|n|\ge18\,000\), see
+\code{reduceFive}, \code{excludeSum} and \code{excludeAsym}.
+All three enter the proof of \code{LU.Squares.minimum}.
+The Python programs provide a second way to check the bounded
+calculations. They are not inputs to the Lean proofs.
+\endgroup

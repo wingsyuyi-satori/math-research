@@ -1,0 +1,271 @@
+\subsection{Centralizers and integral conjugates}\label{ar:hecke}
+
+Let \(q=s/t\) be reduced with \(s\ne0\) and \(t>1\). Put
+\(\Gamma=\Gamma_q\), \(H=\Gamma\cap\SL(\Z)\) and \(B=U(1)\).
+We use arithmeticity in the sense of Theorem~\ref{ar:lift}.
+No bound on \(|q|\) is needed. Hao's criterion at \(\infty\)
+\cite[Theorem~D and Remark~1.3]{ar:hao} has the following
+consequence for unipotents at arbitrary fixed points.
+
+\begin{proposition}[Centralizers of unipotents]\label{ar:centralizer}
+The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \(\Gamma\) is arithmetic.
+\item Some nonidentity unipotent \(P\in\Gamma\) has a noncyclic
+centralizer in \(\Gamma\).
+\item Some nonidentity unipotent \(P\in\Gamma\) has powers \(P^m,P^n\)
+conjugate in \(\Gamma\) with \(mn\ne0\) and \(|m|\ne|n|\).
+\end{enumerate}
+In both \textup{(ii)} and \textup{(iii)} one may replace
+\emph{some} by \emph{every}. In the nonarithmetic case, the whole
+stabilizer in \(\Gamma\) of each parabolic fixed point is infinite cyclic.
+\end{proposition}
+\begin{proof}
+If \(\Gamma=\Gamma_1(s,R_t)\), it contains
+\(I+v(P-I)\) for all \(v\in R_t\). These matrices form a copy of
+the additive group \(R_t\) in the centralizer of \(P\).
+Choose \(h\in\SL(\Z)\) taking \(\infty\) to the rational fixed
+point of \(P\) and \(j>0\) with \(t^j\equiv1\pmod{|s|}\).
+Then \(h\operatorname{diag}(t^j,t^{-j})h^{-1}\) is congruent to
+the identity modulo \(sR_t\) and conjugates \(P\) to \(P^{t^{2j}}\).
+
+Now suppose \(\Gamma\) is nonarithmetic.
+We have \(|s|>4\). Indeed if \(1\le |s|\le4\), then
+\(t\equiv\epsilon\pmod{|s|}\) for some \(\epsilon=\pm1\), so
+\(L(q)U((\epsilon-t)/s)\) has lower right entry \(\epsilon/t\),
+contrary to Corollary~\ref{ar:fixedentry}.
+Every integral trace in \(\Gamma\) is \(2\) modulo \(|s|\).
+In particular \(-I\), matrices of trace \(-2\) and nonidentity
+torsion elements are excluded, since rational traces of torsion
+elements are integers in \([-2,2]\).
+
+At \(\infty\), the unipotent subgroup is exactly \(U(\Z)\)
+by Theorem~\ref{ar:lift}. For any finite parabolic fixed point
+\(\xi\), conjugate \(\Gamma\) by \(U(-\xi)\). This preserves \(B\)
+and every lower left entry. The unipotents fixing zero in the
+conjugated group are \(L(v)\) for \(v\) in a nonzero additive
+subgroup \(V\) of \(R_t\). If \(V\) is noncyclic, denominators
+are unbounded at some \(p\mid t\). Then \(V\) contains
+\(a\Z[1/p]\) for some positive integer \(a\) prime to \(p\).
+Indeed start with any nonzero integer in \(V\). Clearing the
+prime-to-\(p\) part of arbitrarily large denominators gives elements
+\(b/p^k\) with \(p\nmid b\) and unbounded \(k\).
+Multiplying by the chosen integer and using B\'ezout with that
+integer gives its quotient by \(p^k\) in \(V\). Remove all factors
+of \(p\) from the integer to obtain the claim.
+Choose \(j>0\) with \(a\mid p^j-1\) and put \(y=p^j-1\). Then
+\[
+             L(y)B L(-y/p^j)
+             =\begin{pmatrix}p^{-j}&1\\0&p^j\end{pmatrix}.
+\]
+Conjugating \(B\) gives \(U(p^{-2j})\), unchanged on returning
+to the original coordinates. This contradicts Theorem~\ref{ar:lift}.
+
+Consequently the unipotents at each cusp form an infinite cyclic
+group. Its stabilizer acts on this group by a positive multiplier,
+as seen in real upper triangular coordinates. The multiplier must
+be one, so each stabilizer element has trace \(2\) or \(-2\).
+Only \(2\) is possible. This proves the stabilizer claim and
+excludes both \textup{(ii)} and \textup{(iii)}, since any conjugacy
+of nonzero powers must preserve the fixed point.
+\end{proof}
+
+\paragraph{Local cosets}
+Put \(G_p=\SL(\Q_p)\) and \(K_p=\SL(\Z_p)\). We will use the
+bijection
+\[
+               H\backslash\Gamma
+            \longrightarrow\prod_{p\mid t} K_p\backslash G_p,
+            \qquad Hg\longmapsto(K_pg)_{p\mid t}.
+\]
+Injectivity follows from integrality outside the primes dividing
+\(t\). For surjectivity, the closure of \(\Gamma\) contains, in
+each individual factor, \(U(\Z_p)\) and \(L(p^{-1}\Z_p)\).
+Indeed arbitrary powers of the two generators give
+\(U(\prod_{p\mid t}\Z_p)\) and \(L(\prod_{p\mid t}q\Z_p)\)
+in the closure by the Chinese remainder theorem. In the factor
+at \(p\) the elements
+\[
+ W(v)=U(v)L(-v^{-1})U(v)
+      =\begin{pmatrix}0&v\\-v^{-1}&0\end{pmatrix},
+       \qquad v=1,p,
+\]
+give \(W(p)W(1)^{-1}=\operatorname{diag}(p,p^{-1})\).
+Conjugating by its powers supplies both elementary subgroups over
+\(\Q_p\). Thus the closure is the full product and every open
+coset meets \(\Gamma\).
+In particular every \(F\in\SL(R_t)\) has a representative
+\(g\in\Gamma\) with \(gF^{-1}\in\SL(\Z)\). Thus
+\[
+           \SL(R_t)=\SL(\Z)\Gamma=\Gamma\SL(\Z),
+           \qquad [\SL(R_t):\Gamma]=[\SL(\Z):H].
+\]
+For \(t\) prime and \(0<q<4\) the product decomposition is
+Conjecture~VII of Nyberg-Brodda \cite[pp.~16--17]{ar:nb},
+after interchanging the coordinates. He reports a proof by Smilga.
+For a general lattice criterion involving the preimage of a compact
+open subgroup, see \cite[Lemma~A.18]{BF}.
+
+\begin{theorem}[Counting integral conjugates]\label{ar:cuspclasses}
+Let \(M\ge1\) have all its prime factors dividing \(t\).
+Consider the \(H\)-conjugacy classes of matrices
+\[
+ P=gBg^{-1}\in H,\qquad g\in\Gamma,\qquad Mg\in M_2(\Z).
+\]
+Define the width of \(P\) to be the positive gcd of the entries of
+\(P-I\). The possible widths are precisely \(r^2\) for \(r\mid M\),
+\(r>0\). The counts are
+\[
+\begin{array}{c|cc}
+ &\text{width }r^2&\text{all widths}\\ \hline
+ \Gamma\text{ arithmetic}&1&\displaystyle\sum_{r\mid M}1\\[2pt]
+ \Gamma\text{ nonarithmetic}&M/r&\displaystyle\sum_{r\mid M}r .
+\end{array}
+\]
+In particular for \(M=t^N\), \(N\ge0\), the number at width one
+is respectively \(1\) or \(t^N\).
+\end{theorem}
+\begin{proof}
+Write \((a,c)^{\mathsf T}\) for the first column of \(g\). Since
+\[
+                P-I=\begin{pmatrix}-ac&a^2\\-c^2&ac\end{pmatrix},
+\]
+integrality is equivalent to \(a,c\in\Z\), and the width is
+\(r^2\) for \(r=\gcd(a,c)>0\). The width is unchanged by
+conjugation in \(\SL(\Z)\). Completing the primitive
+column \((a/r,c/r)^{\mathsf T}\) gives
+\[
+       g=hD_rU(x),\qquad h\in\SL(\Z),\qquad
+       D_r=\operatorname{diag}(r,1/r).
+\]
+The condition on \(Mg\) is \(r\mid M\) and \(Mrx\in\Z\).
+For fixed \(r\) the right \(\SL(\Z)\)-coset is determined precisely
+by \(x\) modulo \(r^{-2}\Z\), since \(D_rU(x)D_r^{-1}=U(r^2x)\).
+Hence there are \(M/r\) such cosets. All occur by the local
+bijection applied to \(F=D_rU(x)\in\SL(R_t)\), and each intersects
+\(\Gamma\) in a single right \(H\)-coset.
+
+Two representatives in \(\Gamma\) give \(H\)-conjugate matrices
+precisely when they differ by left multiplication by \(H\) and
+right multiplication by the centralizer of \(B\) in \(\Gamma\).
+In the nonarithmetic case this centralizer is \(U(\Z)\) by the
+preceding proof. Right multiplication by it leaves the residue of
+\(x\) unchanged. In the arithmetic case \(U(R_t)\) belongs to the
+centralizer, so all the labels at each fixed \(r\) merge.
+Different widths cannot merge. Summation gives the result.
+\end{proof}
+
+\begin{corollary}[Homology of the integral subgroup]\label{ar:heckegenus}
+Let \(K<H\) be any proper congruence subgroup of \(H\), meaning
+that \(K\) contains \(H(m)=\{h\in H\mid h\equiv I\bmod m\}\)
+for some \(m\ge2\). For example one may take \(K=H(m)\), or
+\(K=\{h\in H\mid \ell\mid h_{21}\}\) for a prime \(\ell\nmid s\).
+The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \(\Gamma\) is arithmetic.
+\item \(H\) is finitely generated.
+\item \(H_1(H,\Q)\) has finite dimension.
+\item The underlying surface of \(K\backslash\mathbb H^2\)
+has finite genus.
+\end{enumerate}
+In the nonarithmetic case, take any set of pairwise
+\(H\)-nonconjugate elements of \(H\) that are conjugate to \(B\)
+in \(\Gamma\). Their homology classes freely generate a direct
+summand of \(H_1(H,\Z)\).
+\end{corollary}
+\begin{proof}
+In the arithmetic case \(H\) contains the principal congruence
+subgroup of level \(|s|\) in \(\SL(\Z)\). Both \(H\) and \(K\)
+then have finite index, giving all three conclusions, including when
+\(|s|=1,2\).
+
+Otherwise \(S=H\backslash\mathbb H^2\) is an orientable surface
+with fundamental group \(H\), by the torsion exclusion above.
+For each selected \(P=gBg^{-1}\), its fixed point has stabilizer
+\(\langle P\rangle\) in \(\Gamma\), hence also in \(H\). Thus
+\(P\) represents a primitive loop around a cusp of \(S\).
+Different selected elements determine different cusps, as two
+generators of a cyclic group differ at most by inversion and \(B\)
+is not conjugate to \(B^{-1}\) in \(\SL(\R)\).
+There is also a cusp at zero from \(L(s)\in H\). It is separate
+from every selected cusp since no element of \(\Gamma\) takes
+\(\infty\) to zero, by reduction modulo \(sR_t\).
+
+We give the homology argument also for infinite sets.
+The modular translates of \(\{\operatorname{Im}z>2\}\) are
+pairwise disjoint or equal, and locally finite in \(\mathbb H^2\).
+Indeed the translates based at reduced fractions \(a/c\), \(c>0\),
+are disks of diameter \(1/(2c^2)\) tangent to the real axis.
+Retain the translates based at the selected cusps and the cusp at
+zero, taking one image per \(H\)-orbit in \(S\).
+These images are embedded punctured disks, since each horoball
+is divided by its cyclic stabilizer. They remain locally finite
+by lifting a small neighborhood in \(S\).
+
+Fill the selected disks at their punctures to obtain a surface
+\(S^+\). The added points form a closed discrete subset.
+The separate end at zero remains a cusp, so \(S^+\) is noncompact.
+In particular \(H_2(S^+,\Z)=0\) and \(H_1(S^+,\Z)\) is free
+abelian, by the graph homotopy type of a connected noncompact
+surface \cite[proof of Corollary~0.3]{putman}. Excision and the exact
+sequence of the pair give
+\[
+       0\longrightarrow \bigoplus_P\Z
+        \longrightarrow H_1(S,\Z)
+        \longrightarrow H_1(S^+,\Z)\longrightarrow0.
+\]
+Indeed each disk relative to its punctured disk contributes one
+generator in degree two with boundary the meridian, up to sign,
+and nothing in degree one. The sequence splits. Taking the
+width-one classes of Theorem~\ref{ar:cuspclasses} for arbitrarily
+large \(M=t^N\) now excludes both \textup{(ii)} and \textup{(iii)}.
+
+It remains to prove that \(K\backslash\mathbb H^2\) has infinite
+genus. First note that \(\Delta=\Gamma_1(s,\Z)\) and
+\(\langle B,L(s)\rangle\le H\le\Delta\) have the same image
+modulo \(m\). By the Chinese remainder theorem the powers of
+the two generators supply \(U(R)\) and \(L(sR)\) independently
+in each prime power factor \(R=\Z/p^a\Z\) of \(\Z/m\Z\).
+If \(p\nmid s\), elementary operations give \(\SL(R)\).
+If \(p\mid s\), the top left entry of a matrix from \(\Delta\)
+lies in \(1+sR\) and is a unit. Elimination reduces the matrix
+to a diagonal one, and every such diagonal occurs by
+\[
+ U(1)L(v-1)=L((v-1)/v)\operatorname{diag}(v,v^{-1})U(1/v),
+                   \qquad v\in 1+sR.
+\]
+Thus at least one of \(B,L(s)\) lies outside \(K\).
+
+There are infinitely many distinct cusps of \(S\) whose primitive
+loops are conjugate to \(B\) by elements of \(\Delta\). Indeed for
+width one the counting proof gives \(g=hU(x)\), where
+\(x\in R_t\) and \(h\in\SL(\Z)\), so \(h\in\Delta\) by reduction
+modulo \(sR_t\). The analogous statement holds for \(L(s)\).
+To see this take \(x\in sR_t\) in infinitely many distinct cosets
+modulo \(t^{-1}\Z\), and choose \(g_x=h_x L(x)\in\Gamma\) by
+the local bijection. Again \(h_x\in\Delta\).
+The stabilizer of \(g_x 0\) in \(\Gamma\) is generated by
+\(h_x L(q)h_x^{-1}\) by interchange of the generators.
+Exactly the powers divisible by \(t\) are integral, so
+\(h_x L(s)h_x^{-1}\) is primitive in \(H\). If \(u\in H\)
+takes \(g_x 0\) to \(g_y 0\), then \(g_y^{-1}u g_x=L(kq)\)
+for some integer \(k\). Thus \(y+kq-x\in\Z\), contrary to the
+choice of distinct cosets.
+
+In the degree \(d=[H:K]\) cover of \(S\) the monodromy factors
+through reduction modulo \(m\). Each of the two families of loops
+therefore has the cycle type of the corresponding generator, since
+\(\Delta\) and \(H\) agree modulo \(m\). In at least one family
+all permutations are nonidentity, with at most \(d-1\) cycles.
+Choose \(k\) cusps of that family and take a compact planar
+subsurface with their \(k\) meridians and one further boundary
+circle. To construct it, join disjoint annular cusp collars by
+bands in a tree pattern using their outer boundaries. Each band
+joins two different components, and the remaining exterior stays
+connected since an arc joining distinct boundary circles does not
+separate a surface. The subsurface has Euler characteristic \(1-k\).
+Its full preimage has at most \(k(d-1)+d\) boundary circles and
+Euler characteristic \(d(1-k)\). Its components have total genus
+at least \((k-2d+2)/2\). As \(k\) is arbitrary and there are at
+most \(d\) components, the covering surface has infinite genus.
+\end{proof}

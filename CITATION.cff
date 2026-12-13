@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Cite the individual paper for a mathematical result and this release for the formalization, code or data."
+title: "Mathematical research — Relations in two-parabolic groups"
+authors:
+  - name: "wingsyuyi-satori"
+type: software
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/wingsyuyi-satori/math-research"
+url: "https://github.com/wingsyuyi-satori/math-research/releases/tag/v1.0.0"
+keywords:
+  - "Lean 4"
+  - "two-parabolic groups"
+  - "Lyndon-Ullman"
+  - "free groups"
+  - "matrix groups"
+  - "continuants"
+  - "arithmeticity"
+abstract: >-
+  Research manuscripts, Lean 4 proof sources, explicit theorem statements,
+  mechanical verification workflows and finite certificates for relations in
+  two-parabolic groups. OpenAI Codex assisted with mathematical derivation,
+  formalization, testing and writing.

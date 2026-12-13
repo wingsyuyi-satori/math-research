@@ -1,0 +1,61 @@
+\def\LUTitle{Short relations and forced subwords in two-parabolic groups}
+\def\LUSubject{Continuants, parameter spaces and the topology of the syllable count}
+\def\LUDisplay{Short relations and forced subwords\\in two-parabolic groups}
+\def\LUNumber{III}
+\def\LURunning{SHORT RELATIONS}
+\def\LUKeywords{two-parabolic groups, Riley slice, continuants, syllable length}
+\input{series}
+\begin{document}
+\articlefront
+For the elementary shears with parameters \(q\) and one, let
+\(r(q)\) be the least syllable count of a nonempty reduced relation
+with value \(I\), and \(m(q)\) the least degree of a generalized
+Chebyshev polynomial with nonzero integer digits vanishing at a
+square root of \(-q\). We show that in both the real and the complex
+parameter spaces the lower semicontinuous envelope of \(r\) is
+\[
+                   \min\{r(q),\,2m(q)+2\}.
+\]
+In particular the sets where \(r(q)\ge n\) are open exactly for
+\(1\le n\le10\). The real locus of failure of lower semicontinuity
+is countable and dense in \([-4,4]\).
+
+At the Riley boundary we characterize the finite strings of complete
+syllables forced in every nearby relation. At a cusp the classification
+uses the extra peripheral word. Elsewhere the forced strings of length
+\(n\) form a rotation language of size \(4n\). We obtain a sharp
+leading constant for peripheral repetitions and compute minimum
+degrees for 46 rational inputs of denominator thirteen.
+
+\minorheading{Reading guide}
+\noindent For the two lengths see Proposition~\ref{co:short}, for hyperbolic
+deformations see Theorem~\ref{yd:trace}, and for the exact openness
+thresholds see Corollary~\ref{de:thresholds}. Theorem~\ref{de:exact}
+gives intervals of density at fixed exact degree. For the boundary
+see Theorems~\ref{bd:theorem} and~\ref{cu:resonance}.
+\articlelinks
+
+\input{rational-input}
+\input{continuants}
+\input{deformation}
+\input{complex}
+\input{runs}
+\input{table13}
+\input{six}
+\input{six-pole}
+\input{six-units}
+\input{atlas}
+\input{density}
+\input{boundary}
+
+\articlechecks{Lean checks the rational interval criterion
+\code{Audit.continuants}, the root bound, the letters and syllables
+of extracted witnesses, the compact table \code{Audit.atlas22} and
+the prescribed shifts \code{Audit.denominator22}. The results on
+deformations, complex subwords, closures, openness, exact degree and
+the Riley boundary are written proofs. Section~\ref{bd:sec} uses the
+2023 revision of Bowditch's preprint \cite{ct:bow}. The lower bounds in the denominator thirteen
+table use an exact search and its completeness argument. The separate
+range through denominator 100 is checked by \code{scripts/atlas.py}.}
+\input{tmp/pdfs/refs-relators}
+\end{document}

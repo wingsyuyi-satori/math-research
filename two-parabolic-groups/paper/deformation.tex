@@ -1,0 +1,260 @@
+\section{Real deformations and the size of a forced subword}\label{yd:sec}
+
+We consider questions (3) and (4) in \cite[Section 4]{yaari}.
+Here \(A,B\) denote an arbitrary marked pair of real matrices.
+A projective relation is a nonempty freely reduced word in \(a,b\)
+whose value at \(A,B\) is \(I\) or \(-I\). We call a string of
+letters alternating if its signs alternate. In a freely reduced
+word this forces the generator types to alternate as well.
+All subwords in the next theorem are taken in the given linear
+word, without joining its two ends.
+
+\begin{theorem}[A trace bound for alternating subwords]\label{yd:trace}
+Let \(A,B\in\SL(\R)\) satisfy
+\[
+   \operatorname{tr} A\ge2,\qquad \operatorname{tr} B\ge2,\qquad
+   \gamma=-\tfrac12\operatorname{tr}(AB^{-1})>-1 .
+\]
+If \(\gamma\ge1\), there is no projective relation. If \(-1<\gamma<1\),
+put \(\phi=\arccos\gamma\). Every projective relation contains
+an alternating subword of length at least
+\[
+                       \lceil 2\pi/\phi\rceil-1 .
+\]
+In particular it contains a subword
+\((ab^{-1})^k\) or \((a^{-1}b)^k\) with
+\(k\ge\lfloor\pi/\phi\rfloor-1\) whenever this bound is positive.
+If all letters of that subword must be complete syllables of the
+original word, one may use the bound \(\lfloor\pi/\phi\rfloor-2\).
+\end{theorem}
+
+The free range is classical. For its geometric interpretation use
+the boundary traces of \(A,B^{-1},BA^{-1}\) in the three-holed
+sphere description of \cite[Theorem 4.1.1]{goldmantrace}.
+The argument below treats both sides of the trace threshold and
+keeps track of individual letters.
+
+\begin{proof}
+\emph{A simultaneous choice of coordinates.}
+Write \(a_1=\operatorname{tr}(A)/2\), \(a_2=\operatorname{tr}(B)/2\),
+\(X=A-a_1 I\), \(Y=B-a_2 I\), and \(w=a_1a_2+\gamma\).
+Then \(X^2=(a_1^2-1)I\), \(Y^2=(a_2^2-1)I\), and
+\(XY+YX=2wI\). Indeed the last scalar is
+\(\operatorname{tr}(XY)\), by the trace-zero identity in dimension
+two. We have
+\[
+     w>a_1a_2-1\ge \sqrt{(a_1^2-1)(a_2^2-1)},
+\]
+the second inequality following by squaring. The matrix \(XY-wI\)
+anticommutes with \(X,Y\) and squares to
+\((w^2-(a_1^2-1)(a_2^2-1))I\).
+Order its two real eigenlines with the positive eigenvalue first.
+In this basis \(X,Y\) are off-diagonal. The first diagonal entry
+of \(XY\) is strictly positive and is at least the second.
+Changing the sign of a basis vector if necessary gives
+\[
+       A=\begin{pmatrix}a_1&b_1\\c_1&a_1\end{pmatrix},\qquad
+       B=\begin{pmatrix}a_2&c_2\\b_2&a_2\end{pmatrix},
+       \qquad b_i>0,\quad c_i\ge0,\quad b_1 b_2\ge c_1 c_2 .
+\]
+Here \(b_i c_i=a_i^2-1\). Consequently
+\[
+       \Delta=a_1a_2-c_1c_2\ge1,
+\]
+since \(\sqrt{(1+b_1c_1)(1+b_2c_2)}
+\ge1+\sqrt{b_1b_2c_1c_2}\).
+
+\emph{One letter at a time.}
+Read the word from right to left, applying its matrices to a column
+\((u,v)^{\mathsf T}\). Start with \((0,1)^{\mathsf T}\) if the first
+matrix applied is \(A^{\pm1}\), and \((1,0)^{\mathsf T}\) otherwise.
+Record \(v/u\) after a letter of type \(1\) and \(u/v\) after one
+of type \(2\), corresponding to \(A,B\) respectively. The first
+recorded ratio has the sign of the letter and modulus \(a_i/b_i\).
+
+Suppose the current ratio has the sign of the last letter applied
+and modulus \(s>0\). For a new letter of the same sign and type \(i\),
+the new ratio retains its sign and has modulus
+\[
+     \frac{c_i+a_i s}{a_i+b_i s}\quad\text{for the same generator},
+     \qquad
+     \frac{a_i+c_i s}{b_i+a_i s}\quad\text{for the other generator}.
+\]
+Both are positive and at most \(a_i/b_i\). A change of sign in a
+reduced word requires a change of generator. In that case the
+new ratio has the new sign, with modulus
+\[
+       g_i(s)=\frac{a_i-c_i s}{b_i-a_i s},
+       \qquad 0\le s<b_i/a_i .
+\]
+On this interval the numerator is positive and \(g_i\) is increasing,
+since \(a_i^2-b_i c_i=1\).
+
+Thus each maximal alternating string can be bounded separately,
+starting at zero and applying the corresponding \(g_i\)'s, with
+\(g_i(0)=a_i/b_i\). This comparison holds for as long as all the
+denominators of the comparison orbit are positive. Indeed the first
+letter of each string gives the bound just proved for unchanged sign
+or the initial value. Monotonicity then gives the comparison at each
+subsequent letter, including strict positivity of its denominator.
+
+\emph{The comparison orbit.}
+Represent \(g_i\) by
+\[
+ T_i=\begin{pmatrix}-c_i&a_i\\-a_i&b_i\end{pmatrix}\in\SL(\R).
+\]
+For a string beginning with type \(i\) in the order of application,
+write \(j\) for the other type and \(P=T_jT_i\).
+We have \(\operatorname{tr}P=2\gamma\).
+Let \(S_0=0,\ S_1=1,\ S_{m+1}=2\gamma S_m-S_{m-1}\).
+Starting at \((0,1)^{\mathsf T}\), let \(d_l\) be the second
+coordinate after \(l\) successive transformations of alternating types.
+Cayley--Hamilton gives
+\begin{equation}\label{yd:den}
+ d_{2m}=S_{m+1}+\Delta S_m,\qquad
+ d_{2m+1}=b_i S_{m+1}+c_j S_m .
+\end{equation}
+In fact \(P_{22}=2\gamma+\Delta\) and
+\((T_iP)_{22}=2\gamma b_i+c_j\), giving both initial pairs.
+The scalar denominators along the orbit are \(d_l/d_{l-1}\)
+as long as the preceding coordinates are positive.
+
+If \(\gamma\ge1\), the \(S_m\) are positive for \(m>0\) and
+\eqref{yd:den} stays positive indefinitely. Otherwise
+\(S_m=\sin(m\phi)/\sin\phi\).
+For \(l+1<2\pi/\phi\) the odd case in \eqref{yd:den} is positive
+directly. In the even case use \(\Delta\ge1\) and
+\[
+  S_{m+1}+S_m
+    =\frac{2\sin((m+1/2)\phi)\cos(\phi/2)}{\sin\phi}>0.
+\]
+If all alternating strings stayed in this range, the final vector
+would have two nonzero coordinates and could not lie on its starting
+axis. This proves the length bound and the free case.
+Reading back in the original direction preserves alternation.
+Among \(2\lfloor\pi/\phi\rfloor-1\) consecutive alternating letters,
+one can begin at an \(a\)-letter and take the stated number of pairs.
+Only the two outer letters can belong to longer syllables, giving
+the last assertion.
+\end{proof}
+
+\subsection{Yaari's hyperbolic example and sharpness}
+
+For the deformation in \cite[Section 4, question (3)]{yaari}, take
+\[
+ A'_\lambda=\begin{pmatrix}1+2\lambda&2\\\lambda&1\end{pmatrix},
+       \qquad B_2=\begin{pmatrix}1&0\\2&1\end{pmatrix}.
+\]
+Here \(\gamma=1-\lambda\). For \(0<\lambda<1\) every projective
+relation contains one of the two indicated subwords with
+\begin{equation}\label{yd:lambda}
+  k\ \ge\ \left\lfloor\frac{\pi}{\arccos(1-\lambda)}\right\rfloor-1
+         =\frac{\pi}{\sqrt{2\lambda}}+O(1)
+         \qquad(\lambda\downarrow0).
+\end{equation}
+This also explains the role of the nonelliptic trace hypotheses.
+For instance \(U(2)L(-\lambda)\) tends to \(U(2)\) as
+\(\lambda\downarrow0\), yet it has finite order at
+\(\lambda=1-\cos(2\pi/m)\) for integers \(m\ge3\), giving a relation
+with a single syllable.
+
+The leading constant in \eqref{yd:lambda} is optimal.
+Set \(\lambda_m=1-\cos(\pi/m)\) for odd \(m\ge3\). The matrix
+\(A'_{\lambda_m}B_2^{-1}\) has eigenvalues \(-e^{\pm i\pi/m}\),
+so \((A'_{\lambda_m}B_2^{-1})^m=I\).
+In fact the linear word \((b^{-1}a)^m\) has largest aligned
+power of the specified form exactly \(m-1\).
+For the original parabolic pair \(U(\lambda),B_2\), the analogous
+sequence is \(\lambda=1+\cos(\pi/m)\).
+
+\subsection{The whole kernel at the special angles}
+
+\begin{corollary}\label{yd:kernel}
+Under the hypotheses of Theorem~\ref{yd:trace}, suppose
+\(\gamma=\cos(\pi/m)\) for an integer \(m\ge2\). Put \(x=ab^{-1}\).
+Every projective relation contains a contiguous cyclic permutation
+of \(x^m\) or \(x^{-m}\). The projective image has presentation
+\[
+                 \langle x,b\mid x^m=1\rangle \simeq C_m*\Z .
+\]
+For odd \(m\) the special linear image has the same presentation.
+For even \(m\) its presentation is
+\[
+                 \langle x,b\mid x^{2m}=1,\ [x^m,b]=1\rangle .
+\]
+The shortest syllable count and shortest letter count for relations
+equal to \(I\), in the original marking \(a,b\), are respectively
+\((2m,2m)\) for odd \(m\) and \((4m-2,4m)\) for even \(m\).
+\end{corollary}
+\begin{proof}
+The value of \(x^m\) is \((-1)^{m+1}I\) by its eigenvalues.
+The theorem supplies \(2m-1\) consecutive alternating letters \(T\).
+Let \(t\) be the single letter completing \(Tt\) to a cyclic
+permutation of \(x^m\) or \(x^{-m}\).
+
+Suppose that a shortest counterexample to the full subword assertion
+has been chosen. Neither neighbor of \(T\), if present, is \(t\),
+since that would complete a block of \(2m\) alternating letters.
+Hence replacing \(T\) by \(t^{-1}\) leaves a shorter, nonempty
+freely reduced projective relation. There is no alternating pair
+through the new letter. Indeed the required neighbor would be
+the inverse of an endpoint of \(T\), contrary to reduction of the
+old word. Any full alternating block in the shorter word was
+therefore already present in the original one, a contradiction.
+
+Deleting a full block and freely reducing now proves by induction
+that the projective kernel is normally generated by \(x^m\).
+The change from \(a,b\) to \(x,b\) is invertible. This proves the
+projective and odd cases. For even \(m\), the two asserted relators
+hold, and the quotient of the displayed group by its central element
+\(x^m\) is the projective image. The central element has order at
+most two and maps to \(-I\), proving injectivity into the special
+linear image.
+
+For odd \(m\) the full block itself realizes both minima.
+For even \(m\), deleting one full block from a relation equal to \(I\)
+leaves a word evaluating to \(-I\). After free reduction it still
+contains a full block. Consequently the original length is at least
+\(4m\), and the original syllable count is at least \(4m-2\), since
+at most two syllable junctions meet the deleted block. Both bounds
+are attained by rotating the initial \(a\) to the end in
+\((ab^{-1})^m(b^{-1}a)^m\).
+\end{proof}
+
+\subsection{No uniform positive proportion for arbitrary relations}
+
+Question (4) in \cite[Section 4]{yaari} asks how much of a relation
+a forced subword can occupy. For unrestricted relations both the
+syllable and letter proportions can tend to zero, even for cyclically
+reduced words that are not proper powers in the free group.
+This holds for either of the subword types there, since both require
+each successive letter to change generator.
+
+In fact take any marked pair admitting a nonempty reduced relation.
+We can choose a cyclically reduced relation \(R\) starting with
+\(a^r\) and ending with \(b^s\), where \(r,s\ne0\), by rotating
+and combining powers. If cyclic reduction gives only a power of
+one generator, take its commutator with the other first.
+Choose \(i\ne0,-r\) and let
+\[
+ R_2=a^i R a^{-i},\qquad R_1=b^j R b^{-j}.
+\]
+Choose \(j\) with the sign of \(s\) and modulus larger than
+\(|s|+2\) and every exponent modulus in \(R,R_2\). Combine the
+adjacent powers in \(R_1,R_2\). Then \(R_1\) begins and ends in
+type \(b\), and \(R_2\) begins and ends in type \(a\). For \(N\ge1\)
+the words
+\[
+        W_N=R_1 T_N R_2 T_N^{-1},\qquad T_N=(a^2 b^2)^N
+\]
+are cyclically reduced relations. Their unique longest cyclic
+syllable is the initial \(b^j\), precluding any proper power.
+Every string changing generator at each letter has length at most
+\(\max(\sigma(R_1),\sigma(R_2))+2\), even on the cyclic word.
+Indeed such a string meets at most two letters within a padding
+block and can extend from an \(R_i\) into that block by at most
+one letter. Meanwhile \(\sigma(W_N)=4N+O(1)\) and
+\(|W_N|=8N+O(1)\). This proves the claim for each fixed pair,
+and \(N\) can also be chosen separately along any sequence of
+pairs admitting relations. The argument leaves open possible
+proportion estimates under additional minimality requirements.

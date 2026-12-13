@@ -1,0 +1,169 @@
+\subsection{An invariant ellipse for prime power denominators}\label{ar:ellipse}
+
+Let \(0<q=s/t<4\) be reduced with \(t>1\), and set
+\[
+ E=A_q B^{-1},\qquad
+ \mathcal V=\Gamma_q e_1,\qquad
+ Q(a,c)=a^2-ac+c^2/q.
+\]
+Hao \cite[Theorems~E and~F]{ar:hao} uses indefinite forms to
+construct families of parameters. Here we fix \(q\). The positive
+definite form \(Q\) is invariant under \(E\), and we count orbits
+of first columns under this elliptic matrix. Columns are actual
+vectors, without projective identification.
+
+\begin{proposition}\label{ar:ellipse-test}
+The group \(\Gamma_q\) is arithmetic if and only if
+\(Q(v)=1/n\) for some \(v\in\mathcal V\) and integer \(n>1\).
+\end{proposition}
+\begin{proof}
+Write \(v=(a,c)^{\mathsf T}=g e_1\) and
+\(g^*=\operatorname{diag}(1,q)g^{\mathsf T}
+       \operatorname{diag}(1,1/q)\).
+This operation reverses products and interchanges \(A_q,B\).
+Consequently \(g^* A_q^{-1}g\in\Gamma_q\), with top left entry
+\((a,c/q)(a,c-qa)^{\mathsf T}=Q(v)\).
+Apply Corollary~\ref{ar:fixedentry}. Conversely, in the arithmetic
+case choose \(h>0\) with \(t^h\equiv1\pmod s\). By
+Theorem~\ref{ar:lift}, \(\operatorname{diag}(t^{-h},t^h)\in\Gamma_q\).
+Its first column gives \(Q=t^{-2h}\).
+\end{proof}
+
+Assume now \(t=p^e\) with \(p\) prime and \(e\ge1\).
+For \(v\in\mathcal V\), the value \(Q(v)\) lies in \(\Z[1/p]\),
+since \(c\in s\Z[1/p]\). Write it uniquely as \(np^j\) with
+\(j\in\Z\) and \(n\ge1\) an integer prime to \(p\).
+Let \(\mathcal V_n\) consist of the columns with this \(n\),
+allowing \(j\) to vary. Put
+\[
+ b=2t-s,\qquad D=4t^2-b^2=s(4t-s),\qquad
+ F(x,y)=x^2+bxy+t^2 y^2.
+\]
+Write \(r_m(n)\) for the number of primitive integer pairs
+\((x,y)\) with \(F(x,y)=np^m\), counting both signs.
+
+\begin{theorem}[Counting elliptic orbits]\label{ar:ellipse-orbits}
+If \(\Gamma_q\) is arithmetic, each nonempty \(\mathcal V_n\)
+contains infinitely many \(\langle E\rangle\)-orbits with distinct
+values of \(Q\). Otherwise
+\[
+ \#\bigl(\langle E\rangle\backslash\mathcal V_n\bigr)
+ \ \le\ \frac12\sum_{m=0}^{e-1}r_m(n)+\frac14 r_e(n).
+\]
+In either case \(\mathcal V_n\) is empty when \(1<n\le D/(4t)\).
+\end{theorem}
+
+\begin{proof}
+In the arithmetic case right multiplication of \(g\in\Gamma_q\)
+by powers of \(\operatorname{diag}(t^{-h},t^h)\) rescales the first
+column by arbitrary powers of \(t^h\). This proves the first assertion.
+
+For any column, use the coordinates
+\[
+         x=a-tc/s,\qquad y=c/s,\qquad (a,c)=(x+ty,sy).
+\]
+These lie in \(\Z[1/p]\) and generate its unit ideal, since
+\(a,c\) do. In these coordinates \(Q=F\), and the action of \(E\)
+and its inverse is
+\[
+      T(x,y)=(-ty,(x+by)/t),\qquad
+      T^{-1}(x,y)=(bx/t+ty,-x/t).
+\]
+Both preserve \(F\) by multiplication.
+
+Scale the coordinates by a power of \(p\) to obtain a primitive
+integer pair. Its norm is \(np^m\) with \(m\ge0\).
+When \(m>0\), exactly one of \(x,x+by\) is divisible by \(p\).
+Indeed their product vanishes modulo \(p\), and simultaneous
+divisibility contradicts primitivity since \(p\nmid b\).
+In particular \(p\nmid y\). Now
+\[
+                      x(x+by)=np^m-t^2y^2.
+\]
+If \(m>e\), the divisible factor is a multiple of \(p^{e+1}\).
+Apply \(T^{-1}\) if it is \(x\) and \(T\) otherwise.
+Both new coordinates are multiples of \(p\).
+Removing their common power of \(p\) gives a primitive pair with
+smaller \(m\), since \(T,T^{-1}\) are invertible over
+\(\Z[1/p]\). Iteration gives \(0\le m\le e\).
+If \(m=e\), the divisible factor has valuation exactly \(e\).
+The same transformation then gives a second primitive integral
+pair with the same \(m\), switching which factor vanishes modulo
+\(p\). These pairs are distinct even up to sign. This argument
+also applies to \(p=2\).
+
+In the nonarithmetic case distinct \(\langle E\rangle\)-orbits
+cannot yield the same pair up to sign. Otherwise, for suitable
+\(g_1,g_2\in\Gamma_q\) representing the columns and \(i,k\in\Z\),
+\[
+             g_2^{-1}E^i g_1 e_1=\pm p^k e_1 .
+\]
+If \(k\ne0\), this matrix or its inverse has a signed reciprocal
+integer diagonal entry, contrary to Corollary~\ref{ar:fixedentry}.
+If \(k=0\), the negative sign forces \(s\mid2\) by reduction
+modulo \(s\). Both \(s=1,2\) are arithmetic, as
+\(A_q U((1-t)/s)\) then has lower right entry \(1/t\).
+The positive sign places the columns in the same orbit.
+Thus every orbit accounts for at
+least two signed pairs for some \(m<e\), or at least four for
+\(m=e\). This gives the bound.
+
+Finally every normalized pair, without an arithmeticity
+assumption, satisfies
+\[
+                   4np^m=(2x+by)^2+Dy^2,\qquad 0\le m\le e.
+\]
+If \(1<n\le D/(4t)\), then \(4nt<D\) since \(p\nmid D\).
+This forces \(y=0\), whence \(x=\pm1\) and \(n=1\), a contradiction.
+\end{proof}
+
+\begin{corollary}[The prime power values of the form]\label{ar:ellipse-unit}
+Suppose \(\Gamma_q\) is nonarithmetic.
+If \(s\ne4t-1\), then
+\[
+                 \mathcal V_1=\langle E\rangle e_1 .
+\]
+If \(s=4t-1\), there is at most one additional orbit. If present
+it contains a column
+\[
+              \epsilon p^k(2t,s)^{\mathsf T},\qquad
+              k\ge1,\quad \epsilon=\pm1,\quad
+              p^k\equiv 2\epsilon\pmod s.
+\]
+Its constant value of \(Q\) is \(tp^{2k}\ge4t\).
+For odd \(p\) one has \(k\ge e+1\), hence \(Q\ge p^2t^3\).
+For \(p=2\) one has \(k\equiv1\pmod{e+2}\) and \(\epsilon=1\).
+\end{corollary}
+\begin{proof}
+For \(n=1\) we have \(4p^m\le4t\). If \(2\le s\le4t-2\), then
+\(D\ge8t-4>4t\). Hence \(y=0\) and the only normalized
+pairs are \((\pm1,0)\) at \(m=0\).
+The case \(s=1\) is arithmetic. At \(s=4t-1\) one has
+\(D=4t-1\), so \(y\ne0\) requires \(m=e\), \(|y|=1\)
+and \(2x+by=\pm1\). Up to sign the two possibilities are
+\((t,1)\) and \((t-1,1)\). The first maps to the negative of
+the second by \(T^{-1}\). Thus the counting bound gives at most
+two orbits including that of \(e_1\), and any additional orbit
+contains the indicated column for some integer \(k\), by undoing
+the power of \(p\) used in normalization.
+
+On this column \(Q=tp^{2k}\), which cannot be less than one by
+Proposition~\ref{ar:ellipse-test}. The first coordinate is one
+modulo \(s\) in \(R_t\). As \(4t\equiv1\pmod s\), this gives
+\(p^k\equiv2\epsilon\pmod s\).
+Also \(Q\equiv1\pmod s\) on all of \(\mathcal V\) since
+\(Q=a^2-ac+t c^2/s\). If \(Q=1\) then \(e\) is even and the
+first coordinate would be \(\pm2\sqrt t\), neither of which
+is one modulo \(4t-1\) for \(t>1\). Thus \(Q\) is an integer
+at least \(1+s=4t\), forcing \(k\ge1\).
+For odd \(p\), no power \(p^k\) between \(3\) and \(t\) is
+\(\pm2\) modulo \(4t-1\). For \(p=2\) reduce \(k\) modulo
+\(e+2\), using \(s=2^{e+2}-1\). The resulting power of two
+lies between \(1\) and \(2^{e+1}<s-2\), so it must be two.
+\end{proof}
+
+Thus three distinct \(\langle E\rangle\)-orbits in
+\(\mathcal V_1\) suffice for arithmeticity throughout the range,
+and two suffice away from \(s=4t-1\).
+These are criteria. The argument does not assert that any orbit
+beyond \(\langle E\rangle e_1\) exists.

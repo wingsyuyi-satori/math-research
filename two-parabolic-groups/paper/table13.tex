@@ -1,0 +1,180 @@
+\subsection{An endpoint factorization and the denominator \(13\)}
+\label{ru:table13}
+
+We apply one projection procedure to the entire denominator-\(13\)
+table of \cite[Table 2, arXiv v1]{cjkl}. The parameter is \(q=s/t>0\)
+in lowest terms. Recall that \(m(q)\) measures the length of a list
+with \(K_k(\sqrt{-q})=0\). There is no condition on the preceding
+continuant in this minimum. The polynomial \(D_{2j}\) has constant
+coefficient one, so if \(s>1\) only odd lengths can give zeros.
+
+\begin{lemma}[Automatic normalization]\label{ru:autonorm}
+Suppose \(s>2\) and \(t\) is prime. Put
+\[
+    b=\min\{j\ge1:t^j\equiv1\ \text{or}\ -1\pmod s\}.
+\]
+For every zero \(D_{2k+1}(s/t)=0\) with \(k<b\), the preceding
+value \(D_{2k}(s/t)\) is necessarily one.
+\end{lemma}
+\begin{proof}
+In the odd alternating product starting at \(B\), the upper right
+entry vanishes. Its two diagonal entries are the continuants of the
+length-\(2k\) prefix and the reversed length-\(2k\) suffix. Each
+has degree at most \(k\) and constant term one as a polynomial in
+\(q\). Multiplying each by \(t^k\) gives two integers congruent to
+\(t^k\) modulo \(s\) with product \(t^{2k}\). Thus the first
+diagonal entry equals \(\epsilon t^j\), with \(\epsilon=\pm1\)
+and \(-k\le j\le k\). If \(j\ne0\) then \(t^{|j|}\equiv\epsilon\)
+modulo \(s\), which is impossible. Finally \(s>2\) excludes the
+negative sign for \(j=0\).
+\end{proof}
+
+The lemma applies to the short lists at \(38/13,41/13,44/13\)
+below. It does not impose integrality of the closing exponent.
+
+\begin{proposition}[Computer-assisted finite exclusions]\label{ru:den13}
+For \(t=13\), the following are the exact values for the \(46\)
+reduced positive numerators up to \(49\).
+\[
+\begin{array}{r@{\qquad}l}
+\toprule
+ m(s/13)&s\\
+\midrule
+2&1\\
+3&2,3,4,6,7,12,14\\
+5&5,8,9,10,11,15,16,17,19,20,21,24,25,27,34\\
+7&18,22,23,28,30,35,36\\
+9&29,31,32,33,37,42\\
+11&38,40,41\\
+13&43,44\\
+15&45,46,47\\
+17&48\\
+19&49\\
+\bottomrule
+\end{array}
+\]
+One also has \(m(50/13)\ge23\). For the six inputs of
+Table~\ref{ru:table}, in the same order, the lower bounds for \(m\) are
+\[
+\begin{array}{c@{\quad}rrrrrr}
+\toprule
+ q&51/13&67/17&74/19&75/19&83/21&87/22\\
+\midrule
+ m(q)\ \text{at least}&31&33&27&35&37&37\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+
+The signed lists giving all \(46\) upper bounds are in
+\texttt{scripts/table13.py}. Their direct verification uses only the
+two-term state \((D_{i-1},D_i)\). The following two shortenings,
+together with the one at \(41/13\) above, already contradict the
+respective printed lower endpoints \(12,14,13\) in the indicated
+version of the table, independently of the exclusions.
+\[
+\begin{array}{c@{\quad}l}
+38/13&(11336,1,-1,1,-1,1,2,-2,1,-27,-13)\\
+44/13&(108459,-97,1,-1,1,-1,1,-1,1,2,8541,4,36)
+\end{array}
+\]
+In the \(33/13\) row the printed list gives \(D_9=4225\).
+Replacing its third entry by \(8\) gives a zero with the stated
+length. These checks concern specific numerical entries of the
+preprint.
+
+\begin{proof}[Verification of Proposition~\ref{ru:den13}]
+At \(1/13\) the list \((-13,1)\) suffices and a single entry cannot
+give a zero. For each other input exclude the odd lengths \(2k+1\)
+strictly below the asserted value, in increasing order. The case
+\(k=0\) is immediate. At every remaining tested length the rational
+bounds
+\[
+ C_0=0,\qquad C_i=(t/s)/(1-C_{i-1})\quad(1\le i\le k)
+\]
+exist with \(C_i<1\) for \(0\le i<k\), a condition checked before
+the search. Thus \(|x_i|\le C_i\) and no denominator can vanish in
+either arm through length \(k\). The central digit, after a possible
+overall negation, is an integer \(n\in[1,2C_k]\).
+
+Use the equation \(Axy+Bx+Cy+D=0\) from Section~\ref{ru:short}
+with integer coefficients, initially \((0,1,1,n)\). After stripping
+a left digit \(l\), replace the coefficients by
+\[
+ (sC,\ sD,\ tA+slC,\ tB+slD).
+\]
+After a right digit \(l\), use
+\((sB,tA+slB,sD,tC+slD)\). These are the preceding substitutions
+with denominators cleared. In particular \(BC-AD\) is multiplied by
+\(-st\) at each step. The constant \(D\) is nonzero because the
+central block would otherwise give a zero at a strictly shorter length.
+Here \(D\) is a coefficient of the equation, distinct from the indexed
+continuants \(D_i\).
+
+As before the full projection through the opposite interval, when
+finite, covers all choices of a next digit. There is a second finite
+cover. With both arms nonempty, put \(x=v/(l+x')\), \(y=v/(r+y')\),
+where \(v=t/s\). Then
+\begin{equation}\label{ru:factor}
+ (sD(l+x')+tB)(sD(r+y')+tC)=t^2(BC-AD).
+\end{equation}
+With \(H=1+\lfloor t\sqrt{|BC-AD|}\rfloor\), at least one factor
+has modulus at most \(H\). This gives the union of the two branches
+\[
+ \left|l+\frac{tB}{sD}\right|\le C_{a-1}+\frac H{|sD|},
+ \qquad
+ \left|r+\frac{tC}{sD}\right|\le C_{b-1}+\frac H{|sD|},
+\]
+where \(a,b\) are the numbers of remaining left and right digits.
+Intersect each branch with the corresponding full projection when
+available. Use whichever cover has fewer integers to try. With one
+arm exhausted there is just a prescribed ratio on the other side,
+handled by the same inverse recurrence.
+
+Two shortcuts are useful for this calculation. When \(a=b=1\),
+we have \(x'=y'=0\). Put \(P=s^{k-1}\). Both factors in
+\eqref{ru:factor} are divisible by \(P\). Indeed \(B,C,D\) are
+\(s^{2k-2}\) times the two continuants \(\Phi\) obtained by removing
+one end of the current block, and the full \(\Phi\) of that block,
+respectively. This follows by expanding in its two endpoint digits,
+or by the substitutions above, including the initial length-one case.
+The current block has length \(2k-1\). From the recurrence,
+\(\Phi_{2k-2}\) is monic in \(v\) of degree \(k-1\), and
+\(\Phi_{2k-1}\) has degree at most \(k-1\) in \(v\).
+Thus \(B/P,C/P\equiv t^{k-1}\pmod s\), and \(D/P\) is integral.
+The determinant identity gives
+\[
+  f=sDl+tB=Pe,\qquad g=sDr+tC=P t^{2k}/e,\qquad
+       e\mid t^{2k},\quad e\equiv t^k\pmod{s}.
+\]
+For a prime denominator only the signed powers of \(t\) through
+exponent \(2k\) need be considered. In general try all signed divisors.
+Each pair \(f,g\) now determines both remaining digits.
+
+When \(a=1,b=2\), write \(l\) for the left digit, \(m\) for the next
+right digit and \(z\) for the outermost right digit. Strip \(m\) first.
+The same factor pair for the remaining two digits must satisfy
+\[
+ (s^2 Dm+stC)z=g-stD,\qquad
+ (s^2 Dm+stC)l=f-t(tA+smB).
+\]
+The first multiplier is nonzero by the shorter-length exclusions.
+Put \(G=\gcd(s^2D,stC)\), \(U=s^2D/G\), \(V=stC/G\).
+Skip the pair unless \(W=(g-stD)/G\) is a nonzero integer.
+In the product \((Um+V)z=W\) one factor has modulus at most
+\(\lfloor\sqrt{|W|}\rfloor\). Enumerate either \(Um+V\equiv V\)
+or \(z\equiv V^{-1}W\pmod{|U|}\) in that range and recover the
+other factor by division, treating modulus one as unrestricted.
+Check the two equations and require all three digits nonzero.
+The case \(a=2,b=1\) is symmetric. For wide progressions the program
+can fall back to the ordinary projection instead.
+
+Running \texttt{python scripts/table13.py} checks the witnesses and
+the exclusions with integers and rational numbers. The option
+\texttt{--witnesses-only} checks all upper bounds separately.
+The full computation visits \(2\,515\,011\) projection nodes,
+counting calls to the two-arm and one-arm recursions.
+The searches are finite because every branch has a finite cover
+and every substitution removes a digit. No truncation of the
+admissible exponents is used.
+\end{proof}

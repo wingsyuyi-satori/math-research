@@ -1,0 +1,196 @@
+\subsection{Rational parameters and explicit denominator lifting}\label{ar:rational}
+
+For \(q=s/t\) in lowest terms with \(s\ne0\) and \(t>1\), put
+\(R_t=\Z[1/t]\), \(A=A_q\), and
+\[
+ \Gamma_1(s,R_t)=
+ \left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\SL(R_t)
+    \ \middle|\ a\equiv d\equiv1,\quad c\equiv0\pmod {sR_t}\right\}.
+\]
+For \(|q|<4\), Hao \cite[Theorem~D]{ar:hao} proves that equality with this group
+is equivalent to an enlarged triangular stabilizer. He also obtains
+the equality for \(1\le |s|\le21\) in the interval \((-4,4)\)
+\cite[Theorem~1.4]{ar:hao}. Here we give an explicit way of passing
+from one denominator prime to another. We include the reduction to a
+single integral matrix and spell out the test in continuant coordinates.
+The passage from elementary matrices to the full congruence group
+uses \eqref{ar:vl}.
+
+\begin{theorem}[Lifting one prime]\label{ar:lift}
+For \(s,t\) as above the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \(\Gamma_q\) has finite index in \(\SL(R_t)\).
+\item \(\Gamma_q=\Gamma_1(s,R_t)\).
+\item \(U(1/t)\in\Gamma_q\).
+\item \(U(1/p)\in\Gamma_q\) for at least one prime \(p\mid t\).
+\item \(U(x)\in\Gamma_q\) for some \(x\in\Q\setminus\Z\).
+\item There is an odd list of nonzero integers
+\(\mathbf n=(n_1,\ldots,n_{2j+1})\) of length at least three with
+\[
+ D_{2j+1}(q)=0,\qquad
+ \bigl(D_{2j}(q)^2\ne1\quad\text{or}\quad D((n_2,\ldots,n_{2j});q)\notin\Z\bigr).
+\]
+\end{enumerate}
+When these hold the index is
+\begin{equation}\label{ar:jordan}
+       [\SL(R_t):\Gamma_q]=s^2\prod_{p\mid s}(1-p^{-2}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Reduction modulo \(sR_t\) shows
+\(\Gamma_q\subseteq\Gamma_1(s,R_t)\).
+The latter is the stabilizer of the first coordinate vector over
+\(R_t/sR_t\simeq\Z/|s|\Z\). Its orbit consists of all primitive
+vectors, by completion of a unimodular column and surjectivity of
+reduction. Counting modulo each prime power proves \eqref{ar:jordan}
+for this stabilizer, with index one when \(|s|=1\).
+This gives (ii) \(\Rightarrow\) (i).
+Also (ii) implies (iii), which implies (iv), and (iv) implies (v).
+Conversely, in (v) the denominator of \(x\) is supported on \(t\).
+B\'ezout with \(1\) gives \(U(1/p)\) for any prime divisor of that
+denominator.
+
+\emph{From finite index to a list.}
+If (i) holds, the intersection with \(L(qR_t)\) has finite index
+in that abelian group, hence contains \(L(qmR_t)\) for some
+positive integer \(m\). Choose \(x=m/t^j\notin\Z\). In a product
+representing \(L(qx)\), combine adjacent powers and strip any
+outer powers of \(A\). The remaining word starts and ends with
+powers of \(B\) and represents \(L(qe)\) with \(e-x\in\Z\).
+It cannot be empty or a single power of \(B\).
+Its list satisfies (vi), by multiplication as in
+Proposition~\ref{co:short}.
+
+Conversely, let \(W\) be the alternating product from (vi)
+beginning at \(B\). It has the form
+\[
+ W=\begin{pmatrix}u&0\\qe&u^{-1}\end{pmatrix},
+ \qquad u=D_{2j}(q),\qquad e=D((n_2,\ldots,n_{2j});q).
+\]
+If \(u^2\ne1\), at least one of \(u^2,u^{-2}\) is nonintegral.
+Conjugating \(A\) by \(W\) and \(W^{-1}\) gives the lower
+translations with these two multipliers. If \(u=1\), use \(W\)
+itself. If \(u=-1\), reduction forces \(s\mid 2\).
+For \(|s|=1,2\) respectively the third and second powers of
+\(L(|s|)U(-1)\) are \(-I\). These are available since \(|s|/q\)
+is integral. Use \(-W\) in this case. Interchanging the generators
+by \(T_q\) proves (v).
+
+\emph{Changing the denominator prime.}
+Assume (iv). The interchange gives \(L(q/p)\).
+Conjugation by \(\operatorname{diag}(p,1)\) and its inverse
+preserves the group, as is seen on \(A,B\). Thus
+\(U(\Z[1/p])\) and \(L(q\Z[1/p])\) belong to the group.
+Let \(r\ne p\) be any other prime divisor of \(t\).
+We can choose a positive \(N\) and \(P=p^k\) with
+\[
+            r^N\equiv1\pmod{|s|},\qquad v_r(P-1)=N-1.
+\]
+Indeed start with any \(k_0>0\) such that \(p^{k_0}\equiv1\bmod r^2\).
+For \(a\equiv1\bmod r^2\), \(a>1\), binomial expansion gives
+\(v_r(a^r-1)=v_r(a-1)+1\), also at \(r=2\).
+Hence every sufficiently large valuation occurs, and \(N\) can
+be any sufficiently large multiple of the order of \(r\) modulo
+\(|s|\), taking order one for \(|s|=1\).
+
+Write \(X=(P-1)/r^{N-1}\), \(x=X/r\), \(y=r^N-1=sC\).
+Since \(P=1+x(1+y)\), we have
+\begin{equation}\label{ar:primechange}
+        U(x)L(y)U(1)L(-xy/P)=L(y/P)U(P).
+\end{equation}
+Every factor except \(U(x)\) is already available. In fact
+\(y/q=Ct,\ (y/P)/q=Ct/P\) and
+\((-xy/P)/q=-XC(t/r)/P\) all lie in \(\Z[1/p]\).
+Thus \(U(x)\in\Gamma_q\), and \(r\nmid X\) gives \(U(1/r)\).
+Repeating the diagonal conjugations at all primes of \(t\) yields
+\[
+                  U(R_t),\quad L(sR_t)\ \subseteq\ \Gamma_q.
+\]
+
+\emph{Recovering the group.}
+By \eqref{ar:vl} the principal kernel at level \(s^2R_t\)
+is contained in \(\Gamma_q\). If \(|s|=1\) this already suffices.
+Otherwise, modulo this ideal an upper left entry \(a\equiv1\bmod s\)
+is a unit. Left multiplication by \(L(-c/a)\) and right
+multiplication by \(U(-b/a)\) reduce the matrix to \(D(a)\).
+The identity
+\[
+            D(a)=U(1)L(a-1)U(-1/a)L(-a(a-1))
+\]
+expresses this diagonal in the permitted factors as well.
+Lifting all factors proves (ii).
+\end{proof}
+
+\begin{corollary}[A single integral target]\label{ar:integraltarget}
+Choose any \(c\in\Z\) with \((t-s)c\equiv t+1\pmod{t^2}\), and set
+\[
+        d=(1+sc)/t,\qquad a=(c-1-d)/t,\qquad
+        C=\begin{pmatrix}1+sa&1+d\\s(c-d)&1+sc\end{pmatrix}.
+\]
+Then \(C\in\Gamma_1(s,\Z)\), and \(\Gamma_q\) is arithmetic
+if and only if \(C\in\Gamma_q\).
+\end{corollary}
+\begin{proof}
+The congruence is soluble since \(\gcd(t-s,t)=1\).
+It gives \(d,a\in\Z\). Multiplication gives
+\[
+              C=U(1/t)L(sc)U(1)L(-q).
+\]
+The last three factors lie in \(\Gamma_q\) for every such \(c\).
+Now apply Theorem~\ref{ar:lift}.
+\end{proof}
+
+\begin{corollary}[A diagonal criterion]\label{ar:jangyi}
+For nonintegral \(q=s/t\), the existence of a nonidentity
+diagonal matrix in \(\Gamma_q\) is equivalent to membership of
+the integral matrix \(C\) in Corollary~\ref{ar:integraltarget}.
+When it holds, the entire diagonal subgroup is
+\[
+ \{D(v):v\in R_t^\times,\ v\equiv1\pmod{sR_t}\}.
+\]
+For integral \(q\) the diagonal subgroup is \(\{I,-I\}\) at
+\(q=\pm1,\pm2\) and is trivial otherwise.
+\end{corollary}
+\begin{proof}
+For \(D(v)\) with \(v\ne\pm1\), conjugating \(B\) in the two
+directions gives \(U(v^2)\) and \(U(v^{-2})\). At least one parameter
+is nonintegral. If \(-I\) belongs to the group then reduction
+forces \(|s|\mid2\). In these two cases
+\(L(q)U((1-t)/s)\) has lower right entry \(1/t\). Lemma~\ref{ar:normalentry}
+below then gives \(U(1/t^2)\). Applying Theorem~\ref{ar:lift} and
+Corollary~\ref{ar:integraltarget} gives the equivalence and
+the displayed group. It contains \(D(t^h)\) for a positive \(h\)
+with \(t^h\equiv1\pmod{|s|}\).
+For nonzero integral \(q\), integrality and reduction leave only
+the two indicated possibilities for a nonidentity diagonal.
+The matrices \(L(1)U(-1)\) and \(L(2)U(-1)\) have cube and square
+respectively equal to \(-I\). Inverting \(A_q\) handles the signs,
+and at zero the group consists of upper translations.
+\end{proof}
+
+This answers the request for an equivalent condition in
+\cite[Question~3.9]{jangyi}. The test is a single integral membership
+problem. Whether the answer is affirmative for all nonintegral
+rational \(0<|q|<4\) remains open.
+
+\begin{corollary}[A gap test for arithmeticity]\label{ar:mingap}
+For \(0<|q|<4\) and \(t>1\), if
+\(r(q)>m(q)+1\), then \(\Gamma_q\) is arithmetic.
+\end{corollary}
+\begin{proof}
+Suppose otherwise. Since \(t\equiv1\bmod |s|\) for \(|s|\le2\),
+those cases are excluded by \cite[Corollary~1.6]{ar:hao}.
+Take a shortest list with \(D=0\), which exists by
+Theorem~\ref{co:iff}. It has odd length since \(|s|>2\).
+By Theorem~\ref{ar:lift} its preceding value is a sign and the
+inner continuant is integral. Reduction modulo \(s\) forces
+the positive sign. This rules out length three. The inner
+continuant is nonzero by minimality. Proposition~\ref{co:short}
+now gives \(r(q)=m(q)+1\).
+\end{proof}
+
+The normalized zero from Theorem~\ref{co:iff} can have integral
+inner continuant. Thus the general relation theorem by itself
+does not supply condition (vi). The fixed target and the gap
+test give two ways to locate the extra requirement.

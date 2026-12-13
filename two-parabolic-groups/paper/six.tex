@@ -1,0 +1,100 @@
+\subsection{Explicit upper bounds for the six parameters}\label{ru:six}
+
+The six parameters singled out as unresolved by the computational
+search in \cite[Introduction]{cjkl} admit explicit lists.
+We distinguish a zero of a continuant from a full relation. The two
+certificates in each row are found separately.
+\begin{proposition}\label{ru:sixbounds}
+The following intervals contain the two minima. Here \(m(q)\) is
+the least continuant length and \(r(q)\) the least syllable count
+of a nontrivial word equal to \(I\).
+\[
+\begin{array}{c@{\qquad}c@{\qquad}c}
+\toprule
+q & m(q)& r(q)\\
+\midrule
+51/13 &[31,39]&[52,76]\\
+67/17 &[33,47]&[56,92]\\
+74/19 &[27,37]&[44,68]\\
+75/19 &[35,51]&[58,96]\\
+83/21 &[37,49]&[62,100]\\
+87/22 &[37,49]&[62,100]\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+The lower endpoints are from Proposition~\ref{ru:den13} and
+Table~\ref{ru:table}. For the upper endpoints use
+\texttt{scripts/six.json} and \texttt{python scripts/six.py}.
+Each entry contains a list \texttt{zero} and a list \texttt{relation}
+of nonzero integers. Direct evaluation gives \(D=0\) on the first.
+The second is an even alternating word starting at \(B\).
+Its matrix is \(I\), checked by exact rational multiplication.
+Independently the second list without its last digit has terminal
+continuant zero and preceding continuant one. Its inner continuant
+is the negative of the last digit of the full list, as required by
+Proposition~\ref{co:short}.
+\end{proof}
+
+Here is the search procedure. It also works as a short description
+of the lists, whose exponents can be large. Use
+\texttt{python scripts/six.py -{}-search} to replay it.
+The search is heuristic and is used only for upper bounds.
+
+For a string \(W\) of length \(i\) put
+\(P(W)=t^{\lfloor i/2\rfloor}D(W;s/t)\), with \(P(\varnothing)=1\).
+Retain the four integers
+\[
+ a=sP(W^\circ),\qquad b=s^{[2\mid i]}P(W_{\rm tail}),\qquad
+ c=s^{[2\mid i]}P(W_{\rm prefix}),\qquad d=P(W),
+\]
+where \(W^\circ\) omits both ends, \(W_{\rm tail}\) omits the first,
+and \(W_{\rm prefix}\) omits the last. Set \(a=0\) at length one.
+Reversal swaps \(b,c\). Prepending \(n\) gives
+\[
+             (sc,sd,ta+snc,tb+snd)/s^{[2\mid i]}.
+\]
+This follows from the continuant recurrence. In particular
+\(bc-ad=t^{i-1}\) for odd \(i\), and \(-st^{i-1}\) for even \(i\).
+
+Start with the alternating unit run of length \(N-2\) from
+Proposition~\ref{ru:units}, choosing its first sign positive.
+For a retained state with \(d\ne0\), set \(h=\lfloor-tb/(sd)\rfloor\).
+Try prepending all nonzero integers from \(h-R+1\) through \(h+R\).
+These are consecutive choices around cancellation of the last
+coordinate. Also try the same rule on the right by reversal.
+For new states \((a',b',c',d')\) keep the first occurrence of each key
+\[
+       \left(\frac{|d'|}{\gcd(d',t^{\lfloor i/2\rfloor})},
+                   |d'|,\ \max(|b'|,|c'|)\right),
+\]
+then retain the \(M\) smallest keys in lexicographic order.
+The pairs \((M,R)\) for the two searches are stored in
+\texttt{zero\_config} and \texttt{relation\_config}.
+The ranking favors small integer remainders after removing
+available factors of the denominator.
+
+At each step there are two additional tests. A state with \(d=0\)
+already supplies a zero and needs no further extension.
+For odd \(i=2k-1\) and \(d\ne0\), the exact endpoint identity is
+\[
+ sd\,P((l,W,r))=(sld+tb)(srd+tc)-t^{2k}.
+\]
+Thus try all signed divisor pairs \(fg=t^{2k}\) with
+\(f\equiv t^k\pmod s\), testing whether
+\((f-tb)/(sd)\) and \((g-tc)/(sd)\) are nonzero integers.
+This produces a continuant zero.
+
+For either parity, test whether \(n=t(c-b)/(sd)\) is a nonzero
+integer. In the notation of Theorem~\ref{de:closure}, take the
+alternating product of the digits \(W\) starting at \(A_q\).
+The displayed ratio is exactly \((H_{22}-H_{11})/H_{21}\)
+by the preceding formulas. Hence \eqref{de:pole} gives the full
+relation with digit list
+\[
+                    (n,W,-n,-W)
+\]
+starting at \(B\), where \(-W\) negates the digits in order.
+In particular this test does not need any prior zero of a
+continuant.

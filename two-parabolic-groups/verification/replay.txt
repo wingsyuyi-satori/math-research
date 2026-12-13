@@ -1,0 +1,38 @@
+Windows x86-64, Lean 4.35.0. Selected lines from local verification runs.
+The target list, allowed axioms, declaration counts and hash are checked by verify.py.
+The build used local Git mirrors of the locked dependencies. See dependencies.txt.
+Completed checks are included below. Separate runs shared byte-identical exports.
+
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source screen passed for 128 proof and audit files.
+Separately checked 4 Challenges with 26 statement placeholders.
+Build completed successfully (3239 jobs).
+Axiom audit passed for 220 declarations.
+Export contains 54440 declarations. Counts: {'axiom': 3, 'def': 11236, 'inductive': 1007, 'opaque': 43, 'quot': 4, 'thm': 42147}
+Export includes all 220 targets and ['Classical.choice', 'Quot.sound', 'propext'].
+Export size is 456444524 bytes. SHA256 cde4da54df66040587114a313642852de9a2feaa2507eaabfc6f4bb861a9f22f
+
+Running leanchecker ...
+Lean default kernel accepts the solution
+leanchecker exit 0 after 1456.5 s
+
+Running leanchecker-paranoid ...
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0 after 1829.2 s
+
+Running lean4lean ...
+checked 54437 declarations
+lean4lean exit 0 after 1835.1 s
+
+Running nanoda_bin ...
+nanoda_bin exit 0 after 1057.3 s
+
+Running con-ron ...
+con-ron: accepted 54440 declarations (--verified)
+con-ron exit 0 after 567.2 s
+
+Running con-leche ...
+con-leche: accepted 54440 declarations (--verified)
+con-leche exit 0 after 273.4 s
+
+Successful local replays recorded here: 6/6.

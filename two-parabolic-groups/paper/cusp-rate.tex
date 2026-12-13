@@ -1,0 +1,343 @@
+\subsection{A sharp subword estimate at a geometrically finite cusp}
+\label{cu:rate}
+
+Write \(\rho_q(a)=A_q=L(q)\), \(\rho_q(b)=B=U(1)\), and use the
+operator norm on \(\mathbf C^2\). All lengths in this subsection count
+letters in freely reduced words. A subword is a contiguous part of the
+given linear word. We never join its ends.
+
+Fix a geometrically finite boundary point \(q_*\) of the free discrete
+locus. We use the following facts about \(\rho_*=\rho_{q_*}\).
+It is projectively faithful with discrete image, and the orbit map
+to hyperbolic three-space extends continuously to the boundary of the
+Cayley tree. Distinct ends with the same image are the two ends of a
+translate of an axis of \(a\), \(b\) or \(W\), where \(W\) is a cyclically
+reduced generator of the extra maximal parabolic subgroup, chosen up
+to conjugacy and inversion. Put \(\ell=|W|\). By the classification
+above, \(W\) alternates cyclically between \(a^{\pm1}\) and \(b^{\pm1}\).
+
+Choose \(\epsilon\in\{1,-1\}\) so that \(M(q)=\epsilon\rho_q(W)\)
+has trace \(2\) at \(q_*\). Put
+\[
+     d(q)=2-\operatorname{tr}M(q)=2-2\cos\eta ,
+       \qquad \eta\longrightarrow0\quad(q\longrightarrow q_*).
+\]
+Only the sign of \(\eta\) is ambiguous. The polynomial \(d\) is
+nonconstant. Indeed, cyclically beginning at \(a\), the product for
+\(W\) consists of pairs \(A_q^{u_i}B^{v_i}\), and the coefficient of
+\(q^{\ell/2}\) in its trace is \(\prod_i u_i v_i\ne0\).
+We restrict to a neighborhood where \(d\) has no other zero.
+
+\begin{theorem}[Resonance at a cusp]\label{cu:resonance}
+There are positive integers \(C,L_0\) and a neighborhood of \(q_*\)
+with the following property. Suppose \(q\ne q_*\) belongs to this
+neighborhood and \(Z\) is a freely reduced word with
+\[
+                |Z|\ge L_0,\qquad \|\rho_q(Z)\|\le2 .
+\]
+Then \(Z\) contains \(P^m\), where \(P\) is a cyclic shift of \(W\)
+or \(W^{-1}\), and for some positive integer \(h\) and a choice of
+sign of \(\eta\),
+\begin{equation}\label{cu:res}
+         m\ge C,\qquad |m\eta-h\pi|\le C|\eta| .
+\end{equation}
+The conclusion applies to every nonempty reduced word mapping to
+\(I\) or \(-I\), with no length restriction. In particular,
+\[
+               m\ge\frac{\pi}{|\eta|}-C .
+\]
+Deleting at most one letter from each end of this power gives a
+subword of at least \(m\ell-2\) complete syllables of \(Z\), all
+with exponent \(1\) or \(-1\).
+\end{theorem}
+
+\begin{proof}
+Consider the finite family of two-sided periodic sequences obtained
+from \(a,b,W\), their inverses and all their shifts. They have the
+common period \(\ell\). Set \(r=\ell\). Call a cut between two
+letters \emph{good} if there are at least \(r\) letters on each side
+and the resulting \(2r\)-letter window does not occur in this family.
+
+\smallskip
+\noindent\emph{Separation at good cuts.}
+There is a \(\delta>0\) such that at every good cut \(X\mid Y\)
+of a reduced word \(XY\),
+\begin{equation}\label{cu:delta}
+      \frac{\|\rho_*(XY)\|}{\|\rho_*(X)\|\|\rho_*(Y)\|}\ge\delta .
+\end{equation}
+Otherwise take a sequence for which this ratio tends to zero.
+For the standard base point \(o\) of hyperbolic three-space one has
+\(\operatorname{dist}(o,go)=2\log\|g\|\) for determinant-one matrices,
+by singular value decomposition. Thus the Gromov product at \(o\)
+of \(\rho_*(X^{-1})o\) and \(\rho_*(Y)o\) tends to infinity.
+Both word lengths tend to infinity. Pass to a subsequence on which
+\(X^{-1}\) and \(Y\) converge to ends of the tree. These ends are
+distinct because the cut is reduced. Their boundary images coincide,
+so the line between them has one of the periodic labels above.
+The central window eventually agrees with that of this line, a
+contradiction.
+
+Choose \(0<c<1/8\) with \(4c<\delta\), then \(L_0\ge r\) so large
+that \(\|\rho_*(X)\|>8/c\) whenever \(|X|\ge L_0\). Such an \(L_0\)
+exists by discreteness and faithfulness, since the matrices with
+bounded norm form a compact set in \(\mathrm{SL}_2(\mathbf C)\).
+
+\smallskip
+\noindent\emph{Cutting the linear word.}
+Start at its left endpoint. From the current position take the first
+good cut at distance at least \(L_0\) to the right which leaves at
+least \(L_0\) letters still to read. If none exists, use the entire
+remaining word as the final block. Every block has length at least
+\(L_0\). The last \(r\) letters before each chosen cut and the first
+\(r\) after it lie in the two adjacent blocks.
+
+Each block has the form
+\begin{equation}\label{cu:block}
+      X=F P^j G,\quad |F|=L_0,\quad |G|\le L_0+\ell,\quad j\ge0 ,
+\end{equation}
+where \(P\) is one of \(a^{\pm1},b^{\pm1}\) or a cyclic shift of
+\(W^{\pm1}\). Indeed, for length at most \(2L_0\) take \(j=0\).
+In a longer block all cuts at least \(L_0\) letters from its two
+ends fail the good-cut test, by the choice of the next cut.
+Their windows overlap in \(2r-1\ge\ell\) letters, so they agree
+with a single periodic sequence. The part left after removing
+\(L_0\) letters at each end is therefore periodic. Absorb at most
+\(\ell-1\) leftover letters into \(G\).
+
+\smallskip
+\noindent\emph{Uniform control of the blocks.}
+For a nonzero matrix \(T\) write \(\widehat T=T/\|T\|\).
+We will show that if \eqref{cu:res} fails for every indicated
+subword, each block satisfies
+\begin{equation}\label{cu:control}
+    \|\rho_q(X)\|>4/c,\qquad
+    \min_{|\zeta|=1}
+       \|\widehat{\rho_q(X)}-\zeta\widehat{\rho_*(X)}\|<c/4 .
+\end{equation}
+In \eqref{cu:block} put \(Q(q)=\epsilon_P\rho_q(P)\), using
+\(\epsilon_P=\epsilon\) for the extra parabolic words and
+\(\epsilon_P=1\) for the four single letters. Write
+\(\chi=\eta\) in the first case and \(\chi=0\) in the second.
+Thus \(\operatorname{tr}Q=2\cos\chi\). Define
+\[
+ R(q)=\rho_q(F)(Q(q)-\cos\chi\,I)\rho_q(G),\qquad
+ T(q)=\rho_q(FG).
+\]
+Their dependence on the finitely many triples \((F,P,G)\) is
+understood. Cayley--Hamilton gives
+\[
+ \epsilon_P^j\rho_q(X)=S_j R(q)+\cos(j\chi)T(q),\qquad
+ S_j=\frac{\sin(j\chi)}{\sin\chi},
+\]
+with \(S_j=j\) at \(\chi=0\). At the base parameter the right
+side is \(jR_*+T_*\), where stars denote evaluation at \(q_*\).
+All \(R_*\) are nonzero since \(Q(q_*)\ne I\).
+
+Take \(0<b_0\le1\) below all \(\|R_*\|\), and \(B_0\ge1\) above
+all \(\|T(q)\|\) on a closed neighborhood. Fix an integer
+\(C>512B_0/(b_0c)\) and shrink the neighborhood so that
+\[
+ |\eta|<\min\left\{\frac{1}{4C},\frac{b_0c}{256B_0}\right\},
+                 \qquad \|R(q)-R_*\|< b_0c/64 .
+\]
+For \(j<C\) there are only finitely many blocks, so continuity
+gives \eqref{cu:control} after a further shrinking.
+
+Suppose \(j\ge C\). For \(\chi=\eta\) the failure of
+\eqref{cu:res} and the inequality \(j\ge C\) give
+\(\operatorname{dist}(j\eta,\pi\mathbf Z)\ge C|\eta|\), including
+the distance to zero. For complex \(z=x+iy\),
+\[
+ |\sin z|^2=\sin^2 x+\sinh^2 y
+     \ge (2/\pi)^2\operatorname{dist}(z,\pi\mathbf Z)^2 .
+\]
+Since \(|\sin\eta|\le2|\eta|\), we have \(|S_j|\ge C/\pi\).
+Also \(|\cos z|\le1+|\sin z|\), whence
+\[
+            |\cos(j\chi)/S_j|\le\pi/C+2|\eta|.
+\]
+Both bounds hold for \(\chi=0\) as well, even for arbitrarily
+large powers of the original generators. Consequently
+\[
+ \left\|\frac{\epsilon_P^j\rho_q(X)}{S_j}-R_*\right\|
+    < b_0c/64+B_0(\pi/C+2|\eta|)<b_0c/32,\qquad
+ \left\|\frac{\epsilon_P^j\rho_*(X)}{j}-R_*\right\|
+    \le B_0/j<b_0c/32 .
+\]
+The first scaled norm is larger than \(b_0/2\), so
+\(\|\rho_q(X)\|>Cb_0/(2\pi)>4/c\). Applying
+\(\|\widehat U-\widehat V\|\le2\|U-V\|/\|V\|\) to the two
+comparisons with \(R_*\) proves \eqref{cu:control}. The phase
+allows division by the complex scalar \(S_j\).
+
+\smallskip
+\noindent\emph{Multiplying the blocks.}
+Let \(X_i\) now denote the matrices of consecutive blocks at \(q\).
+The norm of a product of two normalized matrices is unchanged
+by multiplying either by a scalar of modulus one. By
+\eqref{cu:delta} and \eqref{cu:control} we have
+\[
+                 \frac{\|X_i X_{i+1}\|}{\|X_i\|\|X_{i+1}\|}>c .
+\]
+Applying \eqref{bd:avalanche} to these blocks gives a product of
+norm greater than two. This contradiction proves \eqref{cu:res}. Finally the finitely many
+nonempty reduced words shorter than \(L_0\) avoid both \(I\) and
+\(-I\) at \(q_*\), hence also in a common smaller neighborhood.
+Only the first and last letters of an alternating block can be
+part of longer syllables.
+\end{proof}
+
+\begin{remark}[Effectivity]\label{cu:effective}
+Given the algebraic parameter with the stated geometric hypotheses
+and the word \(W\), the constants and a disk of validity can be found
+by finite tests and a terminating search. We explain how to avoid
+requiring a modulus of continuity for the boundary map.
+It suffices to certify the two strict estimates
+\[
+  \|\rho_*(X)\|>8/c,\qquad
+     \|\widehat{\rho_*(X)}\widehat{\rho_*(Y)}\|>4c
+\]
+for reduced blocks \eqref{cu:block} and for pairs whose junction is
+reduced and good, respectively. Search over rational \(0<c<1/8\)
+and integers \(L_0,J\) with \(L_0\ge r,\ J>r\). For each of the finitely many
+types of block, test the exponents \(0\le j<J\) individually.
+For the tail \(j\ge J\), the first and last \(r\) letters and all
+reduction tests are independent of \(j\). Replace the matrix of
+the block, up to sign and positive scale, by
+\[
+                   R_*+xT_*,\qquad 0\le x\le1/J .
+\]
+The corresponding norm test is \(\|R_*+xT_*\|>8x/c\).
+In a pair use independent variables for the tails.
+These are real algebraic tests on compact intervals, for example
+by quantifier elimination. For termination, choose \(c,L_0\) with
+\(8c<\delta\) and all norms above \(16/c\) at length at least \(L_0\).
+The desired tests hold strictly on the closure of the discrete
+reciprocals \(x=1/j\), including \(x=0\), since \(R_*\ne0\).
+The same is true for pairs by continuity and the uniform margin.
+If tails kept failing for arbitrarily large \(J\), a subsequence
+of failing parameters for fixed types would limit to one of
+these tested points or pairs. This is impossible.
+Enumerating the triples of candidate constants by increasing total
+size of their integer data therefore terminates. The remaining finite
+inequalities are effective by continuity of polynomial matrices,
+using \(|\eta|\le2\sqrt{|d(q)|}\) for \(|d(q)|<1/4\), from
+\(\eta=2\arcsin(\sqrt{d(q)}/2)\). This argument is conditional on
+the cusp hypotheses and does not decide them.
+\end{remark}
+
+\begin{corollary}[Direction and sharp growth]\label{cu:sharp}
+Let \(\mathcal D\) be the complement of the projectively faithful
+discrete locus. As \(q\in\mathcal D\) tends to \(q_*\), one has
+\begin{equation}\label{cu:direction}
+       \operatorname{Re}d(q)>0,\qquad
+       |\operatorname{Im}d(q)|=O(|d(q)|^{3/2}).
+\end{equation}
+The exponent \(3/2\) cannot be increased, even on parameters with
+a relation. Also \(d'(q_*)\ne0\), and every nonempty reduced
+projective relation contains a power as in Theorem~\ref{cu:resonance}
+with
+\begin{equation}\label{cu:leading}
+       m\ge
+       \frac{\pi}{\sqrt{|d'(q_*)|\,|q-q_*|}}-O(1).
+\end{equation}
+The leading constant is sharp for projective relations and for
+relations equal to \(I\).
+\end{corollary}
+
+For context, the cusp shape with exponent \(3/2\) is discussed by
+Elzenaar, Martin and Schillewaert \cite[p.~220]{cu:ems}, who refer to
+work of Miyachi. We derive the bound from a necessary condition on
+individual words. We do not need an asymptotic expansion of either
+boundary arc.
+
+\begin{proof}
+If the representation is not projectively faithful, use a projective
+relation. Otherwise, for a nondiscrete image take distinct projective
+elements tending to the identity. Either lift of each has norm tending
+to one, and their reduced word lengths tend to infinity since each
+finite ball of the free group is finite. Thus in both cases
+\eqref{cu:res} holds for some \(m\). It follows that
+\[
+       m\ge\pi/|\eta|-C,\qquad
+       |\operatorname{Im}\eta|\le C|\eta|/m
+                                \le (2C/\pi)|\eta|^2 .
+\]
+Since \(d=\eta^2+O(|\eta|^4)\), this gives \eqref{cu:direction}.
+
+Here is a way to obtain the nonvanishing derivative from the Jordan
+domain property of \(\mathcal D\) due to Ohshika and Miyachi
+(see \cite[Section~4, question~(1)]{yaari} and \cite{martin}, and \cite[p.~220]{cu:ems}).
+If \(d\) has a zero of order \(s\) at \(q_*\), take a local
+holomorphic coordinate \(u\) with \(d=u^s\). In a sufficiently small
+coordinate disk, \eqref{cu:direction} confines \(\mathcal D\) to
+\(s\) disjoint sectors, one about each ray where \(u^s>0\).
+Every such ray contains points of \(\mathcal D\) arbitrarily close
+to zero. Indeed take \(u^s=2-2\cos(\pi/n)\), \(n\ge2\).
+The eigenvalues of \(M\) are distinct and \(M^n=-I\), so the
+projective word \(W^n\) is a relation. By the Jordan--Schoenflies
+theorem there is an open neighborhood of \(q_*\) inside the
+coordinate disk whose intersection with \(\mathcal D\) is connected.
+One may take the image of a small disk about a point of the unit
+circle under a homeomorphism taking the unit disk to \(\mathcal D\).
+Since \(q_*\notin\mathcal D\), this forces \(s=1\). Now
+\[
+      |\eta|=\sqrt{|d'(q_*)|\,|q-q_*|}\,(1+O(|q-q_*|)),
+\]
+which gives \eqref{cu:leading}.
+
+For sharpness take the same parameters \(q_n\) with \(\eta=\pi/n\).
+Then \(\rho_{q_n}(W^n)=-\epsilon^n I\). The projective word
+\(W^n\) has length \(n\ell\), so its largest indicated exponent is
+exactly \(n\). For an identity in determinant one choose the cyclic shift
+of \(W\) beginning with \(a^{\pm1}\) and ending with \(b^{\pm1}\),
+still denoted by \(W\), and freely reduce
+\[
+                 [W^n,a^3]=W^n a^3 W^{-n}a^{-3}.
+\]
+The central value of \(W^n\) makes this an identity. The first
+\(W^n\) and the middle power \(a^3\) survive intact, and the final
+power of \(a\) has absolute exponent at least two. Every alternating
+letter segment has length at most \(n\ell+1\), since it cannot
+contain two letters of either separating power. As \(\ell\ge2\),
+the largest indicated exponent is exactly \(n\), also for this
+identity. This proves sharpness in \eqref{cu:leading}.
+
+Finally, to see that the transverse exponent in \eqref{cu:direction}
+is attained, set \(N=M(q_*)-I\) and \(\tau=N_{21}\).
+We have \(\tau\ne0\), since otherwise \(M(q_*)\) would commute
+with \(B\), contrary to projective faithfulness. For bounded complex
+\(v\) and all sufficiently large \(n\), define
+\[
+       \eta_n(v)=\frac{\pi}{n}+\frac{\pi v}{n^2},\qquad
+       q_n(v)=d^{-1}\bigl(2-2\cos\eta_n(v)\bigr)
+\]
+using the local inverse at \(q_*\). The power formula in the proof
+of Theorem~\ref{cu:resonance} gives, locally uniformly in \(v\),
+\[
+ M(q_n(v))^n\longrightarrow -(I+vN).
+\]
+Indeed \(\sin(n\eta_n)/\sin\eta_n\to-v\) and
+\(\cos(n\eta_n)\to-1\). The traces of \(M(q_n(v))^n B\)
+and \([M(q_n(v))^n,B]\) therefore tend to
+\[
+                   -(2+v\tau),\qquad 2+v^2\tau^2 ,
+\]
+respectively, since \(\operatorname{tr}[X,B]=2+X_{21}^2\)
+for determinant-one matrices \(X\). If \(\tau\) is nonreal the
+first limit has a nonreal simple root \(v_0\), and if \(\tau\)
+is real the second does. By Rouch\'e's theorem there are zeros
+\(v_n\to v_0\) of the corresponding traces.
+The central sign in \(M\) has no effect on trace zero.
+Thus the indicated word at \(q_n(v_n)\) has square \(-I\) and
+fourth power \(I\). It is nontrivial in the free group,
+as its image has trace zero. These parameters satisfy
+\[
+\begin{aligned}
+ d(q_n(v_n))&=\frac{\pi^2}{n^2}
+                +\frac{2\pi^2v_0}{n^3}+o(n^{-3}),\\
+ \frac{|\operatorname{Im}d(q_n(v_n))|}{|d(q_n(v_n))|^{3/2}}
+          &\longrightarrow \frac{2|\operatorname{Im}v_0|}{\pi}>0 .
+\end{aligned}
+\]
+\end{proof}

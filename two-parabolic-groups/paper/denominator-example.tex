@@ -1,0 +1,99 @@
+\subsection{Replaying denominator certificates}
+\label{ar:certificates}
+
+The companion program \texttt{denominator.py} uses Python~3.10 or
+later and only the standard library. It accepts the coefficients
+of a squarefree integer polynomial with nonzero constant term in
+increasing order. From the directory containing the script, run
+\begin{verbatim}
+python denominator.py --selftest
+python denominator.py --poly=-2,0,1
+python denominator.py --example cubic --json | python denominator.py --verify -
+python denominator.py --example sqrt2 --avoid 2
+\end{verbatim}
+The flag \texttt{--multiple} selects \(k/M_\alpha\), or \(k/b\) in the avoidance variant.
+The verifier reads integer exponents and multiplies the matrices
+in \(\Q[X]/(f)\) independently of the search. It checks the lower
+left entry \(1/t\), the translation in Lemma~\ref{ar:six}, and the
+resulting matrix \(W\). Large powers of \(I+N\) are evaluated as
+\(I+jN\) after checking \(N^2=0\).
+
+For a primitive input \(f\in\Z[X]\) of degree \(d\) with positive
+leading coefficient \(q\), let
+\(g(Y)=q^{d-1}f(Y/q)\) and \(\beta=q\alpha\).
+Then \(g\) is monic integral and annihilates \(\beta\).
+The program takes \(T\) divisible by \(6D_0\), \(q\),
+\(\lvert\operatorname{disc}(g)\rvert\), and all upper shear
+denominators in Theorem~\ref{ar:denominators}.
+This suffices for \eqref{ar:clear}, since the square of the index
+of \(\Z[\beta]\) in \(\mathcal O_K\) divides the discriminant of
+the minimal polynomial of \(\beta\). The program requires a squarefree
+input. If the polynomial is reducible, the minimal polynomial of any
+root of \(g\) has discriminant dividing \(\operatorname{disc}(g)\)
+by the product formula for discriminants. All checked identities
+therefore apply at each root separately.
+
+In the table, \(k=M_\alpha\) and the entries in the last column are
+alternating powers of \(L(\alpha/k)\) and \(U(1)\), beginning with
+a lower factor. The values of \(M_\alpha\) are sufficient and need
+not be minimal.
+\[
+\begin{array}{lrrl}
+\toprule
+ f(X)& M_\alpha&t&\text{Exponents}\\
+\midrule
+ X^2-2   &48&24 &(1,-48,-1)\\
+ X^2+1   &12&12 &(-1,12,1)\\
+ X^3-2   &864&216 &(1,-1728,1,432,-2)\\
+ X^2-X-1 &30&30 &(1,-15,-2)\\
+\bottomrule
+\end{array}
+\]
+For instance,
+\(L(z)U(-48)L(-z)\) has lower left entry \(48z^2=1/24\)
+when \(z=\sqrt2/48\). In the prime-avoidance variant of
+Theorem~\ref{ar:avoid}, taking \(\alpha=\sqrt2\) and excluding \(2\)
+instead gives \(b=t=17\). The three lower left entries are
+\(-4/17\), with upper left entries given by
+\[
+       1-X^2-X^3,\qquad 1+X^2-X^3,\qquad 1-X^2+X^3
+                       \qquad (X=\sqrt2).
+\]
+Here \(P\) has order eight in the matrix group over
+\(\mathbb F_2[X]/(X^3)\), but the weaker condition
+\(X\bar f\mid C_4\) modulo \(2\) already allows \(N=4\).
+Using \(h=-X^2-2\) with \(h(0)=-2\) gives
+\(G=fh-f(0)h(0)=-X^4\). The two differences
+\(2X^2,2X^3\) span \(\Q(\sqrt2)\)
+at \(X=\sqrt2\). In this variant the verifier checks the upper
+triangular lifts and the rational rank of the translations, giving
+the hypotheses for finite index.
+
+The avoidance certificate also supplies a uniform congruence level
+\(H\) for all multiples of its output \(b\). We explain the formula
+because the program allows different powers of \(\beta\) in its
+choice of the \(F_j\). It may center the coefficients modulo \(Q\)
+and use \(h(0)=-Q\), adjusting the subtracted constant accordingly.
+The proof of Theorem~\ref{ar:avoid} only requires
+\(X\bar f\mid C_N\) at the selected primes, the regular divisions
+modulo those primes, and a full span of the translations.
+
+Let \(g\) be the monic integral polynomial above.
+Write the verified translation parameters and \(1\) as rational
+rows in \(1,\beta,\ldots,\beta^{d-1}\) modulo \(g\).
+Choose \(d\) independent rows to form a matrix \(P\) and write \(D_0'\)
+for a common denominator of \(P^{-1}\).
+The verifier checks the integer row combinations giving \(D_0'I\).
+Hence the translation parameters contain \(D_0' R_t[\beta]\)
+at the base point \(\beta/b\). The lower parameters contain
+\(D_0'g(0)R_t[\beta]\), since \(g(0)\in\beta\Z[\beta]\) and
+\(b\) is a unit in \(R_t\). This gives the sufficient level
+\[
+               H=\bigl(D_0' g(0)\operatorname{disc}(g)\bigr)^2
+\]
+by \eqref{ar:vl} and Lemma~\ref{ar:upward}, also for a squarefree
+reducible input by evaluation at each root. This formula need
+not give the smallest level. In particular the index is at most
+\(H^{3d}\), where \(d=\deg g\). The certificate verifies the
+matrix and lattice identities. The congruence conclusion uses
+the arithmetic theorems in the text.

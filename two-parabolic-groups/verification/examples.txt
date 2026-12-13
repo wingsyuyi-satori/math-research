@@ -1,0 +1,129 @@
+Python 3.14.0
+Matched all 46 Lean and Python witnesses.
+
+$ python scripts/parabolic.py
+One-parabolic freeness and closure tests passed for both determinant signs.
+
+$ python scripts/angles.py
+Both angle families passed for m=2,...,24: signs, SL words and lengths.
+
+$ python scripts/examples.py
+41/13 has no zero at length 7 or 9. Node counts [10, 6141].
+    q    p   N  sine   k  high   r_lower
+51/13   13  22   46   24    7       52
+67/17   17  25   52   26    3       56
+74/19   19  19   40   20   15       44
+75/19   19  27   56   27    1       58
+83/21    7  28   58   29    3       62
+87/22   11  29   60   29    1       62
+41/13   13   6   14    7    3       16
+  5/2    2   4    8    3    1       10
+All exact continuant, matrix and exclusion checks passed.
+
+$ python scripts/table13.py
+Verified 46 explicit continuant zeros.
+m(50/13) >= 23
+m(51/13) >= 31
+m(67/17) >= 33
+m(74/19) >= 27
+m(75/19) >= 35
+m(83/21) >= 37
+m(87/22) >= 37
+All lower checks passed. Visited 2515011 projection nodes.
+
+$ python scripts/depth.py
+Quadratic 10 q^2 - 17 q + 1
+j = 3    large or singular candidates 0, all singular
+j = 4    large or singular candidates 4, all singular
+j = 4    first halves 273, candidate pairs 2
+Quadratic 10 q^2 - 27 q + 8
+j = 4    large or singular candidates 0, all singular
+j = 5    large or singular candidates 4, all singular
+j = 4    first halves 21, candidate pairs 2
+j = 5    first halves 314, candidate pairs 0
+Passed. No candidate yields a closing word.
+
+$ python scripts/six.py --search
+51/13: m <= 39, r <= 76, closing digit 87, all exact checks passed
+67/17: m <= 47, r <= 92, closing digit -1, all exact checks passed
+74/19: m <= 37, r <= 68, closing digit -5296767454930, all exact checks passed
+75/19: m <= 51, r <= 96, closing digit 13351961962643304395618086486599191, all exact checks passed
+83/21: m <= 49, r <= 100, closing digit -567515794134119995283974047849351185, all exact checks passed
+87/22: m <= 49, r <= 100, closing digit -48894764084887619437089060441593052644, all exact checks passed
+All six searches reproduced the certificates.
+
+$ python scripts/six_units.py
+51/13: (62748517)*(1/815730721) + (0)*(815730721) = 1/13
+67/17: (705)*(1) + (1178644785915806503)*(-1712/2862423051509815793) = 1/17
+74/19: (0)*(1) + (2213314919066161)*(1/42052983462257059) = 1/19
+75/19: (0)*(1) + (288441413567621167681)*(1/5480386857784802185939) = 1/19
+83/21: (2258881831658223336427705620890)*(9/1628413597910449) + (-69)*(1628413597910449/9) = 1/21
+87/22: (45440)*(45949729863572161/256) + (-1463943504804718020243195638818567)*(256/45949729863572161) = 1/22
+
+$ python scripts/atlas.py --search22
+t <= 22: 599 zero and identity pairs, 14691 digits, largest lengths 51 and 100.
+2 <= t <= 100: 12172 triangular returns, 2376 with diagonal other than +/-1, 9796 with fractional closing exponent and unit sign. Maximum 555 at 387/97.
+Requested searches reproduced every certificate.
+
+$ python scripts/smilga.py
+squares OK
+alternating OK
+recurrences OK
+reciprocal OK
+
+$ python scripts/parametric.py
+columns OK
+palindrome OK
+pell OK
+parity_examples OK
+buyalos OK
+
+$ python scripts/membership.py
+Square families verified at 474 positive parameters with 5 <= p < 1500.
+Integral target identities verified on 24344 signed inputs.
+Changed denominator primes in 64 exact matrix tests, including r = 2.
+
+$ python scripts/squares.py
+Odd N in [7, 18000): 8997 inputs, both M = N +/- 1.
+Only three diagonal candidates of absolute value below one modulo M^2.
+Excluded every prefix at N = 21, 183 and 1641 without digit truncation.
+All samples of the one-step and three-step formulas and exact diagonals passed.
+
+$ python scripts/five.py
+Sum-one branch verified for 4000 middle pairs and 76 outer pairs.
+Verified all 39 x 55 pairs and 53 cubic coefficients.
+
+$ python scripts/denominator.py --selftest
+PASS sqrt2: M=48
+PASS i: M=12
+PASS cubic: M=864
+PASS golden: M=30
+PASS nonmonic: M=216
+PASS negative: M=48
+PASS squarefree product: M=12
+PASS linear: M=150
+PASS avoid sqrt2: M=17, N=4
+PASS avoid i: M=1336543023995566058105305567709036198175, N=6
+PASS avoid nonmonic: M=17, H=21233664
+PASS avoid squarefree product: M=2210760294435, H=63972250273137684988354685251316875264
+PASS invalid certificates rejected
+
+$ python scripts/sqrt2_index.py
+p=2 image sizes [1, 3, 5, 7, 8, 8], ranks [5, 5, 6], index 24
+p=3 image sizes [1, 3, 7, 13, 23, 38, 60, 90, 112, 118, 120, 120], ranks [6], index 6
+PASS for local data at 2 and 3
+
+$ python scripts/quadratic.py
+D= 2  pivot=(1, 1)  lambda=(-3, 2)  lambda^2=(17, -12)
+D= 3  pivot=(1, 1)  lambda=(-2, 1)  lambda^2=(7, -4)
+D= 5  pivot=(5, 2)  lambda=(-9, 4)  lambda^2=(161, -72)
+D= 6  pivot=(6, 2)  lambda=(-5, 2)  lambda^2=(49, -20)
+D= 7  pivot=(8, 3)  lambda=(127, -48)  lambda^2=(32257, -12192)
+D= 8  pivot=(96, 34)  lambda=(577, -204)  lambda^2=(665857, -235416)
+D=10  pivot=(-120, -38)  lambda=(721, -228)  lambda^2=(1039681, -328776)
+D=11  pivot=(1320, 398)  lambda=(79201, -23880)  lambda^2=(12545596801, -3782639760)
+
+$ python scripts/quantitative_alt.py --selftest
+Passed exact log, local matrix, gain, endpoint and sample checks.
+
+All 17 example programs passed.

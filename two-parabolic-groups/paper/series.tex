@@ -1,0 +1,68 @@
+\input{style}
+
+\newcommand{\LUProject}{https://github.com/wingsyuyi-satori/math-research}
+\newcommand{\articlefront}{%
+\color{body}
+\thispagestyle{empty}
+\pdfbookmark[1]{Title and abstract}{title}
+\noindent{\sffamily\bfseries\small\color{teal}PREPRINT \enspace 1.0.0\hfill 13 DECEMBER 2026}\par
+\noindent\chapterline
+\vspace{6mm}
+\noindent{\raggedright\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}\LUDisplay\par}
+\vspace{4mm}
+\noindent{\sffamily\bfseries\large\color{ink}wingsyuyi-satori\par}
+\vspace{3mm}
+\noindent{\sffamily\color{slate}Relations in two-parabolic groups\enspace
+\textperiodcentered\enspace Paper \LUNumber\par}
+\minorheading{Abstract}
+\noindent\ignorespaces}
+\newcommand{\articlelinks}{%
+\par\medskip
+\noindent{\sffamily\bfseries\small\color{ink}Keywords}\enspace
+{\small\LUKeywords}\par
+\minorheading{Verification and related papers}
+\noindent
+The \href{\LUProject/releases/tag/v1.0.0}{shared release} contains the
+proof sources, verification scripts and a collected edition.
+This paper can be read independently. The other papers use the same
+matrix convention and some common preliminaries.
+
+\noindent
+\href{\LUProject/blob/v1.0.0/two-parabolic-groups/Statement.lean}{Lean statements}\enspace
+\textperiodcentered\enspace
+\href{\LUProject/blob/v1.0.0/two-parabolic-groups/VERIFICATION.md}{Reproduction instructions}\enspace
+\textperiodcentered\enspace
+\href{\LUProject/actions/workflows/verify.yml}{Build logs}
+\vfill
+\noindent{\color{rulecolor}\rule{\linewidth}{.6pt}}\par
+\noindent{\small OpenAI Codex provided substantial assistance with derivation,
+formalization, testing and writing. This preprint has not been peer reviewed.}
+\clearpage}
+\newcommand{\articlechecks}[1]{%
+\par\medskip
+\phantomsection
+\addcontentsline{toc}{section}{Verification}
+\minorheading{Verification}
+\noindent #1
+
+\noindent
+See \href{\LUProject/blob/v1.0.0/two-parabolic-groups/Statement.lean}{\code{Statement.lean}}
+and \href{\LUProject/blob/v1.0.0/two-parabolic-groups/Audit.lean}{\code{Audit.lean}} in the
+\href{\LUProject/releases/tag/v1.0.0}{versioned project}. The project
+uses Lean and mathlib 4.35.0. With Elan and Python 3.10 or later,
+run the following commands from the project directory
+\code{two-parabolic-groups/} in a fresh checkout.
+\par\smallskip
+\begingroup\small\ttfamily
+\noindent lake exe cache get\par
+\noindent lake build\par
+\noindent lake env python verify.py -{}-kernels\par
+\noindent lake env python scripts/check\_statements.py\par
+\noindent python scripts/check\_examples.py\par
+\endgroup
+\smallskip
+\noindent
+The audit allows \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. Its scope is determined by the formal statements.
+The comparison with the cited questions and the interpretation of the
+definitions remain subject to mathematical review.}

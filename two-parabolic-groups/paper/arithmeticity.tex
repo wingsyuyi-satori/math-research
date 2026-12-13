@@ -1,0 +1,89 @@
+\def\LUTitle{Arithmeticity and matrix membership in two-parabolic groups}
+\def\LUSubject{Denominator lifting, congruence images and algebraic parameters}
+\def\LUDisplay{Arithmeticity and matrix membership\\in two-parabolic groups}
+\def\LUNumber{IV}
+\def\LURunning{ARITHMETICITY}
+\def\LUKeywords{arithmetic groups, matrix membership, unipotent generators, continuants, algebraic parameters}
+\input{series}
+\begin{document}
+\articlefront
+For \(\Gamma_q=\langle L(q),U(1)\rangle\) and a nonintegral
+reduced rational \(q=s/t\), we construct the translation \(U(1/t)\)
+from any nonintegral upper translation. Arithmeticity is equivalent
+to membership of one explicit integral matrix. The general question
+for \(0<|q|<4\) reduces to testing one prescribed parabolic at each
+nonintegral rational \(2<q<4\). This universal test remains open.
+
+We identify the congruence groups in Smilga's rational families and
+compute two shortest lengths for the neighboring squares
+\(q=\pm(n-1)^2/n^2\). For arbitrary nonzero algebraic \(\alpha\)
+we construct an integer \(M_\alpha>0\) such that for every positive
+multiple \(k\) of \(M_\alpha\),
+\[
+               \Gamma_{\alpha/k}
+                    =\SL(\mathcal O_{\Q(\alpha)}[1/k]).
+\]
+We give exact indices for \(\sqrt2/k\) and approximate finitely many
+complex relation parameters simultaneously by a single Galois
+orbit of arithmetic parameters of each sufficiently large degree.
+
+\minorheading{Reading guide}
+\noindent Theorems~\ref{ar:lift}, \ref{ar:reduction} and
+\ref{ar:smilga-families} treat the rational problem.
+For algebraic parameters see Theorems~\ref{ar:denominators},
+\ref{ar:sqrt2} and~\ref{ar:orbit}.
+\articlelinks
+
+\input{rational-input}
+\input{notational-facts}
+\input{arithmetic}
+\input{quadratic}
+\input{denominator-example}
+\input{orbits}
+
+\clearpage
+\markboth{Verification}{}
+\articlechecks{Lean checks the denominator and integral target tests,
+the two directions of \code{Audit.parabolicReduction}, the inner and
+even continuant tests, the square translation and the three minimum
+statements for shifts, zero lists and polynomial degrees. The
+identification of the full congruence subgroup invokes the
+Vaserstein--Liehl theorem in the text. The remaining Smilga families,
+normalizer counts, arithmeticity at algebraic parameters, exact
+indices and the simultaneous approximation theorem are written results.}
+
+\minorheading{A reproducible example}
+\noindent
+Here is how four of the formal statements fit together.
+Take \(n=5\), hence \(q=16/25\).
+Writing \(A=L(q)\) and \(B=U(1)\), the minimum shift calculation
+gives the five-syllable witness
+\[
+                V=A^{25}B^{-1}A^2B^{-5}A^5=U(2/5).
+\]
+A direct multiplication gives \(V^3 B^{-1}=U(1/5)\), the
+conclusion of \code{Audit.squareTranslation} in this example.
+The five syllables in \(V\) already attain
+\code{Audit.shortestShift}. The latter minimizes over \emph{all}
+nonintegral upper translations. It does not require the shortest
+word to realize a particular fraction.
+
+By \code{Audit.denominatorLifting} this gives \(U(1/25)\).
+To see what integral membership this decides, take \(c=-136\),
+\(d=-87\), \(a=-2\). The checks on these three integers are
+\[
+       1+16c=25d,\qquad c-1-d=25a.
+\]
+Consequently \code{Audit.integralTarget} concerns the matrix
+\[
+  \begin{pmatrix}-31&-86\\-784&-2175\end{pmatrix}
+            =U(1/25)L(-2176)U(1)L(-16/25).
+\]
+It has determinant one. Its last three factors on the right are
+\(A^{-3400},B,A^{-1}\), which explains directly why membership
+is equivalent in the two tests. The universal equivalence in
+\code{Audit.parabolicReduction} leaves open the existence of a
+first fractional shift for every admissible rational parameter.
+
+\input{tmp/pdfs/refs-arithmeticity}
+\end{document}

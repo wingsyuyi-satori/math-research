@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.Relators.Challenge",
+  "solution_module": "Palomar.Relators.Solution",
+  "theorem_names": [
+    "Audit.continuants",
+    "Audit.atlas22",
+    "Audit.fractional22",
+    "Audit.denominator22"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

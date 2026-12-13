@@ -1,0 +1,46 @@
+name: Palomar mechanical preflight
+run-name: Palomar preflight for ${{ github.sha }}
+
+# This is the reusable mechanical workflow. It never contacts the intake API.
+on:
+  workflow_dispatch:
+    inputs:
+      relationship:
+        description: Select the relationship that applies to the person requesting this preflight
+        required: true
+        type: choice
+        options:
+          - I am a responsible author or maintainer
+          - I have approval from a responsible author or maintainer
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: ${{ matrix.topic }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - topic: Freeness
+            request: lucheck00001
+          - topic: Laws
+            request: lucheck00002
+          - topic: Relators
+            request: lucheck00003
+          - topic: Arithmeticity
+            request: lucheck00004
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"two-parabolic-groups",
+        "comparator_config_path":"two-parabolic-groups/Palomar/${{ matrix.topic }}/comparator.json",
+        "formalization_metadata_path":"two-parabolic-groups/Palomar/${{ matrix.topic }}/formalization.yaml",
+        "authorization_relationship":${{ toJSON(inputs.relationship) }}}

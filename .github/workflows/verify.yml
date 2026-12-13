@@ -1,0 +1,141 @@
+name: Lean verification
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and audit 220 declarations
+    outputs:
+      sha256: ${{ steps.export.outputs.sha256 }}
+    defaults:
+      run:
+        working-directory: two-parabolic-groups
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Elan from a verified release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned Lean and imported mathlib dependencies
+        shell: bash
+        run: |
+          test ! -e .lake
+          lean --version
+          lake --version
+          git grep -hE '^(public )?import Mathlib\.' -- '*.lean' | awk '{print $NF}' | sort -u > "$RUNNER_TEMP/modules"
+          mapfile -t modules < "$RUNNER_TEMP/modules"
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          test ! -e .lake/build/lib/lean/LUPlus.olean
+          python3 scripts/check_dependencies.py
+
+      - name: Check links, standalone sources and the revisioned archive
+        run: |
+          python3 scripts/check_archive.py
+          python3 scripts/check_materials.py
+
+      - name: Run negative controls on the audit and archive checks
+        run: python3 scripts/test_verification.py -v
+
+      - name: Recompute exact finite examples
+        run: python3 scripts/check_examples.py
+
+      - name: Verify the 26 statements and export the audited proofs
+        id: export
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 -u verify.py --export-only | tee "$RUNNER_TEMP/verify.log"
+          lake env python3 -u scripts/check_statements.py | tee -a "$RUNNER_TEMP/verify.log"
+          path="$(awk '/^Proof file / {print $3}' "$RUNNER_TEMP/verify.log")"
+          test -f "$path"
+          cp "$path" "$RUNNER_TEMP/main.ndjson"
+          hash="$(sha256sum "$RUNNER_TEMP/main.ndjson" | cut -d' ' -f1)"
+          grep -Fq "SHA256 $hash" "$RUNNER_TEMP/verify.log"
+          echo "sha256=$hash" >> "$GITHUB_OUTPUT"
+          {
+            echo '### Lean verification'
+            echo '```text'
+            echo "Commit $GITHUB_SHA"
+            echo "mathlib $(git -C .lake/packages/mathlib rev-parse HEAD)"
+            grep -E "^(Lean \\(version |Source screen passed|Separately checked|Build completed|'Audit\\.|Axiom audit passed|Export |Matched |Lean accepted)" "$RUNNER_TEMP/verify.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Hand the same export to every checker
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: audited-export
+          path: ${{ runner.temp }}/main.ndjson
+          if-no-files-found: error
+          compression-level: 3
+          retention-days: 2
+          overwrite: true
+
+  replay:
+    name: Replay with ${{ matrix.kernel }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: two-parabolic-groups
+    strategy:
+      fail-fast: false
+      matrix:
+        kernel: [leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-ron, con-leche]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Elan from a verified release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Retrieve audited export
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: audited-export
+          path: ${{ runner.temp }}/proof
+
+      - name: Check hash, target list, axioms and replay result
+        env:
+          HASH: ${{ needs.build.outputs.sha256 }}
+          CHECKER: ${{ matrix.kernel }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u verify.py --replay "$RUNNER_TEMP/proof/main.ndjson" \
+            --checker "$CHECKER" --sha256 "$HASH" | tee "$RUNNER_TEMP/replay.log"
+          grep -E "^Replay passed for |exit 0 after" "$RUNNER_TEMP/replay.log" >> "$GITHUB_STEP_SUMMARY"

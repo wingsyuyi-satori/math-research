@@ -1,0 +1,1503 @@
+\section{Arithmeticity at algebraic parameters}
+\label{ar:section}
+
+Let \(z\ne0\) be algebraic, possibly nonreal. Write
+\[
+ U(v)=\begin{pmatrix}1&v\\0&1\end{pmatrix},\qquad
+ L(v)=\begin{pmatrix}1&0\\v&1\end{pmatrix},\qquad
+ \Gamma_z=\langle A_z,B\rangle,\quad A_z=L(z),\quad B=U(1).
+\]
+Put \(K=\Q(z)\), \(O=\Z[z]\), and let \(S_z\) consist of the
+archimedean places of \(K\) and the finite places \(v\) with \(v(z)<0\).
+In this section we call \(\Gamma_z\) \emph{arithmetic} if it has finite
+index in \(\SL(\mathcal O_{K,S_z})\). We calculate an exact index in
+\(\SL(O)\), keeping the distinction between \(O\) and its integral
+closure. All results below concern the indicated pair of generators.
+For comparison, Hao proves that \(\SL(\mathcal O_{F,S})\) has
+arbitrarily small two-generated finite-index subgroups for a non-CM
+number field \(F\) and a finite \(S\) containing all archimedean
+places with \(|S|\ge2\) \cite[Theorem C]{ar:hao}.
+
+Define
+\[
+ C_0(X)=0,\qquad C_1(X)=X,\qquad
+ C_{j+1}(X)=(2-X)C_j(X)-C_{j-1}(X).
+\]
+The first family arises from prescribing the lower left entry of
+\(P^n\), where \(P=A_z B^{-1}\).
+
+\begin{theorem}\label{ar:main}
+Let \(n,t\ge1\) be integers and \(C_n(z)=\pm1/t\). Assume that
+\(t>1\) or that \(K\) has a real place. Write
+\(d=[K:\Q]\). Then \(\Gamma_z\) has finite index in
+\(\SL(\mathcal O_K[1/t])\).
+If \(t\) is even or \(d=1\), then
+\[
+                    \Gamma_z=\SL(\Z[z]).
+\]
+If \(t\) is odd and \(d\ge2\), put \(A=O/2O\) and let \(N\) be the
+order of the image of \(P\) in \(\SL(A)\). Then \(\Gamma_z\) contains
+the principal congruence subgroup of level \(4O\) and
+\begin{equation}\label{ar:index}
+           [\SL(O):\Gamma_z]=\frac{2^{d-2}|\SL(A)|}{2N}>1 .
+\end{equation}
+If also \(d=n\), then \(N=3n\).
+\end{theorem}
+
+Theorem~\ref{ar:fields} gives examples of every degree at least two, with all
+conjugates in \((0,4)\) and with a prescribed nonempty set of denominator
+primes. Theorems~\ref{ar:transfer} and~\ref{ar:radical} give separate
+criteria for moving between parameter fields. For an arbitrary nonzero
+algebraic number \(\alpha\), even a nonreal one,
+Theorem~\ref{ar:denominators} gives equality with the full special
+linear group over \(\mathcal O_{\Q(\alpha)}[1/k]\) at the parameter
+\(\alpha/k\) whenever \(k\) is divisible by an effectively computable
+integer depending on \(\alpha\). Theorem~\ref{ar:avoid} gives
+a uniform congruence level on a set of multiples with base
+coprime to any prescribed primes. Theorem~\ref{ar:closure} gives
+one level for the congruence closures at every positive denominator.
+Corollary~\ref{ar:fixedtests} reduces arithmeticity for all denominators
+to membership of one fixed matrix when the field has at least two
+archimedean places.
+
+\subsection{Elementary matrices over the coefficient ring}
+
+For a commutative ring \(D\), let \(E_2(D)=\langle U(D),L(D)\rangle\).
+Write \(\SL(D,J)\) for the kernel of reduction modulo an ideal \(J\).
+For a unit \(v\) set
+\[
+ w(v)=U(v)L(-1/v)U(v)=\begin{pmatrix}0&v\\-1/v&0\end{pmatrix},
+ \qquad W=w(1),\qquad D(v)=w(v)W^{-1}=\operatorname{diag}(v,v^{-1}).
+\]
+Over any finite commutative ring the elementary matrices generate the
+special linear group in dimension two. Indeed, for a unimodular first
+column \((a,c)^{\mathsf T}\), choose \(u\) by the Chinese remainder
+theorem so that \(a+uc\) avoids all maximal ideals. The resulting unit
+allows elimination, and the displayed formula removes the diagonal.
+In particular, reduction of \(\SL\) onto the group over a finite
+quotient ring is surjective.
+
+We use the theorem of Vaserstein and Liehl
+\cite{ar:vaserstein,ar:liehl} in the form stated in
+\cite[Theorem 4.1 and footnote 3]{ar:zhang}. Let \(\mathcal A\)
+be the ring of \(S\)-integers in a number field, with \(S\) finite,
+containing the archimedean places, and \(|S|\ge2\).
+For every nonzero ideal \(J\) of \(\mathcal A\), the group
+\(\langle U(J),L(J)\rangle\) has finite index in \(\SL(\mathcal A)\),
+and \(E_2(\mathcal A)=\SL(\mathcal A)\). If the field has a real
+place or \(S\) contains a finite place, we also have
+\begin{equation}\label{ar:vl}
+     \SL(\mathcal A,J^2)\ \subseteq\ \langle U(J),L(J)\rangle .
+\end{equation}
+Indeed, take both ideals in the cited theorem to be \(J\). The
+intermediate group there contains the principal kernel of level
+\(J^2\), and under the additional hypothesis \(\mathcal A\) cannot
+be an order in a totally imaginary number field. In the finite-place
+case the ring contains nonintegral elements, whereas every element of
+an order is integral.
+
+\begin{lemma}\label{ar:order}
+Suppose \(K\) has a real place or \(S_z\) contains a finite
+place. Then \(E_2(O)=\SL(O)\) and this group has
+finite index in \(\SL(\mathcal O_{K,S_z})\).
+If \(|S_z|\ge2\) and \(k\) is a positive integer, then
+\begin{equation}\label{ar:orderlevel}
+             \SL(O,k^2O)\subseteq\langle U(kO),L(kO)\rangle.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have \(\mathcal A=\mathcal O_{K,S_z}=\mathcal O_K[z]\).
+Indeed, the fractional ideal
+\((\mathcal O_K+z\mathcal O_K)^j=\sum_{i=0}^j z^i\mathcal O_K\)
+has valuation \(j\min(0,v(z))\) at every finite place \(v\). Taking
+the increasing union proves the assertion. Expressing an integral basis
+in the power basis of \(z\) gives \(m\ge1\) with
+\(m\mathcal O_K\subseteq O\), hence \(I=m\mathcal A\subseteq O\).
+We may arrange that \(I\) is proper by enlarging \(m\).
+The quotient \(\mathcal A/I\) is finite.
+
+If \(|S_z|=1\), the real embedding forces \(K=\Q\) and \(z\in\Z\).
+The Euclidean algorithm proves the claim in this case. Otherwise apply
+\eqref{ar:vl} to \(I\), which gives the finite-index assertion. To
+obtain \eqref{ar:orderlevel}, apply \eqref{ar:vl} to \(J=kI\).
+It remains to check the inclusion modulo \(J^2\), since the entire
+kernel over \(\mathcal A\) is already in \(\langle U(kO),L(kO)\rangle\).
+
+The ring \(O/J^2\) is a finite product of local rings. Work in one
+factor at a time, choosing elementary parameters zero on the others.
+If \(k\) is a unit, use elementary generation over a finite ring.
+Otherwise, a matrix congruent to the identity modulo \(k^2\) has a
+unit \(a=1+k^2r\) in its upper left corner. Left and right
+multiplication by elementary matrices of level \(k\) reduces it to
+\(D(a)\), and
+\[
+               D(a)=L(-k/a)\,U(kr)\,L(k)\,U(-kr/a).
+\]
+Lifting proves \eqref{ar:orderlevel}. Taking \(k=1\) proves
+\(E_2(O)=\SL(O)\).
+\end{proof}
+
+The matrix
+\[
+                      T_z=\begin{pmatrix}0&1\\z&0\end{pmatrix}
+\]
+interchanges \(A_z\) and \(B\) by conjugation. Thus it normalizes
+\(\Gamma_z\), and \(T_zU(v)T_z^{-1}=L(zv)\). Write
+\[
+                      M_z=\{v\in K\mid U(v)\in\Gamma_z\}.
+\]
+
+\input{rational}
+\input{normalizers}
+\input{bridge}
+\input{spectrum}
+\input{smilga}
+\input{parametric}
+\input{short-shift}
+\input{diagonal-length}
+\input{five-blocks}
+\input{sparse}
+\input{hecke}
+\input{ellipse}
+\input{ellipse-extra}
+\input{markings}
+
+\subsection{A Weyl element and the coefficient ring}
+
+\begin{proposition}\label{ar:weyl}
+Suppose \(K\) has a real place or \(S_z\) contains a finite
+place. The following conditions are equivalent.
+\[
+ W\in\Gamma_z,\qquad L(1)\in\Gamma_z,\qquad
+ 1/z\in M_z,\qquad \Gamma_z=\SL(O).
+\]
+A sufficient condition is the existence of
+\(g=\left(\begin{smallmatrix}a&b\\ c&e\end{smallmatrix}\right)\in\Gamma_z\)
+and an even integer \(t\ge2\) with
+\begin{equation}\label{ar:sufficient}
+             c=\pm1/t,\qquad (a-e)/c\in\Z[1/t].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first three conditions are equivalent by the formulas for \(W\)
+and \(T_z\). If \(W\in\Gamma_z\), the formula \(WL(v)W^{-1}=U(-v)\)
+then gives \(zM_z\subseteq M_z\). Starting with \(1\in M_z\) shows
+that \(M_z=O\), so Lemma~\ref{ar:order} proves the equality of groups.
+The equality in turn implies membership of \(W\).
+
+For the sufficient condition, first allow either parity of \(t\) and
+write
+\[
+ R_t=\Z[1/t],\qquad x=a/c,\qquad y=(a+e)/c,\qquad
+ \Gamma'=U(-x)\Gamma_z U(x).
+\]
+We do not assume \(U(x)\in\Gamma_z\). Direct multiplication gives
+\begin{equation}\label{ar:normalize}
+ g'=U(-x)gU(x)=w(-1/c)U(y),\qquad
+ g'U(1)(g')^{-1}=L(-c^2).
+\end{equation}
+Thus \(\Gamma'\) contains \(U(1)\) and \(L(-1/t^2)\). It contains
+\(L(1)\), \(W\) and \(D(t)=w(t)W^{-1}\), since \(L(-1/t)\) is
+available. Conjugation by powers of \(D(t)\) and taking integer
+powers give \(U(R_t)\) and \(L(R_t)\). We can now remove \(w(-1/c)\)
+in \eqref{ar:normalize} and obtain \(U(R_t y)\) by the same diagonal
+conjugations. Translations commute with \(U(x)\), so
+\begin{equation}\label{ar:basic}
+     R_t+R_t y\subseteq M_z,\qquad W_x=U(x)WU(-x)\in\Gamma_z.
+\end{equation}
+When \(t\) is even and \eqref{ar:sufficient} holds,
+\(x=(y+(a-e)/c)/2\in M_z\). We can undo the conjugation and get
+\(W\in\Gamma_z\).
+\end{proof}
+
+\subsection{Powers of the two-generator product}
+
+We now prove Theorem~\ref{ar:main}. Assume \(C_n(z)=c=\pm1/t\),
+and retain \(P=L(z)U(-1)\) and \(R_t=\Z[1/t]\). The Cayley--Hamilton
+identity gives, for \(j\ge0\),
+\begin{equation}\label{ar:powers}
+ (P^j)_{21}=C_j(z)=(P^j)_{11}-(P^j)_{22},\qquad
+ (P^j)_{12}=-C_j(z)/z .
+\end{equation}
+Indeed, the identities hold for \(I,P\), and each entry of the powers
+satisfies the recurrence for \(C_j\).
+Since \(C_n(X)\) has leading coefficient \((-1)^{n-1}\) and zero
+constant term, \(1/t\in O\), \(z\) is integral over \(R_t\), and
+\(z\) is a unit of \(O\). In particular,
+\(\mathcal O_{K,S_z}=\mathcal O_K[1/t]\).
+
+Set \(g=P^n\), \(x=g_{11}/c\) and \(y=\operatorname{tr}(g)/c=2x-1\).
+The determinant and \eqref{ar:powers} imply
+\begin{equation}\label{ar:reciprocal}
+                  1/z=t^2+x-x^2=(1+4t^2-y^2)/4.
+\end{equation}
+Dividing \(C_n(z)=c\) by \(z^{n-1}\) expresses \(z\) as a polynomial
+in \(z^{-1}\) over \(R_t\). Consequently
+\[
+                    O=R_t[x],\qquad K=\Q(y).
+\]
+The element \(x\) is integral over \(R_t\), an integrally closed ring,
+so its monic minimal polynomial has coefficients in \(R_t\).
+It follows that \(1,x,\ldots,x^{d-1}\) form an \(R_t\)-basis of \(O\).
+
+\begin{lemma}\label{ar:half}
+In the notation above, \(R_t[y]\subseteq M_z\). In particular,
+\[
+              U(2^{d-1}O),\quad L(2^{d-1}O)\ \subseteq\ \Gamma_z .
+\]
+\end{lemma}
+
+\begin{proof}
+Use \eqref{ar:basic}, which holds for both parities of \(t\).
+Write \(H=P^{\lfloor n/2\rfloor}
+=\left(\begin{smallmatrix}a&b\\ e&f\end{smallmatrix}\right)\).
+First suppose \(n\) is even. Then \(g=H^2=(a+f)H-I\), so
+\[
+ c=e(a+f),\qquad x=a/e-1/c,\qquad
+ e^{-2}=(\operatorname{tr}g+2)/c^2 .
+\]
+The first column of \(W_x U(-1/c)H\) is \((e,0)^{\mathsf T}\).
+This upper triangular element of \(\Gamma_z\) acts by inverse
+conjugation on translations as multiplication by \(e^{-2}=(y+2/c)/c\).
+
+Now suppose \(n\) is odd. Then \(g=H(PH)\). The identities \(e=-zb\)
+and \(a-e=f\) show that the first column of \(PH\) is
+\((f,zf+e)^{\mathsf T}\). Hence
+\[
+        c=zf(f-2b),\qquad g_{11} f-bc=f,\qquad
+        x=b/f+1/c,\qquad (zf^2)^{-1}=(2/c-y)/c .
+\]
+Here \(\gamma=W_x U(1/c)H\) has second column \((f,0)^{\mathsf T}\).
+Its determinant gives \(\gamma_{21}=-1/f\). Thus \(\gamma T_z\)
+normalizes \(\Gamma_z\) and is upper triangular with diagonal entries
+\(zf,-1/f\). Inverse conjugation acts on translations as multiplication
+by \(-(zf^2)^{-1}\).
+
+In both cases \(M_z\) is stable under multiplication by \(uy+v\) for
+some \(u\in R_t^\times\), \(v\in R_t\). Since \(R_t\subseteq M_z\),
+it follows that \(R_t(uy+v)^j\subseteq M_z\) for all \(j\ge0\). Addition
+gives the desired inclusion of \(R_t[y]=R_t[2x]\). The power basis
+of \(O\) yields \(2^{d-1}O\subseteq M_z\). Conjugate by \(T_z\) and
+use \(zO=O\) to obtain the lower unipotents.
+\end{proof}
+
+If \(d=1\) or \(t\) is even, Lemmas~\ref{ar:order} and~\ref{ar:half}
+give the asserted equality. For \(d\ge2\), the hypotheses imply
+\(|S_z|\ge2\), so \eqref{ar:orderlevel} gives
+\begin{equation}\label{ar:deep}
+                 \SL(O,2^{2d-2}O)\subseteq\Gamma_z .
+\end{equation}
+This proves arithmeticity in all cases.
+
+\subsection{The congruence calculation for odd denominators}
+
+Assume \(t\) is odd and \(d\ge2\). Use bars for reduction to
+\(A=O/2O\), a ring of cardinality \(2^d\) generated by \(\bar z\)
+over \(\mathbb F_2\). Both generators reduce to involutions.
+The product \(\bar P\) has unit trace \(\bar z\), so
+\(\bar P^2\ne I\) by Cayley--Hamilton. The image is therefore dihedral
+of order \(2N\). As \(\operatorname{tr}(\bar P^n)=1\), we have
+\(N\mid 3n\). The image is proper in \(\SL(A)\). Otherwise the dihedral
+group would contain both \(U(A)\) and \(L(A)\), two elementary abelian
+\(2\)-groups of order at least four with trivial intersection.
+Each would intersect the cyclic rotation subgroup nontrivially,
+forcing both to contain its unique involution.
+
+Put
+\[
+ G_j=\SL(O,2^jO),\quad K_j=G_j\cap\Gamma_z,\quad
+ \psi_j(h)=(h-I)/2^j\bmod 2O\quad(h\in G_j,\ j\ge1).
+\]
+The map \(\psi_j\) identifies \(G_j/G_{j+1}\) with the additive
+group \(\mathfrak{sl}_2(A)\). The determinant gives the trace
+condition, and every trace-zero matrix yields an element of determinant
+one modulo \(2^{j+1}O\) by this formula. Surjectivity follows from
+elementary generation over the finite quotient \(O/2^{j+1}O\).
+
+\begin{lemma}\label{ar:modfour}
+For \(M=\left(\begin{smallmatrix}a&u\\v&a\end{smallmatrix}\right)
+\in\mathfrak{sl}_2(A)\) set \(\ell(M)=a+u+v/\bar z\).
+Then
+\[
+      \psi_1(K_1)=\ell^{-1}
+      \bigl(\operatorname{span}_{\mathbb F_2}\{1,\bar x\}\bigr),
+      \qquad G_2\subseteq\Gamma_z .
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(V_j=\psi_j(K_j)\). In coordinates \((a,u,v)\) the two
+conjugations by the generators modulo \(2\) are
+\[
+ \begin{aligned}
+ \operatorname{Ad}(U(1))&\colon(a,u,v)\longmapsto(a+v,u+v,v),\\
+ \operatorname{Ad}(L(\bar z))&\colon(a,u,v)\longmapsto
+                        (a+\bar z u,u,v+\bar z^2u).
+ \end{aligned}
+\]
+Both preserve \(\ell\). The subgroup \(K_1\) is the normal closure
+in \(\Gamma_z\) of \(B^2,A_z^2,P^N\). Indeed, imposing these three
+relations leaves at most the \(2N\) words \(P^i,P^iB\) for
+\(0\le i<N\), and the image modulo \(2\) has order \(2N\).
+The first two relations each give \(1\) under \(\ell\psi_1\), and
+the third adds at most one dimension. On the other hand,
+\(U(2x)=U(1+y)\in K_1\) gives \(\bar x\), independent of \(1\)
+by the power basis. Thus
+\(\ell(V_1)=\operatorname{span}_{\mathbb F_2}\{1,\bar x\}\).
+
+The projection of \(V_1\) onto \((u,v)\) contains \((1,0),(0,\bar z)\).
+Adding either conjugate to a vector of \(V_1\) produces a vector
+with projection \((v,0)\) or \((0,\bar z^2u)\). Iteration gives
+\((\bar z^i,0)\) for all \(i\ge0\). As \(\bar z\) is a unit and
+\(A=\mathbb F_2[\bar z]\), the projection is all of \(A^2\).
+Taking the same differences in all three coordinates now gives
+\((v,v,0)\) and \((\bar z u,0,\bar z^2 u)\) for arbitrary \(u,v\).
+These span \(\ker\ell\), proving the formula for \(V_1\).
+
+Squaring a lift of \(M\in V_1\) gives \(M+M^2\) in \(V_2\).
+In characteristic two the square of a trace-zero two-by-two matrix
+is scalar. Thus the off-diagonal projection of \(V_2\) is all of
+\(A^2\). Commutators of two lifts from \(K_1\) give
+\[
+               MM'-M'M=(uv'+vu')I\in V_2.
+\]
+All scalars occur, so \(V_2=\mathfrak{sl}_2(A)\). For \(j\ge2\),
+\(\psi_{j+1}(h^2)=\psi_j(h)\) on \(K_j\), giving the same
+surjectivity in every deeper layer. Starting with \eqref{ar:deep}
+and descending one layer at a time gives \(G_2\subseteq\Gamma_z\).
+\end{proof}
+
+The dimension of \(V_1\) over \(\mathbb F_2\) is \(2d+2\).
+Combining the index modulo \(2\) with the factor
+\(2^{3d-(2d+2)}\) gives \eqref{ar:index}.
+
+It remains to determine \(N\) when \(d=n\). In that case
+\(A=\mathbb F_2[X]/(C_n(X)+1)\), since the defining polynomial
+is minimal up to a unit in \(R_t\). Write \(n=2^a k\) with \(k\)
+odd. Choose \(\lambda\) of order \(3k\) in
+\(\overline{\mathbb F}_2^\times\). Substitution
+\(X=\lambda+\lambda^{-1}\) defines a homomorphism from \(A\) to
+\(\overline{\mathbb F}_2\). Indeed, the eigenvalues of
+\(P(X)=L(X)U(-1)\) at this value are \(\lambda,\lambda^{-1}\).
+In characteristic two, \eqref{ar:powers} gives
+\(C_n(X)=\operatorname{tr}(P(X)^n)=1\). Thus \(3k\mid N\).
+Finally \((\operatorname{tr}g)^2=c^2(2x-1)^2\equiv1\bmod 4O\),
+so Cayley--Hamilton gives
+\[
+ P^{3n}=g^3\equiv-(\operatorname{tr}g)I\bmod 4O,\qquad
+ \psi_1(P^{3n})=
+      \bigl(\overline{(c-1)/2}-\bar c\bar x\bigr)I\ne0 .
+\]
+Since \(P^N\in K_1\), the integer \(3n/N\) must be odd. Hence
+\(N=3n\), completing the proof of Theorem~\ref{ar:main}.
+
+The calculation also gives an explicit formula when \(d<n\).
+Write the monic minimal polynomial of \(z\) over \(R_t\) modulo
+\(2\) as \(\prod_i h_i^{e_i}\), with the \(h_i\) distinct irreducibles
+of degrees \(f_i\). Let \(\xi_i\) be a root of \(h_i\), and choose
+\(\lambda_i\) with \(\lambda_i+\lambda_i^{-1}=\xi_i\) over the
+algebraic closure of \(\mathbb F_2\). Then
+\[
+ N=2^{v_2(n)}\operatorname{lcm}_i\operatorname{ord}(\lambda_i),
+ \qquad
+ |\SL(A)|=2^{3d}\prod_i(1-2^{-2f_i}).
+\]
+In fact the argument that \(3n/N\) is odd uses only \(d\ge2\).
+In each residue field the eigenvalues are distinct since \(\bar z\)
+is a unit, and their orders are odd. Reduction to the product of
+the residue fields has a \(2\)-group as its kernel. More precisely,
+in each factor \(\mathbb F_2[X]/(h_i^{e_i})\) each successive layer
+above the residue field has \(2^{3f_i}\) elements by the determinant
+calculation used for \(\psi_j\). The group over the residue field
+has order \(2^{f_i}(2^{2f_i}-1)\), obtained by choosing a nonzero
+first column and then a second column of determinant one. This
+proves both formulas.
+
+\begin{remark}\label{ar:examples}
+For \(n=t=2\) the two roots of \(C_n(z)=1/t\) are
+\(1\pm1/\sqrt2\). Both pairs generate \(\SL(\Z[\sqrt2,1/2])\).
+For odd prime \(t\) the reciprocal polynomial of \(tC_n-1\)
+is Eisenstein at \(t\). For \(n=2\) and \(n=3\) the rings modulo
+\(2\) are respectively
+\(\mathbb F_2[\epsilon]/(\epsilon^2)\) and \(\mathbb F_8\).
+The special linear groups have orders \(6\cdot 2^3=48\) and \(504\),
+so the corresponding indices are \(4\) and \(56\).
+\end{remark}
+
+\subsection{Totally real parameters with prescribed denominator primes}
+
+\begin{theorem}\label{ar:fields}
+For \(n\ge2\) and \(t\ge n\), the equation \(C_n(z)=1/t\) has \(n\)
+distinct roots, all in \((0,4)\). If \(t\equiv2\pmod4\), each root
+has degree \(n\). More generally, fix a nonempty finite set of rational
+primes \(\mathcal P\) and take
+\[
+           T=\prod_{p\in\mathcal P}p,\qquad
+           t=T^{kn+1}\quad(k\ge1).
+\]
+Each root has degree \(n\), and every \(p\in\mathcal P\) is totally
+ramified in its field. For fixed \(n,\mathcal P\), infinitely many
+field isomorphism classes occur. For fixed \(\mathcal P\), the union
+of the sets of roots over \(n,k\) is dense in \((0,4)\).
+\end{theorem}
+
+\begin{proof}
+Putting \(X=2-2\cos\theta\) with \(0<\theta<\pi\) gives
+\[
+       C_n(X)=X\frac{\sin(n\theta)}{\sin\theta}
+                 =2\tan(\theta/2)\sin(n\theta).
+\]
+At the angles \((j+1/2)\pi/n\), \(0\le j<n\), the signs alternate,
+starting positive, and the absolute values are at least
+\(2\tan(\pi/(4n))>\pi/(2n)>1/t\). Since \(C_n(0)=0\), there
+is one root before the first angle and one between each successive
+pair. This accounts for the full degree. The mesh of the test angles
+also proves density as \(n\to\infty\). When \(t\equiv2\pmod4\), the
+polynomial \(X^n(tC_n(1/X)-1)\) is Eisenstein at \(2\).
+
+For the prescribed prime set, extend the valuation at \(p\in\mathcal P\)
+to \(K\), normalized by \(v(p)=1\). The equation forces \(v(z)<0\).
+Since \(C_n\) has integral coefficients and unit leading coefficient,
+the highest power of \(z\) has uniquely smallest valuation. Thus
+\[
+                            v(z)=-(kn+1)/n .
+\]
+The ramification index is divisible by \(n\). As the field degree is
+at most \(n\), equality and total ramification follow.
+
+Suppose only finitely many isomorphism classes occurred with
+\(n,\mathcal P\) fixed. There would be one number field \(F\) containing
+all these roots \(z\) and the splitting field of \(C_n\), by taking
+a compositum of normal closures. Fix a nonzero root \(\alpha\) of
+\(C_n\), which exists by the sine formula. Let \(S\) include the
+archimedean places of \(F\), the places over \(\mathcal P\), and all
+finite places where \(\alpha\) is not a unit. All the \(z\) are
+\(S\)-integers. Factoring \(C_n(z)=1/t\) shows that each difference
+\(z-\beta\) for a root \(\beta\) of \(C_n\) is an \(S\)-unit,
+since every factor is \(S\)-integral and the product is a unit.
+In particular the distinct values of \(z\) yield infinitely many
+solutions
+\[
+                    z/\alpha+(\alpha-z)/\alpha=1
+\]
+in \(S\)-units. This contradicts the two-variable unit equation
+theorem \cite[Theorem 1]{ar:evertse}. The \(S\)-unit group is finitely
+generated, as follows also by mapping to the valuations at the finite
+places in \(S\) and applying Dirichlet's unit theorem to the kernel.
+\end{proof}
+
+In particular, one may take \(\mathcal P=\{2\}\) and obtain equality
+with \(\SL(O)\) throughout a dense set of totally real parameters.
+The matrix words involved vary with the parameter. Density gives no
+membership assertion at a limit point.
+
+\subsection{A criterion using the span of the upper translations}
+
+We next work without the condition \(C_n(z)=\pm1/t\). Define
+\[
+                     V_z=\operatorname{span}_{\Q} M_z\subseteq K .
+\]
+A full span can suffice even if the translations first found have
+no denominators.
+
+\begin{proposition}\label{ar:span}
+Suppose that \(z\ne0\) is algebraic and \(K=\Q(z)\) has at least
+two archimedean places. Then \(\Gamma_z\) is arithmetic if and
+only if \(V_z=K\).
+\end{proposition}
+
+\begin{proof}
+Finite index implies that \(M_z\) has finite additive index in
+\(\mathcal O_{K,S_z}\), proving necessity. Conversely, if \(V_z=K\),
+both \(M_z\) and \(zM_z\) span \(K\). Expressing an integral basis in
+terms of finitely many elements of each of these groups shows that
+both contain \(m\mathcal O_K\) for some common positive integer \(m\).
+Using \(T_z\), we have
+\[
+                    U(m\mathcal O_K),\,L(m\mathcal O_K)
+                        \subseteq\Gamma_z.
+\]
+As there are at least two archimedean places, the finite-index
+part of \cite[Theorem 4.1]{ar:zhang} applied to \(\mathcal O_K\)
+shows that \(\Gamma_z\cap\SL(\mathcal O_K)\) has finite index
+in \(\SL(\mathcal O_K)\).
+
+Let \(S_f\) be the finite places in \(S_z\). We claim that the
+projection of \(\Gamma_z\) to \(\prod_{v\in S_f}\SL(K_v)\) is dense.
+By the Chinese remainder theorem its closure contains
+\(U(m\mathcal O_v)\) and \(L(m\mathcal O_v)\) supported at each
+individual place \(v\), where \(\mathcal O_v\) is the valuation ring.
+These contain between them the generators of an open neighborhood
+of the identity in that factor. Indeed, choose a nonzero nonunit
+\(k\in m\mathcal O_v\) and use the local elimination in the proof
+of Lemma~\ref{ar:order} on matrices of level \(k^2\).
+
+The matrix \(P=L(z)U(-1)\) has trace \(\tau=2-z\) with
+\(|\tau|_v>1\). The polynomial
+\(\tau^{-1}X^2-X+\tau^{-1}\) has a simple root at zero modulo the
+maximal ideal. Hensel's lemma gives a root of absolute value less
+than one, and the other root is its reciprocal.
+In an eigenbasis, the open subgroup just found contains arbitrarily
+small upper and lower unipotents. Conjugating by the positive and
+negative powers of \(P\) gives the full two root groups in that
+factor, with all other components still trivial. These generate
+\(\SL(K_v)\), proving the claim.
+
+For any \(h\in\SL(\mathcal O_{K,S_z})\), choose \(\gamma\in\Gamma_z\)
+so that \(\gamma^{-1}h\) is integral at every \(v\in S_f\).
+It is integral at all other finite places by definition. Thus
+\[
+ [\SL(\mathcal O_{K,S_z}):\Gamma_z]
+       =[\SL(\mathcal O_K):\Gamma_z\cap\SL(\mathcal O_K)]<\infty .
+\]
+The argument includes the case \(S_f=\varnothing\).
+\end{proof}
+
+\begin{theorem}\label{ar:transfer}
+Suppose \(z\) is real algebraic of degree at least two, and
+\(g=\left(\begin{smallmatrix}a&b\\ c&e\end{smallmatrix}\right)\in
+\Gamma_z\), \(c\ne0\). Put \(F=\Q(c^2)\).
+Assume that \(\Gamma_{c^2}\) is arithmetic and that either
+\(F\ne\Q\) or \(c^2\notin\Z\). Then
+\begin{equation}\label{ar:spantransfer}
+                   F+F\cdot(a/c)+F\cdot(e/c)\subseteq V_z ,
+\end{equation}
+where the left side denotes the \(F\)-linear span of \(1,a/c,e/c\).
+In particular, if this span is \(K\), then \(\Gamma_z\) is arithmetic.
+\end{theorem}
+
+\begin{proof}
+With \(x=a/c\), formula \eqref{ar:normalize} shows that
+\(U(-x)\Gamma_z U(x)\) contains \(\Gamma_{c^2}\).
+Its upper translations imply \(F\subseteq V_z\).
+Choose a unit \(v\) of \(\mathcal O_{F,S_{c^2}}\) with
+\(D(v)\in\Gamma_{c^2}\), \(v^2\ne1\), and \(\Q(v^2)=F\).
+For \(F=\Q\) one can take a suitable power of a denominator prime.
+For \(F\ne\Q\), one can choose an ordinary unit as follows.
+
+Every proper subfield \(F_0\) of \(F\) has smaller unit rank.
+In fact the real place of \(F_0\) induced by the chosen embedding
+has at least two archimedean places of \(F\) above it. The sum
+of the local degrees is \([F:F_0]\ge2\), and one of the extensions
+is real. Each other archimedean place has at least one extension.
+Dirichlet's unit theorem \cite[Theorem 15.12]{ar:dirichlet}
+gives the strict rank inequality. There are only finitely many
+subfields, so in \(\mathcal O_F^\times\otimes_{\Z}\Q\) the spans of
+their unit groups do not cover the space. Choose a unit outside
+these spans. No positive power of it is in a proper subfield.
+A positive power has diagonal matrix in \(\Gamma_{c^2}\) by finite
+index, giving the required \(v\).
+
+We then have \(h_x=U(x)D(v)U(-x)\in\Gamma_z\).
+Conjugation by \(\operatorname{diag}(-1,1)\) preserves \(\Gamma_z\)
+since it inverts both generators, so \(h_{-x}\in\Gamma_z\) as well.
+Consequently
+\begin{equation}\label{ar:reflect}
+                   h_x h_{-x}^{-1}=U(2(1-v^2)x)\in\Gamma_z.
+\end{equation}
+Conjugation by \(h_x\) preserves \(U(M_z)\) and multiplies its
+parameters by \(v^2\). Thus \(V_z\) is stable under
+\(\Q[v^2]=F\), and \eqref{ar:reflect} implies \(x\in V_z\).
+Applying the argument to \(g^{-1}\) gives \(-e/c\in V_z\).
+Proposition~\ref{ar:span} concludes the proof.
+\end{proof}
+
+\begin{corollary}\label{ar:small}
+Let \(z\) be real algebraic of degree at least two.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(\Gamma_{z^2}\) is arithmetic and \(z^2\notin\Z\), then
+\(\Gamma_z\) is arithmetic.
+\item Suppose \(u=C_n(z)\ne0\), \(F=\Q(u^2)\),
+\([K:F]\le2\), and \(\Gamma_{u^2}\) is arithmetic. If \(u^2\notin\Z\),
+then \(\Gamma_z\) is arithmetic.
+\item If \(z^3\in\Q\), \(4z^6\notin\Z\), and
+\(\Gamma_{4z^6}\) is arithmetic, then \(\Gamma_z\) is arithmetic.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (i) apply Theorem~\ref{ar:transfer} to \(L(z)\), using
+\(K=\Q(z^2)+\Q(z^2)\cdot(1/z)\). For (ii) put \(g=P^n\) and
+\(y=\operatorname{tr}(g)/u\). The determinant computation in
+\eqref{ar:reciprocal} gives \(1/z=(1+4/u^2-y^2)/4\), so \(K=F(y)\).
+The span in \eqref{ar:spantransfer} contains \(1,y\), as required.
+For (iii) multiply out
+\[
+ L(z)U(1)L(-2z)U(-1)L(z)
+       =\begin{pmatrix}
+          1-2z+2z^2&2z\\
+          2z^3&1+2z+2z^2
+        \end{pmatrix}.
+\]
+Here \(c=2z^3\in\Q^\times\) and the two diagonal entries together
+with \(1\) span \(K\) over \(\Q\). Apply Theorem~\ref{ar:transfer}.
+\end{proof}
+
+For instance, (i) applies successively to positive \(2^j\)-th roots of
+any positive nonintegral rational parameter already known to be
+arithmetic, whenever the resulting parameter is irrational.
+If an intermediate square root is rational, the same conclusion at
+that step follows directly from \eqref{ar:normalize}. Indeed, for
+\(z=s/t\) in lowest terms the group \(\Gamma_{z^2}\) of finite index
+in \(\SL(R_t)\) gives \(R_t\subseteq M_z\), as \(R_t/\Z\) is
+divisible and \(M_z\) contains \(\Z\). Then \(L(zR_t)\subseteq
+\Gamma_z\), and \eqref{ar:vl} applies.
+
+\subsection{Prescribing a polynomial entry}
+
+We now work with arbitrary nonzero algebraic parameters. The first
+observation requires no information about the diagonal entries of
+a word.
+
+\begin{lemma}\label{ar:six}
+If \(g\in\Gamma_z\) has lower left entry \(c=\pm1/t\) with
+\(6\mid t\), \(t>0\), then \(\Gamma_z=E_2(\Z[z])\).
+\end{lemma}
+
+\begin{proof}
+Write \(x=g_{11}/c\). The computations in
+\eqref{ar:normalize}--\eqref{ar:basic} are valid over \(\C\).
+Thus \(U(-x)\Gamma_z U(x)\) contains \(U(R_t)\) and \(L(R_t)\).
+In particular \(h_x(v)=U(x)D(v)U(-x)\) belongs to \(\Gamma_z\)
+for \(v=2,t\). As in \eqref{ar:reflect}, taking \(v=2\) gives
+\(U(-6x)\in\Gamma_z\). Conjugation by \(h_x(t)^{-1}\) and raising
+to the integer power \(-t^2/6\) give \(U(x)\in\Gamma_z\).
+We can therefore undo the conjugation and obtain \(W\in\Gamma_z\).
+The argument using \(T_z\) in Proposition~\ref{ar:weyl} gives
+\(\Gamma_z=E_2(\Z[z])\) over any parameter field.
+\end{proof}
+
+\begin{lemma}\label{ar:polys}
+Let \(G\in\Q[X]\) have degree \(n\ge1\) and \(G(0)=0\).
+There exist rational numbers \(a_1,\ldots,a_n,b_1,\ldots,b_{n-1}\)
+and a polynomial \(F(X)=\sum_{i=0}^{n-1}f_iX^i\) with
+\(f_0=1\), all \(f_i\ne0\), such that
+\begin{equation}\label{ar:prescribe}
+          L(a_1X)U(b_1)L(a_2X)\cdots U(b_{n-1})L(a_nX)
+                \begin{pmatrix}1\\0\end{pmatrix}
+             =\begin{pmatrix}F(X)\\G(X)\end{pmatrix}.
+\end{equation}
+For \(n=1\) only the single lower factor is used. The construction
+is effective.
+\end{lemma}
+
+\begin{proof}
+Put \(m=n-1\), \(h=2m+1\), \(B(u)=G(u^2)/u\),
+and \(A(u)=F(u^2)\). First allow \(f_0,\ldots,f_m\) to vary freely.
+We will arrange that the polynomial Euclidean algorithm starting
+with \(B,A\) decreases degrees by one at each step. Write
+\[
+       \frac{A(u)}{B(u)}=\sum_{j\ge0}s_j u^{-j-1},\qquad
+       s_{2i}=\mu_i,\qquad s_{2i+1}=0 .
+\]
+The first \(m+1\) coefficients \(\mu_0,\ldots,\mu_m\) are
+independent linear coordinates in \(f_m,\ldots,f_0\). The change
+of coordinates is triangular with diagonal equal to the reciprocal
+of the leading coefficient of \(G\).
+
+We require all Hankel determinants
+\(\det(s_{i+j})_{0\le i,j<l}\), \(1\le l\le h\), to be nonzero.
+Each is a nonzero polynomial. In fact, ordering the indices by
+parity splits it into two blocks
+\((\mu_{i+j+\delta})_{0\le i,j<b}\), with \(\delta=0,1\).
+For each nonempty block \(b-1+\delta\le m\).
+Set \(\mu_{b-1+\delta}=1\) and all preceding \(\mu_i\) equal to zero.
+This makes the block antitriangular with unit antidiagonal,
+independently of all later coefficients. The two factors can be
+tested by different specializations. The product
+of all the Hankel determinants is a nonzero homogeneous polynomial of
+degree
+\[
+                 1+\cdots+(2n-1)=n(2n-1).
+\]
+It remains nonzero after setting \(f_0=1\) since all its monomials
+have the same total degree. Thus one may choose the remaining \(f_i\)
+in \(\{1,\ldots,n(2n-1)+1\}\). Indeed, a polynomial of total degree
+at most \(D\) vanishing on a product of sets of \(D+1\) distinct
+points must vanish identically, by induction on the number of variables
+using the one-variable root bound. For \(n=1\) no choices are needed.
+
+To justify the degree assertion, let \(R_{-1}=B\), \(R_0=A\), and
+write each successive remainder as \(R_j=Q_j A+P_j B\).
+For \(j\ge0\), the Euclidean recurrence gives
+\(\deg Q_j=h-\deg R_{j-1}\) whenever the preceding divisor is nonzero.
+Indeed \(Q_0=1\) and at each step the product of the quotient with
+the preceding \(Q\) has strictly larger degree than the subtracted
+term. Suppose the divisor \(R_{j-1}\) has degree \(b\ge1\) and the
+next remainder has degree at most \(b-2\), allowing the zero
+remainder. Put \(l=h-b+1\). Then
+\[
+      Q_j A/B+P_j=O(u^{-l-1})\quad\text{at infinity},
+      \qquad \deg Q_j=l-1 .
+\]
+Vanishing of the coefficients of \(u^{-1},\ldots,u^{-l}\) says
+that the coefficient vector of \(Q_j\), in increasing order, lies
+in the kernel of \((s_{i+j})_{0\le i,j<l}\), a contradiction.
+The degree therefore decreases by one until a constant is reached.
+
+Consecutive polynomials have opposite parity as functions of \(u\),
+starting with the odd \(B\) and even \(A\). Hence every quotient
+is a rational multiple of \(u\) with zero constant term. Applied to
+the column \((A,B)^{\mathsf T}\), these divisions alternate between
+lower and upper row operations, starting and ending with a lower
+one. They reduce the column to \((1,0)^{\mathsf T}\), since the top
+entry has constant term \(1\) throughout. Reversing the operations
+produces a matrix with the prescribed column, each factor being
+\(L(\alpha u)\) or \(U(\beta u)\) for rational coefficients.
+
+Conjugating by \(\operatorname{diag}(1/u,1)\) and setting \(X=u^2\)
+gives factors \(L(\alpha X),U(\beta)\) and first column
+\((F(X),G(X))^{\mathsf T}\).
+\end{proof}
+
+\begin{theorem}\label{ar:denominators}
+For every nonzero algebraic number \(\alpha\in\C\) there is an
+effectively computable positive integer \(M_\alpha\) such that, for
+every positive integer \(k\) divisible by \(M_\alpha\),
+\begin{equation}\label{ar:fullnumberfield}
+   \langle U(1),L(\alpha/k)\rangle
+       =\SL(\Z[\alpha/k])=\SL(\mathcal O_{\Q(\alpha)}[1/k]).
+\end{equation}
+In particular this construction applies to every number field,
+including totally imaginary fields.
+\end{theorem}
+
+\begin{proof}
+Put \(K=\Q(\alpha)\), let \(f\) be the minimal polynomial of
+\(\alpha\), and take \(G(X)=1-f(X)/f(0)\). Thus \(G(0)=0\) and
+\(G(\alpha)=1\). Apply Lemma~\ref{ar:polys} and choose a positive
+integer \(D_0\) clearing all denominators of the \(a_i\).
+Choose an integer \(T\) divisible by \(6D_0\) and by the denominators
+of all \(b_i\). Enlarge \(T\) so that
+\begin{equation}\label{ar:clear}
+ \alpha\in\mathcal O_K[1/T],\qquad
+ \mathcal O_K\subseteq\Z[1/T,\alpha].
+\end{equation}
+For instance let \(f_*\in\Z[X]\) be a primitive integral multiple
+of \(f\), of degree \(d\) and with leading coefficient \(q>0\).
+Then \(\beta=q\alpha\) is integral with monic minimal polynomial
+\(g(Y)=q^{d-1}f_*(Y/q)\). One may include both \(q\) and
+\(\Delta=|\operatorname{disc}(g)|\) as factors of \(T\).
+Indeed, \([\mathcal O_K:\Z[\beta]]^2\) divides \(\Delta\), so
+\(\Delta\mathcal O_K\subseteq\Z[\beta]\).
+
+Take \(M_\alpha=D_0T\) and write \(k=D_0t\) with \(T\mid t\).
+In \eqref{ar:prescribe} put \(X=\alpha\) and conjugate the matrix
+product by \(\operatorname{diag}(t,1)\). Its factors become
+\[
+                L(D_0a_i\,\alpha/k),\qquad U(tb_i),
+\]
+so the product belongs to \(\Gamma_{\alpha/k}\).
+Its lower left entry is \(G(\alpha)/t=1/t\).
+Lemma~\ref{ar:six} shows that the group is \(E_2(\Z[\alpha/k])\).
+
+Every word has entries in \(\Z[\alpha/k]\), so \(1/t\) belongs
+to this ring. Since \(D_0\mid t\), we have
+\(\Z[1/t]=\Z[1/k]\). Also \(\alpha=k(\alpha/k)\), so
+\eqref{ar:clear} gives
+\[
+                    \Z[\alpha/k]=\mathcal O_K[1/k].
+\]
+There is a finite place over a prime dividing \(k\), and all
+archimedean places are included. For every number field the
+elementary generation assertion \(E_2(\mathcal A)=\SL(\mathcal A)\)
+of the Vaserstein--Liehl theorem holds for rings of \(S\)-integers
+with \(|S|\ge2\), including the totally imaginary case
+\cite[Theorem 4.1]{ar:zhang}. This proves
+\eqref{ar:fullnumberfield}. For the final assertion, choose any
+nonzero primitive element of the given field.
+\end{proof}
+
+\begin{remark}\label{ar:fixedring}
+For a fixed \(\alpha\) we may take \(k=M_\alpha^j\), \(j\ge1\).
+The ring on the right of \eqref{ar:fullnumberfield} is then fixed.
+At every archimedean embedding both generators can be made close
+to the identity by conjugating with
+\(\operatorname{diag}(k^{-1/2},1)\). In the original coordinates
+\(U(1)\) is fixed. The divisibility condition on \(k\) matters. For
+rational \(\alpha=s\in\Z\) it permits cancellation of numerator
+primes, so this theorem gives no unrestricted finite-index result
+for reduced rational parameters.
+\end{remark}
+
+\subsection{Avoiding prescribed denominator primes}
+
+In Theorem~\ref{ar:denominators} the integer \(M_\alpha\) may include
+primes dividing the norm of \(\alpha\). For finite index we can avoid
+any prescribed finite set of primes.
+
+\begin{lemma}\label{ar:upward}
+Let \(y\ne0\) be algebraic and let \(z=y/l\) for a positive integer
+\(l\). Put \(\mathcal A_w=\mathcal O_{K,S_w}\) for \(w=y,z\), where
+\(K=\Q(y)=\Q(z)\). If \(\Gamma_y\) is arithmetic then so is
+\(\Gamma_z\), with index no larger. Moreover for every integer \(H\ge1\),
+\[
+ \SL(\mathcal A_y,H\mathcal A_y)\subseteq\Gamma_y
+ \quad\Longrightarrow\quad
+ \SL(\mathcal A_z,H\mathcal A_z)\subseteq\Gamma_z .
+\]
+\end{lemma}
+
+\begin{proof}
+We have \(S_y\subseteq S_z\) and
+\(\Gamma_y\subseteq\Gamma_z\) since \(L(z)^l=L(y)\).
+Finite index supplies \(U(m\mathcal O_K)\) and \(L(m\mathcal O_K)\)
+inside \(\Gamma_y\) for some \(m\ge1\), by intersecting with the
+two additive groups over \(\mathcal O_K\).
+Apply the local argument of Proposition~\ref{ar:span} to the places
+in \(S_z\setminus S_y\). It uses only these integral unipotents and
+the element \(L(z)U(-1)\) of nonintegral trace at each new place.
+It applies to nonreal parameters as well. Thus \(\Gamma_z\) has
+dense projection to the product of the new local factors and
+\[
+ [\SL(\mathcal A_z):\Gamma_z]
+   =[\SL(\mathcal A_y):\Gamma_z\cap\SL(\mathcal A_y)]
+   \le [\SL(\mathcal A_y):\Gamma_y]<\infty .
+\]
+
+Assume now the inclusion at level \(H\) for \(y\). The group
+\(\Gamma_z\cap\SL(\mathcal A_z,H\mathcal A_z)\) has finite index
+in \(\Gamma_z\). Its projected closure in the same local product
+still has finite index, by taking the closures of finitely many
+cosets. That product has no proper subgroup of finite index. Indeed,
+each local special linear group is generated by its additive root
+groups, which are divisible in characteristic zero. Every
+homomorphism from the product to a finite permutation group therefore
+has trivial image.
+
+For \(h\in\SL(\mathcal A_z,H\mathcal A_z)\), choose
+\(\gamma\in\Gamma_z\cap\SL(\mathcal A_z,H\mathcal A_z)\) with
+\(\gamma^{-1}h\) integral and congruent to \(I\) modulo
+\(H\mathcal O_v\) at every new place \(v\). These are open local
+conditions. At every finite place outside \(S_z\) the same
+conditions already hold. Thus \(\gamma^{-1}h\) lies in
+\(\SL(\mathcal A_y,H\mathcal A_y)\subseteq\Gamma_y\), as required.
+\end{proof}
+
+\begin{theorem}\label{ar:avoid}
+Let \(\alpha\ne0\) be any algebraic number of degree \(d\) and
+\(\mathcal P\) a finite set of rational primes. One can compute
+positive integers \(b,H\), with \(b\) divisible by none of the
+primes in \(\mathcal P\), such that for every positive multiple
+\(k\) of \(b\), writing \(\mathcal A_k=\mathcal O_{\Q(\alpha),S_{\alpha/k}}\),
+\begin{equation}\label{ar:uniformlevel}
+    \SL(\mathcal A_k,H\mathcal A_k)\subseteq\Gamma_{\alpha/k},
+    \qquad [\SL(\mathcal A_k):\Gamma_{\alpha/k}]\le H^{3d}.
+\end{equation}
+The index and membership in \(\Gamma_{\alpha/k}\) inside
+\(\SL(\mathcal A_k)\) are determined by reduction modulo \(H\).
+\end{theorem}
+
+\begin{proof}
+Choose a positive integer \(q\) with \(\beta=q\alpha\) integral.
+It suffices to find \(b,H\) giving the principal kernel inclusion
+at \(\beta/b\). Indeed for \(k=bl\) we have
+\(\alpha/k=(\beta/b)/(ql)\), so Lemma~\ref{ar:upward} applies.
+
+Write \(K=\Q(\beta)\), \(d=[K:\Q]\), and let \(f\in\Z[X]\)
+be the monic minimal polynomial of \(\beta\).
+Adjoin to \(\mathcal P\) the prime \(2\) and all prime divisors
+of \(f(0)\ne0\), and set \(Q=\prod_{p\in\mathcal P}p\).
+Choose \(N>d+1\) divisible by the order of \(P(X)=L(X)U(-1)\)
+over each finite ring
+\(\mathbb F_p[X]/(X\bar f(X))\), \(p\in\mathcal P\).
+By \eqref{ar:powers}, \(C_N\) is then divisible by \(X\bar f\)
+modulo each of these primes. Choose \(h\in\Z[X]\) of degree \(N-d\)
+with
+leading coefficient \((-1)^{N-1}\) and
+\[
+          h(0)=Q,\qquad
+          h\equiv C_N/\bar f\pmod p\quad(p\in\mathcal P).
+\]
+Here each quotient is first formed in \(\mathbb F_p[X]\).
+It has zero constant term, so the Chinese remainder theorem applies
+coefficient by coefficient. Define
+\[
+ \begin{aligned}
+ G(X)&=f(X)h(X)-f(0)Q,\qquad s=G(\beta)=-f(0)Q,\\
+ F_0(X)&=(P(X)^N)_{11},\qquad
+ F_j(X)=F_0(X)+QX^j\quad(1\le j\le d).
+ \end{aligned}
+\]
+Then \(G(0)=0\), \(F_j(0)=1\), and
+\((F_j,G)\equiv(F_0,C_N)\bmod p\) for all \(p\in\mathcal P\)
+and \(0\le j\le d\).
+
+For each \(j\) we claim a factorization \eqref{ar:prescribe}
+with first column \((F_j,G)^{\mathsf T}\), all of whose rational
+shear coefficients have denominators prime to \(Q\).
+To see this, reduce the Euclidean algorithm on \(G(u^2)/u,F_j(u^2)\)
+modulo \(p\in\mathcal P\). In top and bottom order the reduced column
+is that of
+\[
+                    (L(u)U(-u))^N
+\]
+at the first basis vector, by conjugating \(P(u^2)^N\) with
+\(\operatorname{diag}(u,1)\). The last upper factor fixes the first
+basis vector. Applying the remaining factors from right to left
+increases the maximal degree by one at each step, alternating
+coordinates. Undoing the operations gives Euclidean quotients
+alternately \(u,-u\), with all degree drops equal to one. This holds
+also at \(p=2\), where the two signs agree. Successive divisors
+therefore have unit leading coefficients in the local ring
+\(\Z_{(p)}\), by induction through polynomial division.
+The rational Euclidean algorithm has the same degree pattern and
+all coefficients are integral at \(p\). Applying the last part of
+Lemma~\ref{ar:polys} proves the claim.
+
+Choose \(D_0\) clearing the denominators of the lower shear coefficients
+in all \(d+1\) factorizations. Let \(B_0\) be a common multiple of
+\(D_0\) and the denominators of all upper shear coefficients. Both
+\(D_0\) and \(B_0\) can be chosen prime to \(Q\). Since every prime
+dividing \(s\) divides \(Q\), one can choose \(t>1\) with
+\[
+                     B_0\mid t,\qquad t\equiv1\pmod{s^2}.
+\]
+Set \(b=D_0t\), \(z=\beta/b\). Every prime of \(\mathcal P\) divides
+\(s\), so \(b\) is prime to \(Q\). Since \(D_0\mid t\) and \(\beta\)
+is a unit at each finite place above \(t\), we have
+\(\mathcal O_{K,S_z}=\mathcal O_K[1/t]\).
+
+As in Theorem~\ref{ar:denominators}, substitute \(X=\beta\) and
+conjugate each factorization by \(\operatorname{diag}(t,1)\).
+The resulting matrices \(g_j\in\Gamma_z\) have first columns
+\[
+                         \begin{pmatrix}F_j(\beta)\\s/t\end{pmatrix}.
+\]
+Put \(x_j=tF_j(\beta)/s\). By \eqref{ar:normalize} each
+\(U(-x_j)\Gamma_z U(x_j)\) contains \(U(1),L(-s^2/t^2)\), and hence
+\[
+           D(1/t)=L(t-1)\,U(1)\,L(1/t-1)\,U(-t).
+\]
+Indeed both lower parameters are integer multiples of \(s^2/t^2\).
+The reflection identity \eqref{ar:reflect} gives
+\(2(1-t^{-2})x_j\in M_z\). Conjugation by the corresponding upper
+triangular matrix \(U(x_j)D(1/t)U(-x_j)\) also shows that
+\(M_z\) is stable under multiplication by \(1/t^2\), hence is an
+\(R_t\)-module. Subtract the \(j=0\) value to obtain
+\[
+          2(1-t^{-2})\,\frac{tQ}{s}\,\beta^j\in M_z
+                                  \qquad (1\le j\le d).
+\]
+These elements span \(K\) over \(\Q\) because \(\beta\ne0\).
+More precisely, put
+\[
+  O'=R_t[\beta],\qquad \mathcal A=\mathcal O_K[1/t],
+  \qquad \Delta=|\operatorname{disc}(f)|,\qquad
+  D=\frac{2(t^2-1)}{|f(0)|}.
+\]
+The integer \(D\) is positive by the congruence on \(t\).
+The displayed parameters are \(\pm D\beta^j/t\), and \(1\in M_z\).
+Since \(M_z\) is an \(R_t\)-module, we obtain \(D O'\subseteq M_z\).
+Also \(b\) is a unit in \(R_t\), whence
+\(zM_z\supseteq D\beta O'\supseteq D f(0) O'\).
+The discriminant gives \(\Delta\mathcal A\subseteq O'\).
+Consequently both root groups with parameters in
+\(2(t^2-1)\Delta\mathcal A\) lie in \(\Gamma_z\).
+Here \(t>1\), so \eqref{ar:vl} applies even when \(K\) is totally
+imaginary. It gives the required principal kernel at \(z=\beta/b\)
+with
+\[
+                         H=\bigl(2(t^2-1)\Delta\bigr)^2.
+\]
+Lemma~\ref{ar:upward} preserves this same level for all
+\(k\) in the statement.
+
+Reduction is onto by elementary generation over finite rings.
+The quotient \(\mathcal A_k/H\mathcal A_k\) is obtained from
+\(\mathcal O_K/H\mathcal O_K\) by omitting the local factors at
+the finite places in \(S_{\alpha/k}\). It thus has size at most
+\(H^d\). Over a finite ring \(D'\), there are at most \(|D'|^2\)
+unimodular first columns and exactly \(|D'|\) choices of a second
+column of determinant one for each. This gives \eqref{ar:uniformlevel}.
+The image of the given two generators in this finite group can be
+enumerated, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{ar:classes}
+For any nonzero algebraic \(\alpha\), every residue class of positive
+integers contains a full arithmetic progression of \(k\) for which
+\(\Gamma_{\alpha/k}\) is arithmetic. There are infinitely many
+pairwise coprime such \(k>1\).
+\end{corollary}
+
+\begin{proof}
+Given a modulus \(m\), take the primes dividing \(m\) for
+\(\mathcal P\) in Theorem~\ref{ar:avoid}. Multiples of \(b\) meet
+each class modulo \(m\) in a progression of difference \(bm\).
+Each such progression even has a single congruence level by
+\eqref{ar:uniformlevel}.
+For the last assertion, at each step exclude all primes used earlier
+and, if \(b=1\), take a fresh prime in its place.
+\end{proof}
+
+\subsection{One finite quotient for every denominator}
+
+Fix \(\alpha\ne0\) algebraic, \(K=\Q(\alpha)\), \(d=[K:\Q]\).
+Write \(\beta=q\alpha\) for an integral multiple with \(q\ge1\),
+and \(D_\beta=|N_{K/\Q}(\beta)|\).
+For \(k\ge1\), put \(z_k=\alpha/k\), \(\mathcal A_k=\mathcal O_{K,S_{z_k}}\),
+and \(G_k=\SL(\mathcal A_k)\). The \emph{congruence closure}
+\(\mathcal C_k\) of \(\Gamma_{z_k}\) in \(G_k\) is the intersection of the
+inverse images of its images in the finite congruence quotients.
+It suffices to use positive integer levels, since every nonzero
+ideal of \(\mathcal A_k\) contains a nonzero integer.
+
+\begin{theorem}\label{ar:closure}
+One can compute a positive integer \(H\) depending only on \(\alpha\)
+such that, for all \(k\ge1\),
+\[
+ \mathcal C_k=\Gamma_{z_k}\,\SL(\mathcal A_k,H\mathcal A_k),
+ \qquad [G_k:\mathcal C_k]\le H^{3d}.
+\]
+The index \([G_k:\mathcal C_k]\) depends only on \(\gcd(k,HD_\beta)\).
+There exists an effectively computable positive integer \(B\)
+such that \(\mathcal C_k=G_k\) exactly when \(B\mid k\).
+
+Suppose in addition that \(S_{z_k}\) contains a finite place, or
+that \(K\) has a real place and at least two archimedean places.
+Then either \(\Gamma_{z_k}=\mathcal C_k\) or \(\Gamma_{z_k}\) has infinite
+index in \(G_k\). This additional hypothesis holds at least for
+all \(k\) with \(k^d>D_\beta\).
+\end{theorem}
+
+\begin{proof}
+Use Theorem~\ref{ar:avoid} twice, the second time avoiding every
+prime dividing the first output \(b_1\). This gives \((b_i,H_i)\)
+for \(i=1,2\) with \(\gcd(b_1,b_2)=1\). Set
+\(H=\operatorname{lcm}(H_1,H_2)\).
+For each rational prime \(p\) choose \(i\) with \(p\nmid b_i\).
+The rings \(\mathcal A_k\) and \(\mathcal A_{kb_i}\) have the same
+quotient modulo \(p^e\) for every \(e\ge1\). Indeed the surviving
+local factors depend only on integrality at places over \(p\),
+which is unchanged by division by \(b_i\).
+The images of the two marked groups coincide in this quotient.
+Their lower generators are powers of each other because \(b_i\)
+is invertible modulo \(p^e\), and the upper generator is unchanged.
+
+By \eqref{ar:uniformlevel}, the image of \(\Gamma_{z_{kb_i}}\)
+modulo \(p^e\) contains the entire kernel of further reduction to
+\(p^{\min(e,v_p(H))}\), with exponent zero denoting the trivial
+quotient. To see this, lift modulo
+\(\operatorname{lcm}(H,p^e)\) by the Chinese remainder theorem,
+prescribing the identity at the other primes dividing \(H\),
+and use surjectivity of reduction for special linear groups.
+The lift lies in the principal kernel of level \(H\), hence in
+the group at \(kb_i\). The same local kernel is therefore in the
+image at \(k\).
+
+For a general integer modulus the image is the product of the
+images at its prime powers. In fact one can raise either generator
+to an integer exponent equal to \(1\) modulo one chosen prime
+power and \(0\) modulo the others. This isolates that generator
+in a single factor. It follows that the principal kernel of
+level \(H\) in \(G_k\) lies in \(\mathcal C_k\). The reverse inclusion
+in the stated formula follows by using level \(H\) itself.
+The cardinality bound follows as in Theorem~\ref{ar:avoid}.
+
+For \(p\mid H\) put \(h=v_p(H)\) and \(j=v_p(k)\).
+The quotient ring at \(p^h\) is the product of
+\(\mathcal O_v/p^h\mathcal O_v\) over places \(v\mid p\)
+where \(\alpha/p^j\) is integral.
+In these factors the same power argument replaces the lower
+generator by \(L(\alpha/p^j)\). Denote the resulting local index
+by \(I_p(j)\). Then
+\[
+                    [G_k:\mathcal C_k]=\prod_{p\mid H} I_p(v_p(k)).
+\]
+For \(j>v_p(D_\beta)\) there are no surviving factors, since integrality
+of \(\alpha/p^j\) at even one such place would force \(p^j\mid D_\beta\).
+Thus the product depends only on \(\gcd(k,HD_\beta)\).
+As \(j\) increases by one, omit the factors which cease to survive.
+On the remaining factors the old lower generator is the \(p\)-th
+power of the new one. Consequently \(I_p(j+1)\mid I_p(j)\).
+Taking \(B=\prod_{p\mid H}p^{\min\{j\ge0:I_p(j)=1\}}\) proves the
+claim about equality. All the local indices involve finite rings.
+
+Finally, if \(\Gamma_{z_k}\) has finite index, its intersections
+with the two root groups contain \(U(m\mathcal A_k)\) and
+\(L(m\mathcal A_k)\) for some integer \(m\ge1\). Under the additional
+hypothesis \eqref{ar:vl} then supplies an entire principal kernel.
+Thus \(\Gamma_{z_k}=\mathcal C_k\). If \(S_{z_k}\) has no finite place,
+then \(z_k\) is integral and \(\beta=qkz_k\) implies \(k^d\mid D_\beta\).
+\end{proof}
+
+\input{fixed-one}
+
+\subsection{An exact index for every denominator of \(\sqrt{2}\)}
+
+\begin{theorem}\label{ar:sqrt2}
+Put \(z=\sqrt2\) and \(\mathcal A_k=\Z[z,1/k]\). For every
+positive integer \(k\) and every nonzero ideal \(J\) of \(\mathcal A_k\),
+\[
+  \SL(\mathcal A_k,J)\subseteq\Gamma_{z/k}
+   \quad\Longleftrightarrow\quad J\subseteq12z\mathcal A_k.
+\]
+The index is
+\[
+   [\SL(\mathcal A_k):\Gamma_{z/k}]
+        =24^{\mathbf 1_{2\nmid k}}\,6^{\mathbf 1_{3\nmid k}} .
+\]
+Thus \(\Gamma_{z/k}=\SL(\mathcal A_k)\) exactly when \(6\mid k\).
+The smallest positive integer level valid for all \(k\) is \(24\).
+\end{theorem}
+
+\begin{proof}
+Write \(O=\Z[z]=\mathcal O_{\Q(z)}\), by the quadratic integer
+basis formula. The first columns of
+\(W_\pm=L(\pm z)U(1)L(\pm z)\) are
+\((1\pm z)(1,2)^{\mathsf T}\). Thus \(g=W_+^{-1}W_-\) is upper
+triangular with first entry \(-3+2z\). Consequently
+\[
+                   gU(1)g^{-1}=U(17-12z).
+\]
+It follows that \(U(12O),L(24O)\subseteq\Gamma_z\), using \(T_z\)
+and \(z^2=2\). Formula~\eqref{ar:vl} gives the principal kernel
+at level \(24^2\) in \(\SL(O)\). Since \((z/k)^2=2/k^2\), all
+finite places over \(k\) are precisely those where \(z/k\) is
+nonintegral. Lemma~\ref{ar:upward} gives the same level for all
+\(k\). It remains to calculate the two finite images at \(2,3\).
+When \(p\mid k\) its factor disappears. Otherwise the images for
+\(z/k\) and \(z\) coincide by the power argument of
+Theorem~\ref{ar:closure}. This argument also separates the two
+prime factors.
+
+Set \(U=U(1)\), \(L=L(z)\) and \(P=UL\). For \(p=2,3\) write
+\(R_p'=O/pO\). Let \(V_{p,j}\) be the image of elements
+\(h\in\Gamma_z\) congruent to \(I\) modulo \(p^j\) under
+\[
+              h\longmapsto (h-I)/p^j\bmod pO .
+\]
+These are subspaces of \(\mathfrak{sl}_2(R_p')\), of ambient
+dimension six over \(\mathbb F_p\), stable under conjugation by
+\(U,L\). Taking \(p\)-th powers gives
+\(V_{p,j}\subseteq V_{p,j+1}\) when \(p^j>2\).
+
+At \(3\) the ring \(R_3'\) is \(\mathbb F_9\). Write \(s=\bar z\),
+so \(s^2=-1\). Label the points of its projective line by the
+two-element subsets of \(\{1,2,3,4,5\}\), writing \(ij\) for
+\(\{i,j\}\), as follows.
+\[
+\begin{array}{c|ccc|ccc|ccc|c}
+ x &0&1&-1&s&1+s&-1+s&-s&1-s&-1-s&\infty\\ \hline
+ &23&13&12&14&24&34&15&25&35&45
+\end{array}
+\]
+Direct substitution shows that \(U:x\mapsto x+1\) and
+\(L:x\mapsto x/(1+sx)\) act on these subsets as \((123)\) and
+\((145)\), respectively. The action on two-element subsets is
+faithful, since each letter is the intersection of two such subsets.
+These permutations generate \(A_5\). Indeed, they act transitively
+on the five letters, and the stabilizer of \(5\) contains
+\((123),(423)\), the latter obtained by conjugation. These act
+transitively on the other four letters, and \((123)\) fixes \(4\).
+Hence the order is at least \(5\cdot4\cdot3=60\), and both
+generators are even.
+The kernel of the projective action in \(\SL(\mathbb F_9)\) is
+\(\{\pm I\}\). Writing \(\tau=\operatorname{tr}P=2+s\), we have
+\(\tau^2=\tau+1\), so Cayley--Hamilton gives \(P^5=-I\).
+Thus the image has order \(120\) and index \(720/120=6\).
+The script \texttt{sqrt2\_index.py} also checks this order by enumeration.
+
+The cubes give upper and lower off-diagonal
+directions of parameters \(1,z\) respectively. Conjugating the
+upper direction by \(L^{\pm1}\), then taking sums and differences,
+gives the lower direction of parameter \(z^2=2\) and the diagonal
+trace-zero direction of parameter \(z\). Conjugating the two lower
+directions by \(U^{\pm1}\) in the same way gives the upper and
+diagonal directions for both \(1,z\). Thus \(V_{3,1}\) is full.
+
+At \(2\), write \(\epsilon=\bar z\), so \(R_2'=\mathbb F_2[\epsilon]/
+(\epsilon^2)\). The two involutions have product of order four,
+since \(\bar P^2=I+\epsilon\bar P\). Their image is dihedral of
+order eight, of index \(48/8=6\). Use coordinates
+\[
+                  (a,u,v)\ \longleftrightarrow\
+                  \begin{pmatrix}a&u\\v&a\end{pmatrix}
+                       \quad\text{over }R_2'.
+\]
+Write \(V_j=V_{2,j}\). We claim
+\[
+ V_1=V_2=\{(a,u,v): v\in\epsilon R_2'\},\qquad
+ V_3=\mathfrak{sl}_2(R_2').
+\]
+
+The kernel modulo \(2\) in \(\Gamma_z\) is normally generated
+by \(U^2,L^2,P^4\) by the dihedral presentation. Their images
+in \(V_1\) are \((0,1,0),(0,0,\epsilon),(1,0,0)\).
+Conjugating by \(L\) and \(U\) provides
+\((\epsilon,0,0)\) and \((0,\epsilon,0)\) by addition, and the
+condition \(v\in\epsilon R_2'\) is invariant. This proves the
+formula for \(V_1\).
+
+For the upper bound on \(V_2\), write \(h=I+2M\) in this kernel,
+and denote the entries of \(M\) by \(a,u,v,d\) in row order.
+Use subscripts \(0,1\) for the integer coefficients in \(1,z\).
+Then \(v_0\) is even and \(a\equiv d\bmod 2O\). We have
+\[
+                  v_0/2\equiv a_1+u_1\pmod2 .
+\]
+Indeed the difference defines a homomorphism on the kernel.
+In multiplying two lifts the extra term in \(M\) is \(2MM'\),
+whose lower left constant coefficient is divisible by four
+because \(v_0,v'_0\) are even. Conjugation by \(U\) fixes the
+lower entry and changes both \(a_1,u_1\) by \(v_1\) modulo two.
+Conjugation by \(L\) sends
+\(v\) to \(v+z(a-d)-2u\) and \(a\) to \(a-zu\), so both sides
+change by \(u_0\) modulo two. The difference vanishes on \(U^2,L^2\)
+and also on \(P^4\), whose lower left entry is \(24+16z\) and
+which is \(-I\) modulo \(4O\). This proves the congruence.
+If \(h\equiv I\bmod4O\), its right side vanishes and the lower
+left constant coefficient of \(h\) is divisible by eight, as
+claimed.
+
+Squaring the lifts for \(V_1\) gives \(M+M^2\) in \(V_2\).
+Four of the five displayed basis directions for \(V_1\) have
+square zero. The remaining dimension and then the missing
+direction in \(V_3\) follow from these explicit products.
+\[
+\begin{aligned}
+ LULU^2 (U^2LUL)^{-1}
+      &\equiv I+4\begin{pmatrix}1&1+z\\0&1\end{pmatrix}\pmod{8O},\\
+ LU^4L (U^2L^2U^2)^{-1}
+      &\equiv I+8\begin{pmatrix}0&z\\1&0\end{pmatrix}\pmod{16O}.
+\end{aligned}
+\]
+Thus the two successive layers at \(2\) have index two each and
+every deeper layer is full. The index at \(2\) is \(6\cdot2^2=24\),
+already attained modulo eight. At \(3\) the index is attained
+modulo three. Together with the level \(24^2\) inclusion, these calculations give
+the index formula and the principal kernel at level \(24\).
+
+To determine the ideal level, note that \((2)=(z)^2\) with \((z)\)
+prime, whereas \(3\) is inert. Thus \((12z)=(z)^5(3)\) in \(O\).
+At \(2\), any matrix congruent to \(I\) modulo \(4z\) is congruent
+to \(I\) modulo \(4\), and its direction modulo \(8\) has all
+entries in \(\epsilon R_2'\). This direction belongs to \(V_2\),
+so the matrix lies in the image modulo \(8\). At \(3\) the required
+residue is the identity. The two images are independent, and any
+factor above a divisor of \(k\) disappears. The level \(24\)
+inclusion therefore gives the principal kernel at \(12z\mathcal A_k\).
+
+Conversely, suppose the principal kernel at \(J\) lies in the group.
+If \(2\nmid k\) and \(v_{(z)}(J)\le4\), then
+\(4\in J+8\mathcal A_k\), so there is an \(a\in J\) with
+\(a\equiv4\bmod8\mathcal A_k\). The matrix \(L(a)\) contradicts
+the condition on the lower left entry in \(V_2\).
+If \(3\nmid k\) and \(v_{(3)}(J)=0\), there is an \(a\in J\)
+with \(a\equiv z\bmod3\mathcal A_k\). The images of \(U(a)\) and
+\(U(1)\) would generate \(U(\mathbb F_9)\), of order \(9\), which
+does not divide \(120\). This proves the necessary ideal divisibility.
+Finally the valuation at \((z)\) of a nonzero rational integer \(n\)
+is \(2v_2(n)\). At \(k=1\) the integer levels must therefore be
+divisible by \(8\) and by \(3\), proving minimality.
+\end{proof}
+
+\input{sharp-six}
+
+\subsection{Words with a monomial lower left entry}
+
+\begin{lemma}\label{ar:monomial}
+For every integer \(n\ge1\) there are effectively computable positive
+integers \(D_n,k_n\) and a polynomial
+\(F_n(X)=\sum_{i=0}^{n-1} f_i X^i\) over \(\Q\) with \(f_0=1\)
+and all \(f_i\ne0\) having the following property. For each integer
+\(r\ge1\), a word in \(U(1)\) and \(L(Z)\) and their inverses has
+first column
+\begin{equation}\label{ar:column}
+                \begin{pmatrix} F_n(rD_n Z)\\ k_n r^n Z^n \end{pmatrix}
+\end{equation}
+identically in the indeterminate \(Z\).
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{ar:polys} to \(G(X)=X^n\).
+Let \(b_0\) be a positive common denominator of all \(a_i,b_i\).
+Substitute \(X=r b_0^2 Z\) and conjugate by
+\(\operatorname{diag}(b_0,1)\). The factors become
+\(L(r b_0 a_i Z)\) and \(U(b_0 b_i)\), all integral powers of
+the indicated generators. This gives \eqref{ar:column} with
+\(D_n=b_0^2\), \(k_n=b_0^{2n-1}\), \(F_n=F\).
+\end{proof}
+
+\subsection{Radicals and translation subgroups}
+
+Let \(z\ne0\) be any algebraic number, \(K=\Q(z)\), and
+\(F\subseteq K\) a subfield. Let \(S\) be a finite set of places
+of \(F\) containing all archimedean places, with \(|S|\ge2\), and
+write \(\Lambda=\mathcal O_{F,S}\). Assume
+\begin{equation}\label{ar:translation}
+                         m\Lambda\subseteq M_z
+                         \quad\text{for some integer }m\ge1.
+\end{equation}
+For example, if \(F\) has at least two archimedean places and
+\(F\subseteq V_z\), one may take just the archimedean places.
+Express an integral basis of \(F\) using elements of \(M_z\) and
+clear rational denominators. If \(F=\Q\), taking one additional
+finite place gives the case \(\Lambda=\Z[1/p]\).
+
+\begin{lemma}\label{ar:centres}
+Under \eqref{ar:translation}, suppose
+\(g=\left(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\right)
+\in\Gamma_z\), \(c\ne0\) and \(c^2\in F\). Then \(a/c\in V_z\).
+For each \(v\in\Lambda^\times\), \(M_z\) is stable under
+multiplication by both \(v^{2j}\) and \(v^{-2j}\) for some \(j\ge1\).
+\end{lemma}
+
+\begin{proof}
+Set \(x=a/c\) and \(\Gamma'=U(-x)\Gamma_z U(x)\).
+Formula \eqref{ar:normalize} with an arbitrary translation parameter
+gives \(U(M_z),L(c^2M_z)\subseteq\Gamma'\). The two parameter
+groups contain a common nonzero ideal of \(\Lambda\), by clearing
+the denominator of \(1/c^2\). Thus \(\Gamma'\) contains a subgroup
+of finite index in \(\SL(\Lambda)\) by the finite-index part of
+\cite[Theorem 4.1]{ar:zhang}.
+For each \(v\in\Lambda^\times\), choose \(j\ge1\) so that
+\(D(v^j)\in\Gamma'\). Conjugation and its inverse give the claimed
+stability, since the upper translation parameters in \(\Gamma'\)
+are exactly \(M_z\).
+
+Now take \(v\) of infinite order, which exists since \(|S|\ge2\).
+By \eqref{ar:reflect}, \(2(1-v^{2j})x\in M_z\). The space \(V_z\)
+is stable under \(\Q[v^{2j}]\), a field, so \(x\in V_z\). This
+argument does not require a unit whose square generates \(F\).
+\end{proof}
+
+\begin{theorem}\label{ar:radical}
+Under \eqref{ar:translation}, if \(z^{2n}\in F\) for some \(n\ge1\),
+then \(\Gamma_z\) is arithmetic.
+In particular, for any nonzero complex \(z\) with \(z^{2n}\)
+rational and nonintegral, the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(\Gamma_z\) is arithmetic.
+\item \(U(\Z[1/p])\subseteq\Gamma_z\) for some prime \(p\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let \(w\ne0\) satisfy \(L(w)\in\Gamma_z\) and \(w^{2n}\in F\).
+Apply Lemma~\ref{ar:monomial} to \(Z=w\) with \(r=1,\ldots,n\).
+The squares of the lower left entries lie in \(F^\times\).
+Lemma~\ref{ar:centres} yields
+\[
+        \frac{F_n(rD_n w)}{k_n r^n w^n}\in V_z
+                       \qquad(1\le r\le n).
+\]
+The matrix \((r^i)_{1\le r\le n,\ 0\le i<n}\) is Vandermonde
+and the coefficients of \(F_n\) are all nonzero. Rational linear
+combinations therefore give \(w^{-j}\in V_z\) for \(1\le j\le n\).
+
+For each \(j\ge1\), the rational span of
+\(\{a^{-j}:0\ne a\in\mathcal O_F\}\) is \(F\).
+Indeed, for \(b\in F^\times\), clear the denominator of \(1/b\)
+to see that \(b^j\) belongs to this span. Interpolating the
+polynomial \((b+X)^j\) at \(j+1\) rational points gives its
+coefficient \(jb\) of \(X^{j-1}\), proving the assertion.
+Now take \(w=mza\) for each \(0\ne a\in\mathcal O_F\), using
+\eqref{ar:translation} and \(T_z\). It follows that
+\begin{equation}\label{ar:powerspan}
+                    F z^{-j}\subseteq V_z\qquad(1\le j\le n).
+\end{equation}
+When \(n\ge2\), clearing denominators in an integral basis gives
+\(b\mathcal O_F z^{-2}\subseteq M_z\) for some integer \(b\ge1\).
+We may then take \(w=ba/z\) and repeat the argument to obtain
+\(F z^j\subseteq V_z\) for \(1\le j\le n\).
+Together with \(F\subseteq V_z\) these powers span \(K\) since
+\([K:F]\le2n\). For \(n=1\), the first application alone suffices.
+Thus \(V_z=K\), with no assumption that \(V_z\) is an \(F\)-space.
+
+Let \(T\) be the places of \(K\) above \(S\).
+Then \(T\subseteq S_z\), as follows from
+\(m\Lambda\subseteq M_z\subseteq\mathcal O_{K,S_z}\).
+To see this explicitly when \(S\) contains finite places, choose
+\(v\in\mathcal O_F\) generating a positive power of the product
+of their prime ideals, using finiteness of the ideal class group \cite[Corollary 14.22]{ar:class}.
+Then \(v\in\Lambda^\times\), and \(mv^{-i}\in M_z\) has negative
+valuation at every finite place of \(T\) for all large \(i\).
+Both \(M_z\) and \(zM_z\) contain some common \(m'\mathcal O_K\)
+by the full span. They also contain \(m'\mathcal O_{K,T}\).
+Indeed, if \(S\) contains finite places, apply the stability in
+Lemma~\ref{ar:centres} to this \(v\) and any of the words just
+constructed with \(w=z\). Then
+\(\bigcup_{i\ge0}v^{-2ji}\mathcal O_K=\mathcal O_{K,T}\).
+If \(S\) consists of the archimedean places only, the assertion
+already holds.
+
+As \(|T|\ge2\), the finite-index part of
+\cite[Theorem 4.1]{ar:zhang} gives
+\(\Gamma_z\cap\SL(\mathcal O_{K,T})\) of finite index in
+\(\SL(\mathcal O_{K,T})\). The local argument of
+Lemma~\ref{ar:upward} on \(S_z\setminus T\) gives arithmeticity.
+
+For the equivalence, (ii) implies (i) by taking \(F=\Q\).
+Conversely, if \(p\) divides the reduced denominator of \(z^{2n}\),
+then \(S_z\) contains every place above \(p\). Thus (i) gives
+\(M_z\cap\Z[1/p]\) of finite additive index in \(\Z[1/p]\).
+It contains \(\Z\), and \(\Z[1/p]/\Z\) is divisible. The index
+must be one.
+\end{proof}
+
+\begin{corollary}\label{ar:single}
+Let \(k_n\) be as in Lemma~\ref{ar:monomial}, and let \(z\) be
+any nonzero algebraic number. Put \(u=k_n^2z^{2n}\).
+If \(\Gamma_u\) is arithmetic and \(|S_u|\ge2\), then
+\(\Gamma_z\) is arithmetic.
+\end{corollary}
+
+\begin{proof}
+Take \(r=1\) in \eqref{ar:column}. The subgroup in
+\eqref{ar:normalize} contains \(\Gamma_u\) and has
+the same upper translations as \(\Gamma_z\).
+Hence \(M_z\) contains a subgroup of finite additive index in
+\(\mathcal O_{\Q(u),S_u}\), so \eqref{ar:translation} holds
+with \(F=\Q(u)\) and \(S=S_u\). Theorem~\ref{ar:radical} applies.
+\end{proof}
+
+\begin{corollary}\label{ar:dyadic}
+If \(r,k\ge1\) are integers and \(z^{2^r}=2/k^2\), then
+\(\Gamma_z\) has finite index in
+\(\SL(\mathcal O_{\Q(z)}[1/k])\), for every complex root \(z\).
+\end{corollary}
+\begin{proof}
+For \(r=1\) use Theorem~\ref{ar:sqrt2} and
+\(\Gamma_{-w}=\Gamma_w\). At each subsequent step apply
+Corollary~\ref{ar:single} with \(n=1\) and \(k_1=1\) to the
+square of the new parameter. The field generated by this square
+contains \(\sqrt2\), and so has at least two archimedean places.
+The equation for \(z\) identifies its finite denominator places
+as exactly those above \(k\).
+\end{proof}
+
+\begin{corollary}\label{ar:progression}
+For integers \(n,s\ge1\) there is an effectively computable
+modulus \(m=(k_n s)^2\) with the following property.
+For every integer \(t>1\) satisfying \(t\equiv\pm1\pmod m\)
+and every complex root \(z\) of \(z^n=\pm s/t\),
+the group \(\Gamma_z\) has finite index in
+\(\SL(\mathcal O_{\Q(z)}[1/t])\).
+\end{corollary}
+
+\begin{proof}
+The congruence implies \(\gcd(s,t)=1\), so that
+\(\mathcal O_{K,S_z}=\mathcal O_K[1/t]\).
+Using \eqref{ar:column} at \(r=1\) followed by \eqref{ar:normalize},
+we obtain a conjugate of \(\Gamma_z\) by a translation containing \(U(1)\)
+and \(L(-m/t^2)\). Write \(t\equiv\epsilon\pmod m\) with
+\(\epsilon\in\{1,-1\}\), and let \(v=\epsilon/t\). The factorization
+\[
+                 D(v)=L(v^{-1}-1)U(1)L(v-1)U(-v^{-1})
+\]
+belongs to this conjugate. Indeed, the two lower parameters are
+integer multiples of \(m/t^2\), and \(v^{-1}\) is integral.
+Conjugating \(U(1)\) by powers of \(D(v)\) therefore gives
+\(R_t\subseteq M_z\). Apply Theorem~\ref{ar:radical} with \(F=\Q\)
+and any prime \(p\) dividing \(t\).
+\end{proof}
+
+The corollary uses a congruence on \(t\) and holds without an
+arithmeticity conjecture. Neither this congruence nor the hypothesis
+of Corollary~\ref{ar:single} follows merely from a relation in a
+two-generator group. In particular the general finite-index problem
+for rational parameters is left open.

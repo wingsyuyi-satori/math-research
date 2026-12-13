@@ -1,0 +1,141 @@
+\subsection{Smilga's rational families}\label{ar:smilga-section}
+
+Hao \cite[p.~5, before Theorem~E]{ar:hao} leaves open the
+membership of the family of \cite{ar:smilga} in his set
+\(\mathcal C_S\). We treat all the families in Theorem~3 of both
+versions of that paper. The published version lists four families.
+The preprint \cite[arXiv v2, Theorem~3]{ar:smilga} also lists the
+squares with arbitrary nonzero even \(n\).
+Smilga \cite[p.~985]{ar:smilga} credits Ignatov with the earlier
+non-freeness result for the squares. Our question concerns the
+image group. The Fibonacci case
+already follows from Hao's Theorem~E with all three coefficients
+equal to \(-1\). The words below for even squares and \(2+1/k\)
+also fit the two-step criterion of \cite[Proposition~7.3]{ar:hao}.
+
+\begin{theorem}\label{ar:smilga-families}
+Write \(F_0=0,F_1=1,F_{k+2}=F_{k+1}+F_k\), and put
+\[
+   H_k+P_k\sqrt2=(1+\sqrt2)^k\qquad(k\in\Z).
+\]
+For every nonzero \(q=s/t\) in the following list, written in
+lowest terms with \(t>0\), we have
+\[
+ \Gamma_q=
+ \left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}
+   \in\SL(\Z[1/t])\ \middle|\ %
+   a\equiv d\equiv1,\ c\equiv0\pmod {s\Z[1/t]}\right\}.
+\]
+The list also allows the negative of each parameter.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(q=(n-1)^2/n^2\) for every integer \(|n|>1\).
+\item \(q=2+1/k\) for \(k\in\Z\setminus\{0\}\).
+\item \(q=F_{k+2}/F_k\) for \(k\in\Z\setminus\{0,-2\}\).
+\item \(q=H_{k+1}/P_k\) for \(k\in\Z\setminus\{0\}\).
+\item \(q=2P_k/H_{k+1}\) for integers \(k>0\).
+\end{enumerate}
+\end{theorem}
+
+For the restricted square sequence in the published version the
+two initial terms are positive. The recurrence
+\(u_{k+1}=2\sigma_{k\bmod 2}u_k-u_{k-1}\), \(\sigma_i\ge1\),
+makes the terms nondecreasing away from this pair on either side.
+Thus the corresponding integer \(n\) is positive, and \(n=1\)
+only gives the excluded parameter zero.
+In (ii) changing \(k\) to \(-k\) accounts for the other sign.
+In (iii) the excluded index \(-2\) gives zero, outside the
+arithmeticity question. Part (iv) uses the recurrence in
+\cite[Theorem~3(iv)]{ar:smilga} for both signs of \(k\).
+For \(k>0\) the value at \(-k\) is \(2-H_k/P_k\), beginning
+with \(1,1/2,3/5\). The phrase \emph{twice their reciprocals}
+after (3) there gives instead \(2/3,4/7,10/17,\ldots\).
+We include this interpretation separately in (v).
+
+\begin{proof}
+Use \(A=L(q)\), \(B=U(1)\). Changing the sign of \(q\) inverts
+\(A\). The integral values \(1,2,3\) are covered by
+\cite[Theorem~1.4]{ar:hao}. For \(t>1\) it suffices to
+exhibit \(U(x)\) with \(x\notin\Z\), or \(L(qx)\) with
+\(x\notin\Z\), by the lifting criterion~\ref{ar:lift} and
+\cite[Theorem~D]{ar:hao}. The two tests are interchanged by
+conjugation by \(T_q\).
+
+\smallskip
+\noindent\emph{Squares.}
+The following identities hold by multiplication for
+\(q=(n-1)^2/n^2\). For even \(n\),
+\[
+      A^{-n^2}B A^{-1}B^{-n/2}A^{2n}=U(1/(2n)).
+\]
+For odd \(n\) put \(j=(n+1)/2\). Then
+\[
+      A^{-n}B^n A^j B A^{-1}B^{-n^2}A^j=U(1/n).
+\]
+All exponents on the left are integers in the respective cases.
+This proves (i), including the restricted sequences of
+\cite[Theorem~3(i)]{ar:smilga}.
+
+\smallskip
+\noindent\emph{Alternating words.}
+For \(m\ge2\) put \(W_m=(A^{-1}B)^{m-1}A^{-1}\).
+Reversal fixes this word and interchanges the diagonal entries
+of its matrix. Write \(a_m\) for their common value, \(c_m\)
+for the lower left entry, and \(M_m=(1-a_m)/c_m\) when
+\(c_m\ne0\). The determinant gives
+\begin{equation}\label{ar:smilga-factor}
+        W_m=U(-M_m)L(c_m)U(-M_m).
+\end{equation}
+Direct multiplication gives the following three rows.
+\[
+\begin{array}{c|c|c}
+m& c_m/q&M_m\\ \hline
+2 & q-2 & 1/(q-2)\\
+4 & (q-2)(q^2-4q+2) & (q-3)/(q^2-4q+2)\\
+5 & -(q^2-5q+5)(q^2-3q+1) & (q-2)/(q^2-3q+1)
+\end{array}
+\]
+In every row \(c_m/q\) is a nonconstant integral polynomial
+with leading coefficient \(\pm1\). At a reduced nonintegral
+rational argument its reduced denominator is \(t^{m-1}\).
+Consequently \(c_m\ne0\), and whenever \(M_m\in\Z\),
+\eqref{ar:smilga-factor} gives the required \(L(c_m)\).
+
+For (ii) take \(m=2\). For (iii) take \(m=5\) and use
+\[
+ F_{k+2}^2-3F_{k+2}F_k+F_k^2=(-1)^k,
+\]
+which follows from the recurrence since shifting \(k\) by one
+negates the left side. Thus \(q^2-3q+1=(-1)^k/F_k^2\) and
+\(M_5\) is integral. For (iv) take \(m=4\). We have
+\[
+ q=2+H_k/P_k,\qquad
+ q^2-4q+2=(H_k^2-2P_k^2)/P_k^2=(-1)^k/P_k^2,
+\]
+so \(M_4\) is integral as well.
+
+\smallskip
+\noindent\emph{Twice the reciprocal.}
+Write \(h=H_k,\ p=P_k,\ t=h+2p,\ \epsilon=h^2-2p^2=(-1)^k\).
+Here \(h,p>0\), \(h\) is odd, and \(\gcd(2p,t)=1\).
+For \(q=2p/t\) we obtain
+\[
+ q^2-4q+2=\frac{2\epsilon}{t^2},\quad
+ 2M_4=\frac{t(2p-3t)}{\epsilon}\in\Z,\quad
+ c_4=-\frac{8\epsilon p(h+p)}{t^4}.
+\]
+By \eqref{ar:smilga-factor}, \(U(2M_4)W_4\) is
+\(U(M_4)L(c_4)U(-M_4)\). Thus \(U(-M_4)\Gamma_qU(M_4)\)
+contains \(\Gamma_{c_4}\). Moreover
+\[
+ t^4-1=(t^2-\epsilon)(t^2+\epsilon)
+       =4p(2h+3p)(h+p)^2.
+\]
+The product \((2h+3p)(h+p)\) is even, so \(8p(h+p)\mid t^4-1\).
+Put \(v=t^4\). Both \(v-1\) and \(v^{-1}-1\) are integral
+multiples of \(c_4\). Therefore
+\[
+  D(1/v)=L(v-1)U(1)L(v^{-1}-1)U(-v)\in\Gamma_{c_4}.
+\]
+Conjugating \(U(1)\) by this diagonal gives \(U(1/v^2)\).
+Undoing the translation does not change it, proving (v).
+\end{proof}

@@ -1,0 +1,161 @@
+\subsection{Two small quadratic witnesses}\label{de:small}
+
+The preceding classification uses no finite search. Here are two
+smaller witnesses for its first four nonopen thresholds. They also
+illustrate the decision procedure in Proposition~\ref{de:decision}.
+
+\begin{theorem}\label{de:quadratic}
+Let \(q_*=(27+\sqrt{409})/20\). Then
+\[
+             m(q_*)=5,\qquad 14\le r(q_*)\le24,
+                    \qquad q_*\in R_5'\setminus R_5 .
+\]
+Thus the sets \(V_n\) and \(U_n\) in \cite[Section 4, question (2)]{yaari}
+are both nonopen at \(n=13\) and \(n=14\), with witness \(\lambda=q_*/2\).
+\end{theorem}
+
+\begin{proof}
+Write \(w=(5,-1,1,-1,2)\). Then
+\[
+ H=A_z^5 B^{-1} A_z B^{-1} A_z^2,\qquad
+ H_{21}=z(10z^2-27z+8).
+\]
+At \(q_*\) it has the form
+\[
+ H=\begin{pmatrix}a&b\\0&a^{-1}\end{pmatrix},\qquad
+             a=(2q_*-3)/5,\quad b=q_*-2 .
+\]
+The diagonal entries are different, so \eqref{de:pole} supplies
+distinct real parameters approaching \(q_*\) with twelve-syllable
+relations. The upper bound at \(q_*\) follows from
+Proposition~\ref{co:short}. By Proposition~\ref{tr:degree}, the only
+possible cyclically combined lengths below fourteen are ten and twelve.
+
+Here is the finite check excluding them. We specify the enumeration
+and its small output so it can be reproduced independently. Its
+implementation is \texttt{scripts/depth.py}. Put
+\(v=1/q_*=(27-\sqrt{409})/16\). Use the bounds
+\[
+ (M_0,\ldots,M_5)=(0,1/2,3/4,17/10,51/10,69)
+\]
+for nonsingular endpoints. The first three positive bounds follow
+successively from \(v<0.424\) and \(|x_i|\le v/(1-|x_{i-1}|)\)
+while \(|x_{i-1}|<1\), retaining \(0.424\) in the first step.
+
+We describe a backwards interval calculation. All endpoints in the
+script are rounded outwards to multiples of \(10^{-16}\), starting with
+\[
+        0.4235157239902072<v<0.4235157239902073.
+\]
+If \(n_i+x_{i-1}\) must lie in \([a,b]\), try all nonzero integers
+\(t\) from \(\lceil a-M_{i-1}\rceil\) to
+\(\lfloor b+M_{i-1}\rfloor\). With \(n_i=t\), intersect
+\([a-t,b-t]\) with \([-M_{i-1},M_{i-1}]\). Stop at \(i-1=0\)
+with the test that the interval contains zero. Otherwise, for the
+resulting constraint \(x_{i-1}\in J\) use \(v/J\) as the next
+interval for \(n_{i-1}+x_{i-2}\). Discard empty intervals.
+
+For \(j=4,5\) in order, start at \(i=j\) with
+\([-v/M_j,v/M_j]\). This includes all poles and all endpoints
+of modulus at least \(M_j\). No interval requiring division contains
+zero in these two calculations. The resulting lists are empty at
+\(j=4\) and precisely \(w,-w,w^*,-w^*\) at \(j=5\), all four singular.
+This proves the bounds and \(m(q_*)=5\).
+
+If the two strings in \eqref{de:middle} are singular, then \(j=5\).
+By interchanging generator types, rotating, reversing the word and
+negating all exponents as needed, write the relation as
+\(H B^N H' B^M=I\), with \(H\) as above. These operations preserve
+relations, since simultaneous negation is conjugation by \(S\) and
+reversal is inversion followed by simultaneous negation.
+The second five-syllable block is one of the same four possibilities.
+The diagonal equation forces
+\(H'=\left(\begin{smallmatrix}a^{-1}&\pm b\\0&a\end{smallmatrix}\right)\).
+Thus
+\[
+                         a^2N+(1\pm1)ab+M=0.
+\]
+The minus sign is impossible as \(a^2\notin\Q\) and \(N\ne0\).
+The plus sign gives \((N,M)=(-40/3,4/3)\) by comparing coefficients
+of \(1,q_*\).
+
+In the remaining case take \(N>0\) of maximum modulus, changing
+all signs if necessary. By reversal we may place the smaller of the
+two real endpoints on the left, so \eqref{de:balance} gives
+\[
+  1\le N\le 2M_j,\qquad x(L)\in[-M_j,-N/2],\qquad x(R)=-N-x(L).
+\]
+Apply the same backwards enumeration, first to \(L\), then to \(R\)
+using the forward interval for \(x(L)\). Now cap every digit by \(N\)
+in modulus. At a step with \(x_i\) in an interval meeting zero and
+\(i\ge1\), split the interval using
+\(|x_i|\ge v/(N+M_{i-1})\). The counts are
+\[
+\begin{array}{c|rrr}
+ j & (N,L) & (N,L,R) & D_{2j}=1\\ \hline
+ 4&21&2&1\\
+ 5&314&0&0
+\end{array}
+\]
+where the last column tests the prefix of \((L,N,R^*)\).
+Writing \(v_t=(t,-1,1,-1)\), the two triples are
+\((7,v_2,v_5)\) and \((10,v_2,v_2)\). Only the latter passes this
+prefix test. Its inner exponent \(e\) in Proposition~\ref{co:short}
+is \(8-5q_*/2\), which is irrational. Thus neither candidate closes.
+All tests after interval enumeration reduce exactly modulo
+\(10q_*^2-27q_*+8=0\).
+\end{proof}
+
+\begin{proposition}\label{de:smallfour}
+For \(q_0=(17+\sqrt{249})/20\),
+\(m(q_0)=4\) and \(q_0\in R_4'\setminus R_4\).
+\end{proposition}
+\begin{proof}
+Take \(q_0=(17+\sqrt{249})/20\) and \(w=(5,-1,1,-2)\).
+At \(q_0\), using the matrices in Theorem~\ref{de:closure}, we have
+\[
+  H=A_{q_0}^5 B^{-1} A_{q_0} B^{-2} J
+    =\begin{pmatrix}a&b\\0&d\end{pmatrix},\qquad
+  (a,b,d)=\bigl(q_0(2q_0-3),\,1-q_0,\,q_0(6-5q_0)\bigr).
+\]
+Indeed \(D_4(w;q_0)=1-17q_0+10q_0^2=0\).
+Since \(ad=-q_0<0\), the pole argument gives \(q_0\in R_4'\)
+already over the reals. By Proposition~\ref{tr:degree} the only
+possible cyclic length at most ten is ten.
+
+Repeat the backwards calculation of Theorem~\ref{de:quadratic} with
+\[
+  0.6101330809702499<v=1/q_0<0.6101330809702500,\quad
+  (M_0,\ldots,M_4)=(0,0.62,1.6,5.1,35).
+\]
+The first two positive bounds follow by substitution using \(v<0.611\).
+Starting at \(j=3,4\) with \([-v/M_j,v/M_j]\) leaves respectively
+no lists and the four singular lists \(w,-w,w^*,-w^*\).
+For the nonsingular case at \(j=4\), the \(273\) pairs \((N,L)\)
+give just the following triples and prefix values.
+\[
+\begin{array}{rccr}
+ N & L & R & D_8 \\ \hline
+10 &(1,-1,1,1)&(10,-1,1,-2)&(-5+3q_0)/4\\
+34 &(-1,-1,1,-1)&(-1,1,-10,1)&(18-11q_0)/5
+\end{array}
+\]
+Neither prefix value is one. The same script
+\texttt{scripts/depth.py} checks both quadratic examples.
+
+In the singular case arrange the first block as in the previous proof.
+The relation would give
+\[
+ H B^N H' B^M=q_0 I,\qquad H'=J W',
+\]
+where \(W'\) is the other four-syllable block starting at \(B\).
+This follows from \(J B^N J=q_0 A_{q_0}^N\).
+Since \(J W'=(J W' J^{-1})J\), the four possibilities for \(H'\)
+come from the same four singular strings. All have upper right entry
+\(b\), and the diagonal possibilities are \(\pm(a,d)\) and
+\(\pm(d,a)\). The diagonal equation forces \((-d,-a)\).
+The upper right equation now reads
+\(M/N=a^2/q_0=(13-6q_0)/25\), which is irrational.
+This proves \(q_0\in R_4'\setminus R_4\) and yields the stated
+failure of openness at \(\lambda=q_0/2\).
+\end{proof}

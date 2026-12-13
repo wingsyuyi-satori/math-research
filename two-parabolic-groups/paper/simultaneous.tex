@@ -1,0 +1,143 @@
+\section{One word for many parameters}\label{sim:sec}
+
+Write \(P_S(T)=\prod_{q\in S}(T-q)\) for a finite set \(S\) of
+nonzero rational numbers in \((-4,4)\). We work with the polynomial
+matrix \(M_w\) of Proposition~\ref{tr:degree}. A matrix congruence
+over \(\Q[T]\) means divisibility in every entry. Our commutator is
+\([x,y]=xyx^{-1}y^{-1}\).
+
+\begin{lemma}[Choosing endpoints]\label{sim:frame}
+Given a nonempty reduced word \(w\) and a signed letter \(s\),
+there is a two-letter word \(t\) beginning with \(s\) for which
+\(twt^{-1}\) is reduced as written. If two words are conjugated in
+this way using \(s=a,b\), their commutator is reduced as written
+and starts with \(a\) and ends with \(b^{-1}\).
+\end{lemma}
+\begin{proof}
+In \(t=sz\), exclude \(s^{-1}\), the inverse of the first letter
+of \(w\), and the last letter of \(w\) from the choices for \(z\).
+At most three letters have been excluded. In the commutator all
+three internal junctions have different generator types.
+\end{proof}
+
+\begin{theorem}[Simultaneous relations with multiplicities]\label{sim:joint}
+For each \(m\ge1\) there is a nonempty reduced word \(w\) with
+\[
+                        M_w\equiv I\pmod {P_S^m}.
+\]
+For the odd list of length \(2l+1\) extracted from this same word,
+all digits are nonzero, \(l\ge2\), and
+\begin{equation}\label{sim:pull}
+ \begin{aligned}
+     P_S(-X^2)^m&\mid K_{2l+1}(X),\\
+     P_S(-X^2)^m&\mid K_{2l}(X)-(-1)^l .
+ \end{aligned}
+\end{equation}
+Both divisibilities hold over \(\Q[X]\). At each of the two square
+roots of \(-q\), for every \(q\in S\), both polynomials on the right
+have order at least \(m\).
+\end{theorem}
+
+\begin{proof}
+A relation at \(q\) gives the entrywise factor \(T-q\).
+Conjugation preserves a matrix congruence to the identity.
+If \(X_0\equiv I\bmod f,\ Y_0\equiv I\bmod g\), then
+\[
+ [X_0,Y_0]-I =
+ \big((X_0-I)(Y_0-I)-(Y_0-I)(X_0-I)\big)X_0^{-1}Y_0^{-1}
+ \equiv0\pmod {fg}.
+\]
+Use Lemma~\ref{sim:frame} at each binary combination of individual
+relations from Corollary~\ref{rel:rational}. Include a relation at \(1\)
+as an auxiliary leaf and use at least two leaves, duplicating one if
+needed. We get a word for the full product. Combining it with itself
+repeatedly raises the order to a power of two at least \(m\).
+The resulting word starts with \(a\) and ends with \(b^{-1}\).
+
+For a word with these endpoints the extracted list consists of all
+syllables after the first. The first row is unchanged when the initial
+lower power is removed. Applying \eqref{co:change} to this row gives
+the polynomial identities
+\[
+ \begin{aligned}
+ K_{2l+1}(X)&=(-1)^l X\,(M_w(-X^2))_{12},\\
+ K_{2l}(X)&=(-1)^l (M_w(-X^2))_{11}.
+ \end{aligned}
+\]
+This proves \eqref{sim:pull}. The auxiliary point \(1\) ensures the
+length claim even for the empty set. Neither polynomial on the right
+of \eqref{sim:pull} is identically zero, by its leading coefficient.
+\end{proof}
+
+\subsection{Optimal order of growth in the multiplicity}
+
+For fixed nonempty \(S\), let \(L_S(m)\) be the minimum ordinary
+length of a nonempty reduced word satisfying the matrix congruence
+in Theorem~\ref{sim:joint}. The preceding construction by repeated
+commutators would cost quadratic length in \(m\). A special property
+of a shear makes linear length possible.
+
+\begin{theorem}\label{sim:linear}
+For any initial relation \(u\) with \(M_u\equiv I\bmod P_S\) that is
+nonempty and reduced, and for every \(m\ge1\), we have
+\[
+                4m|S|+2\ \le\ L_S(m)\ <\ 8m(|u|+5).
+\]
+The upper bound can be attained as an inequality with a word that
+also supplies the two simultaneous polynomial congruences
+\eqref{sim:pull}. In particular \(L_S(m)=\Theta_S(m)\).
+\end{theorem}
+\begin{proof}
+The lower bound is Proposition~\ref{tr:degree}. A pure conjugate of a
+power cannot be a relation at a nonzero point. For the upper bound,
+conjugate \(u\) using Lemma~\ref{sim:frame} with first letter \(a\),
+obtaining \(v_0\). Set \(v_{j+1}=v_j b v_j^{-1}\).
+Each \(v_j\) begins with \(a\), ends with \(a^{-1}\), and is reduced
+as written. Let \(c_j\) be the lower left entry of \(M_{v_j}\).
+For any determinant-one matrix \(V\) with first column \((x,c)^t\),
+\begin{equation}\label{sim:square}
+ V B V^{-1}=\begin{pmatrix}1-xc&x^2\\-c^2&1+xc\end{pmatrix}.
+\end{equation}
+Thus \(c_{j+1}=-c_j^2\), so \(P_S^{2^j}\mid c_j\).
+Modulo this power the matrix of \(v_{j+1}\) is upper unipotent.
+It commutes with \(B\) in the quotient ring, hence
+\(w_j=[v_{j+1},b]\) satisfies the matrix congruence of order \(2^j\).
+It is reduced with the endpoints used in Theorem~\ref{sim:joint}.
+We have exactly
+\[
+      |v_j|+1=2^j(|u|+5),\qquad |w_j|=4\cdot2^j(|u|+5).
+\]
+Take \(m\le2^j<2m\). The same first-row argument proves
+\eqref{sim:pull} for \(w_j\).
+\end{proof}
+
+For different orders \(m_q\ge1\) at the points of \(S\), one may
+take \(m=\max_q m_q\). The lower bound becomes
+\(4\sum_{q\in S}m_q+2\). A balanced binary tree with \(D\) leaves,
+padding to a power of two smaller than \(2D\) when necessary,
+gives a word for the distinct points of length at most
+\(4D^2(L+6)\) if the individual lengths are at most \(L\).
+Indeed a merge of two words of length at most \(l\) costs at most
+\(4l+16\). A single leaf needs no merge.
+
+\subsection{A second operation on the integer list}
+
+There is a construction intrinsic to the continuants. For a list
+\(\mathbf n\) of odd length \(k\), let
+\[
+ F(\mathbf n)=(n_1,\ldots,n_k,1,-n_k,\ldots,-n_1),\qquad
+ R(X)=\prod_{j=1}^k\begin{pmatrix}n_jX&-1\\1&0\end{pmatrix}.
+\]
+The first row of \(R\) is \((K_k,-K_{k-1})\). The matrix for the
+reversed negative list is \((-1)^k R^t\). Multiplying and using
+\(\det R=1\) yields
+\[
+ K_{F(\mathbf n)}=-XK_k^2,\qquad
+ K_{\mathrm{prev},F(\mathbf n)}+1=X K_k R_{21}.
+\]
+Here the second polynomial uses all but the last digit.
+Every fold doubles the multiplicity of each nonzero root and doubles
+the length plus one. After \(j+1\) folds, the multiplicities for the
+two displayed vanishing conditions are at least \(2^{j+1}\) and \(2^j\)
+at every original root. The matrix construction above has the additional
+feature of controlling the entire word before extracting its list.

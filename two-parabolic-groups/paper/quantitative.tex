@@ -1,0 +1,1074 @@
+\section{Explicit bounds for the length of a relation}
+\label{qt:section}
+\begingroup
+\newcommand{\qtred}{\operatorname{red}}
+\newcommand{\qtceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\qtfloor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\qtnorm}[1]{\left\lVert #1\right\rVert_1}
+
+Throughout this section \(\log\) means \(\log_2\), and \(\ln\) is the natural
+logarithm. Write \(q=\pm s/t\) in lowest terms, with \(s,t\) positive
+integers and \(s<4t\). We use the generators
+\[
+  a\longmapsto A(q)=\begin{pmatrix}1&0\\q&1\end{pmatrix},
+  \qquad b\longmapsto B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Interchanging the coordinates makes the first generator upper triangular
+and the second lower triangular. Denote the matrix of a word \(w\) by
+\([w]\). We count letters in the alphabet \(a^{\pm1},b^{\pm1}\) after free
+reduction and write \(|w|\) for this length. A syllable is a maximal
+nonzero power of one generator in the reduced word. Write \(\sigma(w)\)
+for the number of syllables. Let \(L(s,t)\) and \(S(s,t)\) be the minima
+of these two quantities over nonempty reduced words with value \(I_2\),
+with the convention that the minimum of the empty set is \(+\infty\).
+Replacing \(a\) by \(a^{-1}\) handles the sign of \(q\) and preserves
+both lengths. We take \(q=s/t\) in the counting argument.
+
+\subsection{The dependence on the prime factors of the denominator}
+
+For each prime power \(p^e\parallel t\), put
+\[
+ \delta_p=1-p^{-1},\qquad A_{p,e}=(e+1)\delta_p,\qquad
+ \lambda_{p,e}=\frac{A_{p,e}+\sqrt{A_{p,e}^2+4/p}}{2}.
+\]
+Set
+\[
+ \Delta(t)=\prod_{p^e\parallel t}\lambda_{p,e},\qquad
+ \tau_0(t)=\prod_{p^e\parallel t}(e+1),\qquad X=\frac{\sqrt{s}}{\Delta(t)}.
+\]
+Empty products are one.
+
+\begin{theorem}[Uniform estimates]\label{qt:uniform}
+For every fixed rational \(y\) with \(1/2\le y<1\), put
+\[
+ c(y)=\frac{\log(1/(1-y))+\ln 2}{2y}.
+\]
+Uniformly in the reduced numerators \(1\le s<4t\), as \(t\to\infty\),
+\begin{align}
+  \log L(s,t)&\le \bigl(c(y)+o(1)\bigr)X+O_y(\log(2t)),\label{qt:length}\\
+  \log S(s,t)&\le \bigl((\ln 2)/2+o(1)\bigr)X+O(\log(2t)).\label{qt:syllables}
+\end{align}
+In particular, taking \(y=4/7\) gives
+\[
+ c_*=\frac78\left(\log\frac73+\ln 2\right)
+     =1.67609715\ldots,\qquad
+ L(s,t)\le 2^{(c_*+o(1))\sqrt t}.
+\]
+Also \(S(s,t)\le 2^{((\ln 2)/2+o(1))\sqrt t}\).
+The two asymptotic bounds may use different relations.
+\end{theorem}
+
+The proof gives finite cutoffs for both lengths of a single word in
+Theorem~\ref{qt:finite}. For instance, \eqref{qt:length} gives a uniform
+polynomial bound on the letter length whenever
+\(s\le\Delta(t)^2(\log(2t))^2\). For a fixed prime \(p\) and \(t=p^e\),
+it gives \(\log L(s,t)=O_p(\sqrt{s}/\log t+\log t)\).
+
+The counting argument will track the logarithm of the size of a set of
+small matrices and the exponent needed to clear their denominators.
+A first family of suffixes buys many new words for a small increase in
+the latter exponent. A second family increases the count without
+increasing the denominator of the suffix matrix. Its members can have
+nonintegral intermediate products. We first count the returns to
+integer matrices that make this second family possible.
+
+\subsection{An exact local return count}
+
+Fix an integer \(M\ge2\). Choose \(j_1,i_1,\ldots,j_M,i_M\) independently
+and uniformly modulo \(t^M\), and form
+\[
+ U=B^{j_1}A(q)^{i_1}\cdots B^{j_M}A(q)^{i_M}.
+\]
+Let \(P_M(t)\) be the probability that \(U\) is integral, and put
+\(D_M(t)=t^M P_M(t)\). The identity
+\begin{equation}\label{qt:F}
+ F(x)=\begin{pmatrix}x&t\\1&0\end{pmatrix},\qquad
+ F(j)F(si)=tB^j A(q)^i
+\end{equation}
+shows that the event is well defined on the stated residues. It means
+that every entry of the product of the \(2M\) matrices \(F\) vanishes
+modulo \(t^M\). Since \(s\) is a unit modulo \(t^M\), all the variables
+\(x=j\) and \(x=si\) are independent and uniform there. In particular
+the probability depends only on \(t\) and \(M\).
+
+For the next lemma fix \(p^e\parallel t\) and abbreviate \(f=\delta_p\).
+Start with \(W_0(0)=1\) and all other entries zero. In order of
+increasing \(j\), add the following contributions from each state
+\((j,h)\), omitting destinations with first coordinate larger than \(2M\).
+\begin{equation}\label{qt:transition}
+\begin{aligned}
+ W_j(h)\begin{cases}1&r=h,\\ f&r<h\end{cases}
+ &\ \longrightarrow\ W_{j+1}(h+e-2r),
+ &&0\le r\le\min(e,h),\\
+ W_j(h)/p&\ \longrightarrow\ W_{j+2}(h),
+ &&h>e.
+\end{aligned}
+\end{equation}
+We write \(W^{(p,e)}\) when several primes are involved.
+
+\begin{lemma}\label{qt:local}
+The recursion gives
+\begin{equation}\label{qt:gain}
+ D_M(t)=\prod_{p^e\parallel t} W^{(p,e)}_{2M}(0)\ge1 .
+\end{equation}
+For each prescribed path contributing to a local return, the allowed
+next values of \(x\), conditional on any compatible actual prefix,
+form a union of residue classes modulo \(p^{e+1}\). Its proportion
+depends only on the prescribed transition. For a transition of length
+two the entire restriction is imposed at the first position.
+\end{lemma}
+
+\begin{proof}
+Use \(v_p\) for the \(p\)-adic valuation. A column is primitive at \(p\)
+if at least one entry is a unit at \(p\). Starting at the identity,
+multiply on the right by the successive \(F(x)\). After each step divide
+by the largest common power of \(p\) in the entries. Write \(G=[c,d]\)
+for the resulting matrix with columns \(c,d\), and put
+\(h=v_p(\det G)\). The height \(h\) is nonnegative. A step dividing
+by \(p^r\) changes it by \(e-2r\). Thus at time \(2M\) height zero
+means that the total exponent removed is \(Me\). This is equivalent
+to local integrality of \(U\) by \eqref{qt:F}, since a larger total
+exponent would force negative height.
+
+At an instant when \(c\) is primitive, let \(m\) be the lesser of the
+valuations of the two components of \(xc+d\). We have
+\[
+ GF(x)=[xc+d,tc],\qquad \det[c,xc+d]=\det G.
+\]
+In particular \(m\le h\). For \(0\le r\le h\), the condition \(m\ge r\)
+is a single residue class of \(x\) modulo \(p^r\). A unit component of
+\(c\) determines this class, and the other congruence follows from
+\(p^r\mid\det G\).
+
+If \(m=r\le\min(e,h)\), we divide by \(p^r\) and retain a primitive
+first column. The conditional probability is \(p^{-r}\) for \(r=h\)
+and \(p^{-r}f\) for \(r<h\). For the remaining event \(m>e\) one
+necessarily has \(h>e\), and the conditional probability is \(p^{-e-1}\).
+Division by \(p^e\) now gives a first column divisible by \(p\) and a
+primitive second column. The next multiplication restores a primitive
+first column for every value of the next variable and involves no
+division. These two positions together return to height \(h\).
+If only one position remains, the first of these two steps ends at
+height \(h-e>0\) and cannot give a return.
+
+The transitions exhaust disjoint events. Each uses only the new
+variable modulo \(p^{e+1}\) once the current matrix is known, and
+\(eM\ge e+1\). Factoring \(p^{-r}\) from each probability, with \(r\)
+the total exponent removed in that transition, leaves exactly the
+weights in \eqref{qt:transition}. Every successful path removes \(Me\)
+powers of \(p\), so the local probability is \(p^{-Me}W_{2M}(0)\).
+The Chinese remainder theorem gives \eqref{qt:gain}. Repeating the
+two steps \(0\to e\to0\) gives weight one for every prime.
+\end{proof}
+
+For example, \(W_4(0)=1+ef^2\). The second step from height \(e\)
+uses one of \(r=0,\ldots,e\), after which the next two steps must
+return via height \(e\). The choice \(r=e\) has total weight \(1\),
+and each of the other \(e\) choices has weight \(f^2\).
+
+\begin{lemma}[Growth of the local count]\label{qt:growth}
+Let \(\lambda=\lambda_{p,e}\). Then \(W_{2M}(0)\le\lambda^{2M}\).
+For \(M\ge3\), put \(n=2M-4\). We also have
+\begin{equation}\label{qt:lowergain}
+ W_{2M}(0)\ge \frac{f^2\lambda^n}{2n(ne+1)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Evaluation of \(x^2-(e+1)fx-1/p\) at \(1,(e+1)f,e+1\) gives
+\[
+ 1<\lambda,\qquad (e+1)f<\lambda<e+1 .
+\]
+For the upper bound put \(\psi(0)=1/\lambda\) and \(\psi(h)=1\)
+for \(h\ge1\). Multiply every transition weight from \(h\) to
+\(h'\) of length \(a\) by \(\lambda^{-a}\psi(h')\). The sum of
+the resulting weights is at most \(\psi(h)\). At \(h=0\) the sum is
+\(1/\lambda\). For \(1\le h<e\) it is at most
+\((hf+1)/\lambda\le(e+1)f/\lambda\), since \(2f\ge1\).
+At \(h=e\) it is \((ef+1/\lambda)/\lambda\le1\), because
+\(\lambda-ef-1/\lambda=f(1-1/\lambda)\). For \(h>e\) it equals
+\((e+1)f/\lambda+1/(p\lambda^2)=1\). Iterate on the finite tree
+of paths and retain only leaves of length \(2M\) ending at zero.
+The factors \(\psi(0)\) at the root and leaves cancel.
+
+For the lower bound, use \(r=0\) twice at the start and \(r=e\)
+twice at the end. These four steps have combined weight \(f^2\).
+The middle part starts and ends at \(2e\) and we require it to stay
+at least \(2e\) high at the endpoints of its transitions. In this
+region all increments \(e-2r\), \(0\le r\le e\), are available
+with length one and weight \(f\), as is the zero increment of length
+two and weight \(1/p\).
+
+First allow all sequences of these increments with total length \(n\).
+Their total weight \(a_n\) satisfies
+\[
+ a_0=1,\qquad a_1=(e+1)f,\qquad
+ a_n=(e+1)f a_{n-1}+p^{-1}a_{n-2}.
+\]
+Since \(\lambda\le2(e+1)f\), induction gives \(a_n\ge\lambda^n/2\).
+Fix the locations of the length-two transitions. The number \(m\) of
+remaining transitions is even. Zero total increment requires the sum
+of their \(r\)'s to equal \(me/2\). The coefficients of
+\((1+z+\cdots+z^e)^m\) are symmetric and nondecreasing up to the
+center. Indeed, convolving once more with \(1+z+\cdots+z^e\) takes
+consecutive sums of \(e+1\) coefficients. Moving the window toward
+the center adds a coefficient at least as large as the one it drops,
+with coefficients outside the support taken to be zero.
+The central coefficient is therefore at least \((e+1)^m/(me+1)\).
+This gives weight at least \(a_n/(ne+1)\) for zero total increment.
+
+Rotate each such sequence after a minimum of its partial sums, keeping
+each length-two transition intact. All resulting partial sums are
+nonnegative. Rotation preserves weight and each output has at most
+\(n\) preimages. Appending the four fixed steps proves
+\eqref{qt:lowergain}.
+\end{proof}
+
+\subsection{Finite parameters and search bounds}
+
+Fix \(M\ge2\) and a rational \(1/2\le y<1\). All definitions below
+apply also when \(t=1\). Define the positive integer
+\[
+ b_*=\min\{b\ge1:\ b\text{ is an integer and }b^{2M}D_M(t)\ge s^M\}.
+\]
+Write
+\begin{align*}
+ u&=\qtceil{\log(t+1)},\qquad v=\qtceil{\log s},\qquad
+ h=\qtceil{80\sqrt{\frac{t}{4t-s}}},\\
+ g&=\max\left\{\qtceil{u/2},\ u-2\qtceil{\log((1+v)\tau_0(t))}\right\},\\
+ R_0&=4\max\left\{\qtceil{(s^2/t)^{1/4}},\ \qtceil{b_* /(1+v)}\right\},
+ \qquad V_0=2R_0+u,\qquad E=8V_0,\\
+ z&=\qtceil{\frac{b_*+4u+6}{y}},\qquad
+ R=\max\left\{R_0,\ \qtceil{\frac z2\log\frac{1}{1-y}}\right\},
+ \qquad \beta=\frac2z,\\
+ C&=M(2R+2),\qquad V=C+u,\qquad B_0=(t+1)2^R,\\
+ r&=2^{23}V^2,\qquad n_0=4hr,\qquad \eta=M+1 .
+\end{align*}
+The two phases will have \(I\) and \(J\) rounds, respectively. Put
+\begin{align*}
+ \alpha&=\frac{z}{z-2},\qquad \tau=\frac{2u+1}{g}+\frac1u,\\
+ I&=\min\{i\ge0:\ (1+g/E)^i\ge128u^2(h+1)\},\\
+ J&=\min\{j\ge0:\ \alpha^j\ge\tau\},\qquad N=I+J ,
+\end{align*}
+where the minima are over integers. For \(0\le i\le N\) let
+\begin{equation}\label{qt:cutoffs}
+\begin{aligned}
+ \chi_i&=3^{\min(i,I)}2^{\max(i-I,0)},\\
+ d_i&=\chi_i\bigl(n_0+4iu(n_0+2\eta)B_0\bigr),\\
+ f_i&=\chi_i\bigl(n_0+8iu(n_0+2\eta)\bigr).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Finite bounds]\label{qt:finite}
+There is a nonempty freely reduced word \(w\) such that
+\begin{equation}\label{qt:certificate}
+ [w]=I_2,\qquad |w|\le2d_N,\qquad \sigma(w)\le2f_N.
+\end{equation}
+\end{theorem}
+
+All the cutoffs can be computed by rational or integer arithmetic.
+In particular \(R\) is the least integer at least \(R_0\) satisfying
+\(4^R\ge(1-y)^{-z}\), and the two round counts use comparisons of
+rational powers. In \eqref{qt:transition} the weights at time \(j\)
+can be scaled by \(p^j\), giving integer multipliers \(p\) or \(p-1\)
+for a one-position transition and \(p\) for a two-position transition.
+States with height greater than \(e(2M-j)\) cannot return by time \(2M\).
+
+\begin{remark}[Examples]\label{qt:examples}
+For \(s=399999999\), \(t=100000000=2^8 5^8\), \(M=64\), and
+\(y=4/7\), the recursion and the preceding integer comparisons give
+\[
+ \begin{aligned}
+ (u,v,b_*,g,R_0,z,R)&=(27,29,710,14,800,1442,882),\\
+ (V,h,I,J)&=(113051,800000,23289,993),\\
+ \bigl(\qtceil{\log(2d_N)},\qtceil{\log(2f_N)}\bigr)&=(38915,38007).
+ \end{aligned}
+\]
+For \(s=997,\ t=10^9\) with the same \(M,y\), the last pair is
+\((907,741)\). These bound the binary logarithms of the letter and
+syllable counts of a witness.
+Neither example computes the shortest relation.
+\end{remark}
+
+\subsection{Denominators, real boxes and the starting family}
+
+For a real two-by-two matrix set
+\[
+ H(X)=2\max_{i,j}|X_{ij}|,\qquad \qtnorm{X}=\max_j\sum_i|X_{ij}|.
+\]
+Then \(H(XY)\le H(X)\qtnorm{Y}\) and \(\qtnorm{XY}\le
+\qtnorm{X}\qtnorm{Y}\).
+
+We use a cost \(\nu\) on the free group. In a factorization of a word,
+charge one for a nonzero power \(a^i\) if \(t\nmid i\), and zero if
+\(t\mid i\). Every power \(b^j\) costs zero. In addition, any nonempty
+reduced word of at most \(2M\) syllables with integral matrix can be
+used as a single factor of cost zero. Allow cancellations between
+factors. Define \(\nu(w)\) to be the minimum total cost of a
+factorization of \(w\), with the empty factorization allowed for the
+identity. A factorization into syllables always exists and the costs
+are nonnegative integers.
+
+\begin{lemma}\label{qt:cost}
+The cost is subadditive, invariant under inversion and at most \(|w|\).
+The matrix \(t^{\nu(w)}[w]\) is integral. For every cut \(w=xy\)
+of a reduced word at a letter boundary,
+\begin{equation}\label{qt:cut}
+ \nu(x)+\nu(y)\le\nu(w)+\eta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first assertions follow by concatenating and inverting
+factorizations, using \(A(q)^i=A(iq)\) and integrality of the inverse
+of an integral determinant-one matrix. To prove \eqref{qt:cut},
+expand an optimal factorization letter by letter as a walk in the
+Cayley tree. The walk must visit \(x\), which lies on the geodesic
+from the identity to \(w\). Cut at one such visit. At most one
+factor is split. A single power splits into at most two powers. A
+factor of at most \(2M\) syllables has at most \(M\) syllables of type
+\(a\), and after the cut the two pieces together have at most \(M+1\).
+Refactor the pieces into single powers to obtain the assertion.
+\end{proof}
+
+Both the letter length and the syllable count are subadditive under
+free multiplication. In the latter case, whole syllables can cancel
+at the join, after which at most one pair of syllables merges.
+
+\begin{lemma}[Real boxes]\label{qt:boxes}
+For an integer \(w\ge1\), matrices of determinant one and height at
+most \(2^w\) can be divided into at most
+\[
+ Z(w)=w\,2^{2w+3}
+\]
+classes such that \(H(Y^{-1}X)\le10\) in each class. A second
+partition with the same bound on the number of classes gives
+\(H(XY^{-1})\le10\).
+\end{lemma}
+
+\begin{proof}
+Choose a largest entry in absolute value, say \(x=|X_{ij}|\), using a
+fixed tie rule. Since \(1\le2x^2\) and \(x\le2^{w-1}\), one can choose
+\(D=2^a\), \(0\le a\le w-1\), with \(x\le D\le2x\).
+Let \(i'\) denote the other row and put \(\theta_X=X_{i'j}/X_{ij}\).
+Record \(i,j,a\) and the interval containing \(\theta_X\) in a
+partition of \([-1,1]\) into \(2^{2w+1}\) equal intervals, assigning
+each endpoint to just one interval. This gives at most \(Z(w)\) labels.
+The determinant identity yields
+\(\left|X_{i'k}-\theta_X X_{ik}\right|\le 2/D\) for each column \(k\).
+A pair with the same label therefore satisfies
+\[
+ |Y_{il}X_{i'k}-Y_{i'l}X_{ik}|
+ \le 2+2+D^2 2^{-2w}\le5
+\]
+for all \(k,l\). Up to signs these are the entries of \(Y^{-1}X\).
+Applying this construction to transposes gives the second partition.
+\end{proof}
+
+\begin{lemma}[Starting family]\label{qt:start}
+There are at least \(2^{7r/16}\) distinct reduced words with height at
+most \(10\) and letter length, syllable count and cost all at most \(n_0\).
+\end{lemma}
+
+\begin{proof}
+Set \(\theta=\arccos(1-q/2)\in(0,\pi)\).
+Conjugation \(X\mapsto D^{-1}XD\) with \(D=\operatorname{diag}(1/\sqrt q,1)\)
+takes \(A(q)B^{-1}\) and \(B^{-1}A(q)\), respectively, to
+\[
+ P=\begin{pmatrix}1&-\sqrt q\\ \sqrt q&1-q\end{pmatrix},
+ \qquad Q=\begin{pmatrix}1-q&-\sqrt q\\ \sqrt q&1\end{pmatrix}.
+\]
+For each of \(X=P,Q\) the characteristic polynomial gives
+\[
+ \begin{aligned}
+ X^m&=\cos(m\theta)I_2+
+ \frac{\sin(m\theta)}{\sin\theta}(X-\cos\theta I_2),\\
+ \frac{\qtnorm{X-\cos\theta I_2}}{\sin\theta}
+ &=\frac{1+\sqrt q/2}{\sqrt{1-q/4}}\le\frac4{\sqrt{4-q}} .
+ \end{aligned}
+\]
+Place \(0,\theta,\ldots,h\theta\) modulo \(\pi\) into \(h\) equal
+intervals. Two in the same interval yield \(1\le m\le h\) with
+\(|\sin(m\theta)|\le\pi/h\). Both \(m\)-th powers then have column
+norm at most \(1+\pi/20<7/6<2^{1/4}\).
+
+Use \(r\) blocks, each either \((ab^{-1})^m\) or \((b^{-1}a)^m\).
+All \(2^r\) words are reduced
+and distinct, since the blocks have equal letter length and distinct
+initial letters. Returning to the original coordinates increases the
+largest absolute entry by a factor at most
+\(\max(1,\sqrt q,1/\sqrt q)\le2\sqrt t\). Thus every height is at most
+\(2^{w_0}\), where \(w_0=\qtceil{r/4+u/2+2}\).
+
+Take a largest class from Lemma~\ref{qt:boxes}, fix \(v_0\) in it,
+and replace each \(v\) in the class by \(\qtred(v_0^{-1}v)\).
+Left translation in the free group preserves distinctness. The new
+words have height at most \(10\) and length at most \(4hr=n_0\).
+Their logarithmic count is at least
+\[
+ r-\log Z(w_0)\ge r/2-u-9-\log r\ge7r/16 .
+\]
+Here \(V\ge9\) and \(r=2^{23}V^2\) imply \(r\ge2560\),
+\(u\le r/512\), \(\log r\le r/32\), and \(w_0\le r\).
+\end{proof}
+
+\subsection{Two families of suffixes}
+
+A pair of syllables in this construction has one power of \(a\)
+and one power of \(b\), both nonzero. Within a given family we use
+a single order for all pairs. We will always choose the order so
+that the first syllable of a suffix has different generator type
+from the last syllable of the original word. In particular no
+syllables merge at this boundary.
+
+\begin{lemma}[First phase]\label{qt:firstsuffix}
+For either order and any integer \(\ell\ge1\), there is a family
+\(\mathcal A_\ell\) of suffixes with exactly \(\ell\) pairs, each
+pair of length at most \(B_0\) and cost at most one. For some integer
+\(D\le2R_0\ell\) we have
+\begin{equation}\label{qt:firstgain}
+ \qtnorm{[v]}\le 2^{D+2\ell}\quad(v\in\mathcal A_\ell),\qquad
+ \log|\mathcal A_\ell|
+ \ge D+2\ell+g\ell-\log(2R_0\ell).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(m=\max(1,\lfloor t/s\rfloor)\). At levels \(A',B'\) between
+\(1\) and \(R_0\), use powers \(a^i,b^j\) with
+\[
+ m2^{A'-1}\le |i|<m2^{A'},\qquad
+ 2^{B'-1}\le |j|<2^{B'} .
+\]
+Both signs are available, giving \(m2^{A'+B'}\) pairs. We have
+\(m\le t\) and \(R_0\le R\), which gives the length bound.
+For \(q\le1\) we have \(qm\le1\), and for \(q>1\) we have \(m=1\)
+and \(q<4\). Hence \(1+q|i|\le4\cdot 2^{A'}\) and
+\(1+|j|\le2^{B'}\). Their product bounds the column norm of the pair.
+
+Choose a most frequent sum \(D\) of the \(2\ell\) levels. At least
+\(R_0^{2\ell}/(2R_0\ell)\) level sequences attain this sum.
+The exponents uniquely determine the levels, and all pairs are read
+uniquely from the syllables. The logarithmic count is therefore at
+least \(D+\ell\log(mR_0^2)-\log(2R_0\ell)\).
+By Lemmas~\ref{qt:local} and~\ref{qt:growth},
+\[
+ D_M(t)^{1/(2M)}\le\Delta(t)\le\tau_0(t),\qquad
+ b_*\ge\sqrt{s}/\tau_0(t).
+\]
+The two choices in the maximum defining \(R_0\), together with
+\(m\ge t/(2s)\), now give
+\[
+ mR_0^2\ge
+ \max\left\{8\sqrt t,\ \frac{8t}{((1+v)\tau_0(t))^2}\right\}.
+\]
+As \(u=1+\lfloor\log t\rfloor\), the first bound gives
+\(\log(mR_0^2)-2\ge1+\tfrac12\log t\ge\lceil u/2\rceil\).
+The second gives the other term defining \(g\). This proves
+\eqref{qt:firstgain}.
+\end{proof}
+
+For the second phase we use blocks of \(M\) pairs whose entire
+matrix is integral. To bound their weights uniformly in the residue
+classes, put \(T_0=t^2\). At a position of type \(a\) take
+\(\rho=q\), and at one of type \(b\) take \(\rho=1\). Use
+\begin{equation}\label{qt:range}
+ m_\rho=\lceil1/\rho\rceil,\qquad
+ m_\rho\le |i|\le m_\rho 2^R-1,\qquad c_\rho(i)=1+\rho|i|.
+\end{equation}
+The weight parameter \(c(v)\) of a block is the product of the
+\(2M\) factors \(c_\rho(i)\). It bounds \(\qtnorm{[v]}\).
+Each pair has length at most \(B_0\) since \(m_q\le t\).
+Also \(2\le c_\rho(i)\), \(c_1(i)\le2^R\) and \(c_q(i)\le4\cdot2^R\).
+The last inequality follows from \(m_q=1\) for \(q\ge1\), and from
+\(qm_q<1+q\) for \(q<1\). Thus
+\begin{equation}\label{qt:blockcost}
+ 4^M\le c(v)\le 2^C .
+\end{equation}
+
+\begin{lemma}[Weight of integral blocks]\label{qt:blockmass}
+For either order, let \(\mathcal B\) consist of all the blocks from
+\eqref{qt:range} whose matrices are integral. Then
+\begin{equation}\label{qt:mass}
+ \sum_{v\in\mathcal B}c(v)^{-1-\beta}\ge1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take the order used in \eqref{qt:F}. Each residue class \(d\)
+modulo \(T_0\) satisfies
+\begin{equation}\label{qt:residue}
+ \sum_{\substack{m_\rho\le |i|<m_\rho2^R\\i\equiv d\bmod T_0}}
+ c_\rho(i)^{-1-\beta}
+ \ \ge\ \frac{Q}{\rho T_0},\qquad
+ Q=z\bigl((2+4T_0)^{-\beta}-2^{-\beta R}\bigr).
+\end{equation}
+Indeed, for each sign the first admissible absolute value is at most
+\(m_\rho+T_0-1\). Its corresponding \(c_\rho\) is at most \(2+4T_0\)
+since \(\rho(m_\rho-1)<1\). The next point after the final admissible
+absolute value has \(c_\rho\) at least \(1+\rho m_\rho 2^R\ge2^R\).
+The range is nonempty for each class and sign, as
+\(R\ge z/2\ge2u+3\) implies \(2^R\ge2+4T_0\).
+The spacing in \(c_\rho\) is \(\rho T_0\). Comparing each sum with
+the integral of \(x^{-1-\beta}\) from \(2+4T_0\) to \(2^R\) gives
+\eqref{qt:residue}, using \(2/\beta=z\).
+
+Fix one successful path for each prime \(p\mid t\) in
+Lemma~\ref{qt:local}. Given any compatible prefix of actual integer
+exponents, the allowed next exponents at \(p\) form a proportion
+\(\pi_{p,j}\) of classes modulo \(p^{e+1}\) at position \(j\).
+Multiplication by \(s\) at the \(a\)-positions preserves this
+proportion. For the second position of a length-two transition the
+proportion is one. The classes can vary with the prefix, but the
+proportion depends only on the prescribed path. As each
+\(p^{e+1}\) divides \(T_0\), the Chinese remainder theorem gives
+exactly \(T_0\prod_{p\mid t}\pi_{p,j}\) allowed classes modulo \(T_0\).
+By \eqref{qt:residue}, after every compatible prefix the sum of
+the next weights is at least \((Q/\rho_j)\prod_{p\mid t}\pi_{p,j}\).
+
+Inducting backwards from the last position multiplies these bounds.
+Different tuples of local paths are disjoint, so summing over the
+tuples and applying \eqref{qt:gain} gives
+\[
+ \sum_{v\in\mathcal B}c(v)^{-1-\beta}
+ \ge P_M(t)(Q^2/q)^M=D_M(t)(Q^2/s)^M .
+\]
+For \(t=1\) the same formula follows directly from
+\eqref{qt:residue}. Finally \(e^{-x}\ge1-x\) for \(x\ge0\) gives
+\[
+ Q\ge z(1-2^{-2R/z})-2\ln(2+4t^2)
+    \ge zy-2\ln(2+4t^2)\ge b_* ,
+\]
+since \(\ln(2+4t^2)\le\ln6+2\ln t\le3+2u\).
+The defining inequality for \(b_*\) proves \eqref{qt:mass}.
+
+For the other order reverse each word. With \(P\) the matrix
+exchanging the two coordinates, \(X\mapsto PX^TP\) reverses products
+and fixes both generators. This preserves integrality, and the
+product of the factors \(c_\rho(i)\) is unchanged.
+\end{proof}
+
+\begin{lemma}[Second phase]\label{qt:secondsuffix}
+For either order and every integer \(W\ge1\) there is a family
+\(\mathcal D_W\) of cost-zero suffixes with integral matrices such that
+\begin{equation}\label{qt:secondgain}
+ \log|\mathcal D_W|\ge(1+\beta)W,\qquad
+ \qtnorm{[v]}\le2^{W+C}\quad(v\in\mathcal D_W).
+\end{equation}
+Each suffix has fewer than \(W/2+M\) pairs and can be recovered from
+the right end of a longer word whenever no syllables merge at the join.
+\end{lemma}
+
+\begin{proof}
+Starting at the right end, prepend blocks from \(\mathcal B\) until
+the product of their parameters \(c\) first reaches \(2^W\).
+By \eqref{qt:blockcost} the tree is finite and each leaf product is
+less than \(2^{W+C}\). Before the final block there are fewer than
+\(W/2\) pairs because each pair contributes at least four.
+Every block is an allowed zero-cost factor. Each leaf is read uniquely
+in groups of \(2M\) syllables from the right, stopping at the first
+crossing of the threshold. The inverse word can be decoded from the
+left in the same way. Assign weight one at the root and multiply by
+\(c(v)^{-1-\beta}\) on adding \(v\). Lemma~\ref{qt:blockmass} gives
+total leaf weight at least one. Each leaf has weight at most
+\(2^{-(1+\beta)W}\), proving the count. Submultiplicativity gives
+the norm bound.
+\end{proof}
+
+\subsection{Converting prefix multiplicity into another count}
+
+Suppose, for a contradiction, that \eqref{qt:certificate} has no
+nonempty reduced solution. For \(0\le i\le N\) and integers \(n\ge0\)
+let \(\mathcal F_i(n)\) consist of all reduced words \(v\), including
+the empty word, satisfying
+\[
+ |v|\le d_i,\quad \sigma(v)\le f_i,\quad H([v])\le10,\quad \nu(v)\le n .
+\]
+Set \(k_i(n)=\log|\mathcal F_i(n)|\).
+The matrix map is injective on every such set. Otherwise the reduced
+quotient of two distinct words with the same value would give
+\eqref{qt:certificate}, by subadditivity and monotonicity of the
+cutoffs.
+
+\begin{lemma}[Two upper bounds]\label{qt:grid}
+For all \(i,n\) in these ranges,
+\begin{align}
+ k_i(n)&\le4u(n+4),\label{qt:rough}\\
+ k_i(n)&\le(2u+1)n+11+\log(1+u).\label{qt:sharp}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put \(T=t^n\). By Lemma~\ref{qt:cost}, scaling the matrices by \(T\)
+gives integral entries in \([-5T,5T]\). This gives
+\(k_i(n)\le4\log(10T+1)\), proving \eqref{qt:rough}.
+For \eqref{qt:sharp}, the determinant after scaling is \(T^2\).
+The first column is nonzero and can be written uniquely as
+\(c(x,y)^T\) with \(c\ge1\) an integer and \((x,y)\) a primitive
+integer vector. For \(l=\max(|x|,|y|)\) there are at most \(8l\)
+directions, and \(c\le5T/l\). Given this column, the difference of
+any two possible second columns is an integral multiple of \((x,y)^T\).
+Thus at most \(1+10T/l\) choices remain. The number of matrices is
+bounded by
+\[
+ \begin{aligned}
+ \sum_{l=1}^{5T}8l\,\frac{5T}{l}\left(1+\frac{10T}{l}\right)
+ &\le 200T^2+400T^2(1+\ln(5T))\\
+ &\le 2^{11}T^2(1+\log T).
+ \end{aligned}
+\]
+Taking logarithms and using
+\(\log(1+un)\le\log(1+u)+\log(1+n)\le\log(1+u)+n\)
+gives the result.
+\end{proof}
+
+\begin{lemma}[Branching]\label{qt:branch}
+Fix \(i<N\) and \(n\ge0\) satisfying \(n+2\eta\le\chi_i(n_0+2\eta)\).
+Put \(k=k_i(n)\) and \(E_i=4V+50+5\log d_i\).
+There are nonnegative integers \(n_1,n_2\) with
+\[
+ n_j+2\eta\le\chi_{i+1}(n_0+2\eta)\quad(j=1,2)
+\]
+such that, writing \(n'=(n_1+n_2)/2\) and
+\(k'=(k_{i+1}(n_1)+k_{i+1}(n_2))/2\), one has
+\begin{equation}\label{qt:branchbounds}
+ \begin{array}{lll}
+ i<I     & k'\ge(1+g/E)k-E_i, & n'\le n+\eta+k/E,\\
+ i\ge I  & k'\ge\alpha k-E_i, & n'\le n+\eta .
+ \end{array}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \(k=0\) take \(n_1=n_2=n\). Otherwise put \(d=d_i\) and partition
+the nonempty words by letter length and type of their last generator,
+ignoring its sign. Take a largest class \(\mathcal U\). Its words have
+the same length \(d'\) with \(1\le d'\le d\), and \(K=\log|\mathcal U|\)
+satisfies
+\begin{equation}\label{qt:class}
+ K\ge k-2-\log d,\qquad \log(K+1)\le 2+\log d .
+\end{equation}
+Indeed at least half the words are nonempty, there are at most \(2d\)
+classes, and \(\sum_{j=0}^d4^j\le2^{2d+1}\).
+
+In either phase we will use \(P_0\) different suffixes, each of cost
+at most \(b_0\) and with at most \(K\) pairs of syllables. Choose their
+order to avoid merging at the join with \(\mathcal U\).
+By \eqref{qt:rough},
+\[
+ K\le k\le4u(n+2\eta)\le4u\chi_i(n_0+2\eta).
+\]
+Each suffix has length at most \(KB_0\) and at most \(2K\) syllables.
+The reduced quotient of any two extended words then satisfies
+\[
+ \begin{aligned}
+ 2d_i+2KB_0&\le 2d_i+8u\chi_i(n_0+2\eta)B_0\le d_{i+1},\\
+ 2f_i+4K&\le 2f_i+16u\chi_i(n_0+2\eta)\le f_{i+1},
+ \end{aligned}
+\]
+by \eqref{qt:cutoffs} and \(\chi_{i+1}\ge2\chi_i\). The same cutoffs
+hold for quotients of the original words and of the suffixes alone.
+In particular the matrix map is injective on the family of suffixes,
+since a collision gives a short relation even without a height bound
+on the suffixes themselves.
+
+Choose the suffixes and \(w\) so that each extended word has height
+at most \(2^w\). Use the first partition of Lemma~\ref{qt:boxes}
+to label the extensions. Cauchy--Schwarz gives at least
+\(2^{2K}P_0^2/Z(w)\) ordered pairs of equally labelled extensions
+\(((u_1,v_1),(u_2,v_2))\) with \(u_j\in\mathcal U\) and \(v_j\)
+a suffix. We need to retain at least half this many with \(u_1\ne u_2\).
+
+\paragraph{The first \(I\) rounds.}
+Set \(\ell=\lfloor K/E\rfloor\) and \(b_0=\ell\).
+If \(\ell=0\), take \(n_1=n_2=n\). The inclusion
+\(\mathcal F_i(n)\subseteq\mathcal F_{i+1}(n)\) suffices since
+\(gk/E\le g+(2+\log d)/8\le E_i\) by \eqref{qt:class}.
+Otherwise \(K\ge E\ge72\). Use \(\mathcal A_\ell\) from
+Lemma~\ref{qt:firstsuffix} and put \(w=4+D+2\ell\).
+Since \(H([u_j])\le10\), \eqref{qt:firstgain} gives the required
+height bound and
+\begin{equation}\label{qt:choice1}
+ w\le4+2(R_0+1)\ell\le4+K/4,\qquad
+ \log P_0\ge w-4+g\ell-\log(2R_0\ell).
+\end{equation}
+In particular \(\log Z(w)+1\le12+K/2+\log K\le K\).
+The at most \(2^K P_0^2\) pairs with \(u_1=u_2\) therefore account
+for at most half the lower bound.
+
+\paragraph{The last \(J\) rounds.}
+Set \(b_0=0\) and take
+\begin{equation}\label{qt:choice2}
+ w=\qtfloor{\frac{K-\log(K+1)-2C-25}{1-\beta}},
+ \qquad W=w-C-4 .
+\end{equation}
+If \(W\le0\) then \(K\le\log(K+1)+3C+30\), whence
+\(k\le3C+34+2\log d\) by \eqref{qt:class}. Taking \(n_1=n_2=n\)
+works again, since \(\beta\le1/2\) gives \(\alpha-1\le1\).
+
+For \(W\ge1\) take \(\mathcal D_W\) from
+Lemma~\ref{qt:secondsuffix}. There are fewer than \(W/2+M\le K\)
+pairs of syllables per suffix, because \(w\le2K\) and \(C\ge2M\).
+The height of each extension is at most \(10\cdot 2^{W+C}\le2^w\).
+By \eqref{qt:secondgain} and \(\log w\le1+\log(K+1)\) we have
+\begin{align*}
+ \log Z(w)+15-\log P_0
+ &\le (1-\beta)w+19+\log(K+1)+(1+\beta)(C+4)\\
+ &\le K .
+\end{align*}
+When \(u_1=u_2\), an equal label implies that \([v_2^{-1}v_1]\)
+is an integral matrix of height at most \(10\). Its entries lie
+in \([-5,5]\), giving at most \(11^4<2^{14}\) choices. For fixed
+\(u_1,v_2\) each choice determines at most one \(v_1\), by injectivity
+on suffixes. Thus at most \(2^{14}2^K P_0\) pairs are discarded.
+Since \(Z(w)\le2^{K-15}P_0\), this is at most half the lower bound.
+
+\paragraph{Accounting for the lost prefix.}
+For each remaining pair write \(u_1=xy_1,\ u_2=xy_2\) with \(x\)
+the longest common prefix in letters. Group the pairs by \(|x|\)
+and \(a_0=\nu(x)\). As \(0\le a_0\le|x|<d'\le d\), there are at
+most \(d^2\) classes. A largest class has size at least
+\begin{equation}\label{qt:pairlower}
+ \frac{2^{2K}P_0^2}{2Z(w)d^2}.
+\end{equation}
+Within this class consider the quotient word
+\[
+ Y=v_2^{-1}y_2^{-1}y_1v_1 .
+\]
+Both \(y_j\) are nonempty, have the same letter length, and start
+with distinct letters. Thus no letters cancel in the middle, and the
+outer joins involve different generators. This is a reduced word of
+height at most \(10\) by the equal labels. From the two ends we can
+recover \(v_2^{-1}\) and \(v_1\), either by counting \(2\ell\) syllables
+or by the stopping rule in Lemma~\ref{qt:secondsuffix}. Splitting the
+remaining word into two equal letter lengths recovers \(y_2^{-1}\)
+and \(y_1\), even if syllables merged in the middle. By
+\eqref{qt:cut} the cost of \(Y\) is at most
+\(n_2=2(n+\eta-a_0)+2b_0\).
+
+For a fixed \(Y\) only \(x\) can vary. Partition its possibilities
+again, this time by the transpose labels of \([u_1]\) in
+Lemma~\ref{qt:boxes}, using at most \(Z(4)=2^{13}\) classes.
+Within each nonempty class take a reference prefix \(x_0\) and set
+\(u_0=x_0y_1\). The map
+\[
+ x\longmapsto X_x=\qtred(xx_0^{-1})=\qtred(u_1u_0^{-1})
+\]
+is injective by cancellation in the free group. The first expression
+gives cost at most \(n_1=2a_0\), and the second gives height at most
+\(10\) and the required length bounds. Thus prefix multiplicity is
+bounded by the size of a second family of small matrices.
+
+Indeed \eqref{qt:cut} gives \(0\le a_0\le n+\eta\), so that the
+two budgets are nonnegative and
+\[
+ n' = n+\eta+b_0,\qquad n_j+2\eta\le2(n+2\eta)+2b_0 .
+\]
+In the first phase \(2b_0\le 2k/E\le n+2\eta\) by
+\eqref{qt:rough} and \(E\ge8u\). In the second phase \(b_0=0\).
+This verifies the individual cutoffs, using respectively
+\(\chi_{i+1}/\chi_i=3\) and \(2\), and the bound on \(n'\).
+
+The number in \eqref{qt:pairlower} is at most
+\(2^{13}|\mathcal F_{i+1}(n_1)|\,|\mathcal F_{i+1}(n_2)|\), so
+\begin{equation}\label{qt:rawgain}
+ 2k'\ge 2K+2\log P_0-2w-17-\log w-2\log d .
+\end{equation}
+For the first phase \eqref{qt:choice1}, \(2R_0\ell\le K\), \(w\le K\)
+and \eqref{qt:class} give
+\begin{align*}
+ 2k'&\ge 2K+2g\ell-25-3\log(K+1)-2\log d\\
+    &\ge (2+2g/E)k-2g-37-8\log d .
+\end{align*}
+For the second phase put \(\gamma=2\beta/(1-\beta)\le2\).
+Then \eqref{qt:choice2} implies
+\[
+ 2\beta w\ge\gamma(K-\log(K+1)-2C-25)-2\beta .
+\]
+Using \eqref{qt:secondgain} in \eqref{qt:rawgain}, followed by this
+bound and \eqref{qt:class}, gives
+\begin{align*}
+ 2k'&\ge 2K+2\beta w-2(1+\beta)(C+4)-17-\log w-2\log d\\
+    &\ge (2+\gamma)K-7C-81-3\log(K+1)-2\log d\\
+    &\ge (2+\gamma)k-7C-95-9\log d .
+\end{align*}
+Here \(2+\gamma=2\alpha\), and both losses are at most \(2E_i\).
+This proves \eqref{qt:branchbounds}.
+\end{proof}
+
+\subsection{Averaging the two budgets and terminating the argument}
+
+\begin{proof}[Proof of Theorem~\ref{qt:finite}]
+Continue under the assumption that no word meets \eqref{qt:certificate}.
+Starting with \((0,n_0)\), apply Lemma~\ref{qt:branch} at each node
+until level \(N\). Retain nodes with multiplicity even when their
+budgets agree. Let \(\bar n_i\) and \(\bar k_i\) be the arithmetic
+means of \(n\) and \(k_i(n)\) over the nodes at level \(i\). The two
+inequalities at each phase in \eqref{qt:branchbounds} are affine, so
+they hold also for the corresponding level means.
+
+We first control the total loss. Since \(u/2\le g\le u\), we have
+\[
+ \ln(1+g/E)\ge \frac{g}{E+g}\ge \frac{u}{18V_0}.
+\]
+Also \(h+1\le82\sqrt t\), and hence
+\(\ln(128u^2(h+1))\le(14+5u/2)\ln2\le12u\).
+Using \(\tau\le7\), \(\ln\alpha\ge2/z\), and
+\(V\ge\max(V_0,z,\eta)\), we obtain
+\begin{equation}\label{qt:rounds}
+ I\le217V_0,\qquad J\le (z/2)\ln\tau+1\le2z,\qquad
+ N\le220V .
+\end{equation}
+In particular \(\eta N\le220V^2\le r\).
+Since \(n_0+2\eta\le4(h+1)r\) and \(V\ge9\), we get
+\begin{align*}
+ \log(n_0+2\eta)&\le32+u/2+2\log V,\\
+ \log\bigl(u(n_0+2\eta)B_0\bigr)&\le32+5u/2+R+2\log V\le8V,\\
+ \log d_i&\le2+3i+8V\le669V.
+\end{align*}
+The last inequality uses \(\chi_i\le2^{2i}\) and \(1+4i\le4\cdot2^i\).
+It follows that \(E_i\le3400V\), whence
+\begin{equation}\label{qt:loss}
+ \sum_{i=0}^{N-1}E_i\le748000V^2<r/8.
+\end{equation}
+
+By Lemma~\ref{qt:start}, \(\bar k_0\ge7r/16\).
+In the first phase \eqref{qt:branchbounds} and \eqref{qt:loss} imply
+\[
+ \bar k_I\ge(1+g/E)^I\left(\bar k_0-\sum_{i<I}E_i\right)
+ \ge (1+g/E)^I r/4\ge32u^2(h+1)r .
+\]
+The same recurrence gives
+\(g\bar k_i/E\le\bar k_{i+1}-\bar k_i+E_i\).
+Summing over the first phase and using \(\sum E_i<\bar k_0\) bounds
+the total extra average cost by
+\(\sum_{i<I}\bar k_i/E\le\bar k_I/g\).
+The second phase uses only integral suffixes. We obtain
+\begin{equation}\label{qt:endmeans}
+ \bar n_N\le n_0+\eta N+\bar k_I/g,\qquad
+ \bar k_N\ge\alpha^J(\bar k_I-r/8)\ge\tau(\bar k_I-r/8).
+\end{equation}
+On the other hand \eqref{qt:sharp} averaged over the final level gives
+\begin{align*}
+ \bar k_N
+ &\le \frac{2u+1}{g}\bar k_I+(2u+1)(n_0+\eta N)+11+\log(1+u)\\
+ &\le \frac{2u+1}{g}\bar k_I+16u(h+1)r\\
+ &\le \left(\frac{2u+1}{g}+\frac1{2u}\right)\bar k_I .
+\end{align*}
+For the middle inequality we used \(n_0+\eta N\le(4h+1)r\) and
+\(u\ge1\). Since \(\tau r/8\le7r/8<\bar k_I/(2u)\), this contradicts
+\eqref{qt:endmeans}. This proves the finite bounds.
+\end{proof}
+
+\subsection{Uniform asymptotics}
+
+\begin{proof}[Proof of Theorem~\ref{qt:uniform}]
+The local estimates give
+\begin{equation}\label{qt:divisor}
+ \tau_0(t)\prod_{p\mid t}(1-1/p)\le\Delta(t)\le\tau_0(t)=t^{o(1)} .
+\end{equation}
+For the last equality fix \(\epsilon>0\). For sufficiently large primes
+\(p\) we have \(e+1\le2^e\le p^{\epsilon e}\). For each of the remaining
+finitely many primes,
+\(\sup_{e\ge0}(e+1)p^{-\epsilon e}<\infty\), giving
+\(\tau_0(t)\le C_\epsilon t^\epsilon\).
+Moreover \(\liminf_{t\to\infty}\Delta(t)\ge2\).
+Along a sequence on which the largest prime factor \(P\) tends to
+infinity, its factor alone is greater than \(2(1-1/P)\).
+Along a sequence with bounded prime factors the largest exponent
+tends to infinity and so does \(\Delta(t)\). Any sequence tending to
+infinity has a subsequence of one of these two types.
+
+Take \(M=u^2+2\) and \(n=2M-4\).
+Lemmas~\ref{qt:local} and~\ref{qt:growth} give
+\begin{align}
+ 0\le\log\frac{\Delta(t)}{D_M(t)^{1/(2M)}}
+ &\le \frac1{2M}\sum_{p^e\parallel t}
+ \log\left(\frac{2n(ne+1)\lambda_{p,e}^4}{\delta_p^2}\right)
+ \nonumber\\
+ &=O\left(\frac{u\log(2u)}{M}\right)=o(1).
+ \label{qt:uniformgain}
+\end{align}
+Here the number of prime divisors and each \(e\) are at most \(u\),
+while \(\lambda_{p,e}<e+1\) and \(\delta_p\ge1/2\).
+Consequently \(b_*=(1+o(1))X+O(1)\). To check uniformity at small
+numerators, observe that
+\[
+ (s^2/t)^{1/4}=X\Delta(t)t^{-1/4}=o(X).
+\]
+If \(s\le u^2\) then \(b_*\le\lceil\sqrt{s}\rceil\le u\), and for
+\(s>u^2\) we have \(v\ge2\log u\). These estimates and
+\eqref{qt:rounds} give
+\[
+ R_0=o(X)+O(u),\qquad I=o(X)+O(u).
+\]
+Since \(v\le u+2\) and \(\log\tau_0(t)=o(u)\) by
+\eqref{qt:divisor}, the definition of \(g\) gives \(g/u=1+o(1)\)
+and \(\tau=2+o(1)\).
+
+From \eqref{qt:cutoffs} and \eqref{qt:rounds} we have
+\begin{align}
+ \log(2d_N)&\le I\log3+J+R+O(u+\log V),\label{qt:dexp}\\
+ \log(2f_N)&\le I\log3+J+O(u+\log V).\label{qt:fexp}
+\end{align}
+Indeed \(\chi_N=3^I2^J\), \(N\le220V\), and
+\(\log(n_0+2\eta)=O(u+\log V)\). For fixed \(y\),
+\begin{align*}
+ z&=(1/y+o(1))X+O_y(u),\\
+ R&\le\left(\frac{\log(1/(1-y))}{2y}+o(1)\right)X+O_y(u).
+\end{align*}
+These bounds imply \(\log V=O_y(u)\). Apply \eqref{qt:dexp} with
+the estimate for \(J\) in \eqref{qt:rounds} to get \eqref{qt:length}.
+For syllables choose instead \(y=u/(u+1)\). Then
+\(z=(1+o(1))X+O(u)\) and \(\log V=O(u)\) still holds, since the
+extra factor \(\log(u+1)\) in the bound on \(R\) enters only through
+\(\log V\) in \eqref{qt:fexp}. This gives \eqref{qt:syllables}.
+Finally \(s<4t\) and \(\liminf\Delta(t)\ge2\) imply
+\(X\le(1+o(1))\sqrt t\), proving the stated worst-case estimates.
+\end{proof}
+
+\begin{remark}[Parameter choices]\label{qt:choices}
+Let \(\omega(t)\) be the number of distinct prime factors of \(t\).
+One can also take
+\[
+ M=2+\omega(t)\qtceil{\log(u+1)}^2 .
+\]
+For \(t\ge2\) this gives \(M\ge3\), \(\log M=O(\log(2u))\), and the
+sum divided by \(2M\) in \eqref{qt:uniformgain} is
+\(O(\omega(t)\log(2u)/M)=o(1)\). Thus the same leading constants
+hold. A fixed \(M\) suffices for the finite theorem. Along prime
+denominators tending to infinity, however, the length-two transitions
+in \eqref{qt:transition} have weight tending to zero, while the
+length-one transitions have increments \(1,-1\) and weights tending
+to one. With \(M\) fixed, \(D_M(t)\) therefore tends to the number
+\(\binom{2M}{M}/(M+1)\) of nonnegative walks from zero to zero in
+\(2M\) unit steps. This count follows by reflecting the initial
+segment up to the first visit to \(-1\) in each excluded walk.
+Its \(2M\)-th root is strictly less than two.
+
+There is a small further improvement in the letter-length constant
+by varying \(y\). The sign of \(c'(y)\) is the sign of
+\[
+ y/(1-y)+\ln(1-y)-(\ln 2)^2 ,
+\]
+a strictly increasing function. For example,
+\(c(57/100)<1.676087\). This numerical inequality can be checked with
+rational arithmetic by using, for \(x>1\) and \(v_x=(x-1)/(x+1)\),
+\[
+ 0\le\ln x-2\sum_{j=0}^{m-1}\frac{v_x^{2j+1}}{2j+1}
+ \le \frac{2v_x^{2m+1}}{(2m+1)(1-v_x^2)} .
+\]
+The estimate follows by integrating the geometric series, and
+\(m=20\) suffices for \(x=2\) and \(x=100/43\).
+\end{remark}
+
+\subsection{A finite search for the least continuant degree}
+
+Restore either sign of \(q\), choose \(\xi\) with \(\xi^2=-q\), and
+let \(n_1,\ldots,n_k\) be nonzero integers. We use the polynomials
+\[
+ K_{-1}(X)=0,\qquad K_0(X)=1,\qquad
+ K_j(X)=n_jX K_{j-1}(X)-K_{j-2}(X).
+\]
+Write \(m(q)\) for the least positive \(k\) for which some such list
+satisfies \(K_k(\xi)=0\). This is the minimal \(u\)-degree in
+\cite[Definition 6.1]{cjkl}, where the variable \(u\) corresponds to
+our \(\xi\). Finiteness of the lists at minimal degree and a decision
+procedure for a prescribed minimal degree are given in
+\cite[Theorems B and C]{cjkl}. For the rational parameters under
+consideration we give explicit cutoffs for both the degree and all
+entries of the lists.
+
+\begin{proposition}\label{qt:degree}
+With the parameters of Theorem~\ref{qt:finite} there is a list of
+odd length \(k\le2f_N-1\) with \(K_k(\xi)=0\) and
+\(\sum_{i=1}^k|n_i|\le2d_N-1\). In particular \(m(q)\le2f_N-1\).
+For \(k=m(q)\), every list realizing this minimum satisfies
+\begin{equation}\label{qt:coefficient}
+ \max_{1\le i\le k}|n_i|\le H_k^{\,2^{k-1}},
+ \qquad H_k=2^{k-1}\max(s,t)^{\lfloor k/2\rfloor}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Cyclically reduce the nontrivial relation from
+Theorem~\ref{qt:finite}. It remains nontrivial in the free group and
+cannot be a pure power, since both matrices have infinite order.
+Rotate at a syllable boundary, combining syllables at the cyclic join
+when needed. The result has the form
+\[
+ b^{n_1}a^{n_2}\cdots b^{n_{2l-1}}a^{n_{2l}},
+ \qquad 2l\le2f_N,\qquad \sum_{i=1}^{2l}|n_i|\le2d_N .
+\]
+Indeed cyclic reduction and combining the end syllables do not increase
+either count. With \(M_i=\begin{pmatrix}i\xi&-1\\1&0\end{pmatrix}\)
+and \(D=\operatorname{diag}(1/\xi,1)\) one has
+\[
+ D^{-1}B^i A(q)^jD
+ =\begin{pmatrix}1&i\xi\\0&1\end{pmatrix}
+  \begin{pmatrix}1&0\\-j\xi&1\end{pmatrix}=-M_iM_j .
+\]
+Hence \(M_{n_1}\cdots M_{n_{2l}}=(-1)^l I_2\).
+The first row of the product of the first \(j\) matrices is
+\((K_j(\xi),-K_{j-1}(\xi))\), by the recurrence. Thus
+\(K_{2l-1}(\xi)=0\) and deleting the final nonzero exponent gives
+the desired bounds.
+
+For the coefficient bound use the normalization
+\(\widehat D_j=\xi^{-j}K_j(\xi)\). The earlier recurrence satisfies
+\(D_j=q^{\lfloor j/2\rfloor}\widehat D_j\) by \eqref{co:change}.
+The rational numbers \(\widehat D_j\) satisfy
+\[
+ \widehat D_0=1,\qquad \widehat D_1=n_1,\qquad
+ \widehat D_j=n_j\widehat D_{j-1}+q^{-1}\widehat D_{j-2}.
+\]
+On the path with consecutive vertices \(1,\ldots,k\), let
+\(\operatorname{end}(F)\) be the endpoints of a matching \(F\).
+According as the last vertex is unmatched or matched to its predecessor,
+the recurrence gives
+\begin{equation}\label{qt:matching}
+ \widehat D_k=\sum_F q^{-|F|}\prod_{i\notin\operatorname{end}(F)} n_i ,
+\end{equation}
+summing over all matchings including the empty one.
+
+Now fix a list of minimal length \(k=m(q)\). Sort its absolute
+values as \(b_1\le\cdots\le b_k\), retaining their original positions.
+For \(0\le j<k\), let \(S\) be the positions of the largest \(k-j\)
+entries in this ordering. In \(s^{\lfloor k/2\rfloor}\widehat D_k\) the terms
+of \eqref{qt:matching} containing every variable indexed by \(S\)
+sum to
+\[
+ \left(\prod_{i\in S} n_i\right)
+ s^{\lfloor k/2\rfloor}\prod_{I} \widehat D_{|I|}\bigl((n_i)_{i\in I}\bigr),
+\]
+where \(I\) runs through the components remaining after the vertices
+of \(S\) are deleted. Every component has length less than \(k\).
+By minimality all these factors are nonzero, and the coefficient
+multiplying \(\prod_{i\in S}n_i\) is an integer since
+\(s^{\lfloor k/2\rfloor}\) clears the denominators in the matching
+sum. The absolute value of this part is at least
+\(\prod_{i\in S}|n_i|\).
+
+Every remaining term omits at least one factor of absolute value
+at least \(b_{j+1}\). Its coefficient after clearing denominators has
+absolute value at most \(\max(s,t)^{\lfloor k/2\rfloor}\), and there
+are at most \(2^{k-1}\) matchings. Since the whole sum is zero,
+\[
+ \prod_{i\in S}|n_i|
+ \le H_k\,\frac{\prod_{i=1}^k b_i}{b_{j+1}},\qquad
+ b_{j+1}\le H_k\prod_{i=1}^j b_i .
+\]
+Induction yields \(b_i\le H_k^{2^{i-1}}\), proving
+\eqref{qt:coefficient}.
+\end{proof}
+
+For each \(k=1,\ldots,2f_N-1\) in increasing order, enumerate the
+lists with \(1\le |n_i|\le H_k^{2^{k-1}}\) and test \(\widehat D_k=0\) in
+rational arithmetic. Proposition~\ref{qt:degree} ensures that the
+first successful degree is exactly \(m(q)\). The odd witness in
+the proposition need not have minimal degree, so both parities are
+included in the search. A relation itself can also be found by
+enumerating reduced words of letter length at most \(2d_N\).
+These finite searches give no termination guarantee for a particular
+greedy rule or for a prescribed matrix membership test.
+\endgroup

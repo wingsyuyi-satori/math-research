@@ -1,0 +1,363 @@
+\section{Accumulation and short relations}\label{de:sec}
+
+We use \(m(q)\) and \(r(q)\) from Section~\ref{co:sec}, including the
+value \(+\infty\), and put \(m(0)=r(0)=1\) for the marked pair.
+Thus \(r\) counts syllables of relations equal to \(I\) in the special
+linear group. Write \(\mathcal R_\Q=\{q\in\Q:r(q)<\infty\}\).
+
+\begin{corollary}[The four questions of Buyalos et al.]\label{de:four}
+In the conventions of \cite[Section 1.3]{buyalos}, one has the following.
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+\item Every point of \([-4,4]\), in particular every real two-step
+relation number, is an accumulation point of \(\mathcal R_\Q\).
+\item The closure is \([-4,4]\) and has Lebesgue measure \(8\).
+The set itself has measure zero.
+\item The same closure holds for real relation parameters of algebraic
+degree at most \(d\), for every \(d\ge1\).
+\item The rationals \(q_n=4-1/n^2\) are relation parameters with
+\(r(q_n)\ge6n\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Corollaries~\ref{rel:rational} and~\ref{co:gap} give
+\(\mathcal R_\Q=\Q\cap(-4,4)\) and exclude all real relation parameters
+outside that interval. The fourth assertion also follows from
+Corollary~\ref{co:gap}. The same sequence answers
+Question~4.6 in \cite{jangyi}, and the rational classification gives
+Conjecture~4.7 there in its full interval.
+\end{proof}
+
+The constructions in \cite{buyalos,jangyi} give special sequences with
+additional structure. Density alone gives no bound on their word
+complexity. We examine the topology with a fixed bound, including the
+openness question in \cite[Section 4, question (2)]{yaari}, before
+giving a count by denominator and a construction of exact degree.
+
+\subsection{Closures at fixed syllable count}
+
+Work throughout in either \(\C\) or \(\R\), with derived sets taken in
+the chosen space. A prime denotes the set of accumulation points.
+For \(k\ge1\) and \(h\ge2\) put
+\[
+ E_k=\{q:m(q)\le k\},\qquad R_h=\{q:r(q)\le2h+2\}.
+\]
+The complex identity \(E_k'=E_{k-1}\) for \(k\ge2\) follows from
+Choi, Jo, Kim and Lee \cite[Proposition 2.19]{cjkl} by applying
+\(u\mapsto-u^2\) and taking a finite union. We include the argument
+in a form that treats the real locus and gives quantitative bounds.
+
+For a string \(\mathbf n\) of length \(k\), let \(d_k=\lfloor k/2\rfloor\)
+and \(p_i=1/n_i\). Sum over matchings \(M\) of the path on
+\(1,\ldots,k\), writing \(V(M)\) for the vertices covered by the matching.
+The monic polynomial
+\begin{equation}\label{de:match}
+ F_{\mathbf n}(Y)=\sum_M Y^{d_k-|M|}\prod_{i\in V(M)}p_i
+       =\frac{D(\mathbf n;Y)}{\prod_i n_i}
+\end{equation}
+has the displayed formula by splitting on the last edge. The empty
+string gives \(F=1\). When \(p_i\) is replaced by zero, the result is
+\begin{equation}\label{de:split}
+ Y^{d_k-d_{i-1}-d_{k-i}}F_{(n_1,\ldots,n_{i-1})}
+                        F_{(n_{i+1},\ldots,n_k)} .
+\end{equation}
+These polynomial identities continue to hold in the reciprocal
+variables at any number of zero coordinates. In particular, cutting
+at all such coordinates gives a power of \(Y\) times the polynomials
+of the intervening strings.
+
+\begin{lemma}\label{de:derived}
+Each \(E_k\) is countable and compact, \(E_1=\{0\}\), and
+\(E_k'=E_{k-1}\) for \(k\ge2\).
+\end{lemma}
+\begin{proof}
+All roots have modulus at most \(4\) by \eqref{co:root}. For a sequence
+of distinct nonzero roots converging to a nonzero limit, pass to one
+length \(j\le k\) and to a convergent subsequence of reciprocal vectors
+in the compact set \(\bigl(\{0\}\cup\{1/n:n\in\Z\setminus\{0\}\}\bigr)^j\).
+At least one coordinate limits to zero, since otherwise the string is
+eventually fixed. By \eqref{de:split} the limit is in \(E_{k-1}\).
+This proves closedness and one inclusion. Countability is immediate.
+
+Conversely, suppose \(q\ne0\) is a root for a string of length \(j<k\).
+Write \(F_i\) for the polynomial of its prefix of length \(i\).
+The recurrence precludes \(F_{j-1}(q)=0\). Appending a digit \(n\)
+gives a root at \(Y\) precisely when, locally at \(q\),
+\[
+          -n_jY^{d_{j+1}-d_j}\frac{F_j(Y)}{F_{j-1}(Y)}=\frac1n.
+\]
+The rational function on the left is nonconstant and vanishes at \(q\).
+It takes distinct nonzero reciprocal integer values arbitrarily close
+to \(q\) by the open mapping theorem in the complex case. On the real
+line use the intermediate value theorem, allowing either sign of \(n\).
+The roots \(1/n\) of the strings \((1,-n)\), \(n>0\), handle zero.
+\end{proof}
+
+\begin{theorem}[Short-relator closure]\label{de:closure}
+In either space,
+\[
+     \overline{R_h}=R_h\cup E_h,\qquad R_h'\subseteq E_h,
+                      \qquad R_h''=E_{h-1}.
+\]
+In particular \(\overline{R_h}\) is countable and nowhere dense.
+The restriction \(R_h\cap\Q\) is relatively closed in \(\Q\).
+\end{theorem}
+
+\begin{proof}
+Consider distinct nonzero parameters in \(R_h\) tending to a
+nonzero \(q\). As in Proposition~\ref{co:short}, take cyclically
+combined relations of a common even length \(2j+2\le2h+2\).
+Some exponent must tend to infinity in modulus along a subsequence,
+since each fixed word has only finitely many possible parameters.
+Delete its diametrically opposite syllable and interchange generator
+types as needed. The resulting continuant of length \(2j+1\) vanishes,
+and the reciprocal of its middle exponent tends to zero.
+Apply \eqref{de:split} at the middle and at all other zero limits.
+The resulting root belongs to \(E_j\). Thus \(R_h'\subseteq E_h\).
+
+To see the reverse inclusion for the closure, let \(q\ne0\) belong to
+\(E_h\), with a witnessing list of length \(k\le h\).
+Use a variable \(z\ne0\), and write \(W\) for the alternating product
+with these exponents starting at \(A_z\). Define
+\[
+ J=\begin{pmatrix}0&1\\z&0\end{pmatrix},\qquad
+ S=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ H=\begin{cases}W& k\ \text{odd},\\ WJ& k\ \text{even}.\end{cases}
+\]
+Write \(H=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\).
+Multiplication gives \(c=zD_k(z)\) in both cases, so \(c(q)=0\).
+If \(a(q)=d(q)\), then \(H(q)\) commutes with \(B\). Since \(J\)
+interchanges \(A_z,B\) by conjugation, this gives the relation
+\(W B W^{-1}B^{-1}=I\) in odd length and
+\(W A_q W^{-1} B^{-1}=I\) in even length, evaluated at \(q\).
+Both words are reduced with \(2k+2\) syllables.
+
+If \(a(q)\ne d(q)\), the rational function \((d-a)/c\) has a pole at
+\(q\). As in Lemma~\ref{de:derived}, choose distinct \(z\to q\) where it
+equals a nonzero integer \(n\), using its reciprocal. Then
+\begin{equation}\label{de:pole}
+ B^n H B^{-n}=\begin{pmatrix}d&b\\c&a\end{pmatrix},\qquad
+ B^n H B^{-n} S H S=(\det H)I .
+\end{equation}
+For odd \(k\) this is the relation \(B^n W B^{-n}(SWS)=I\).
+For even \(k\), use \(J^2=zI\) and \(JS=-SJ\) to obtain
+\[
+             B^n W A_z^{-n}\bigl(S(J W J^{-1})S\bigr)=I.
+\]
+Conjugation by \(S\) reverses all exponent signs. Both words again
+have \(2k+2\) syllables and are cyclically reduced. In this case
+\(q\in R_h'\).
+
+Finally \(R_h''\subseteq E_h'=E_{h-1}\). For \(q\in E_{h-1}\setminus\{0\}\)
+append a digit as in Lemma~\ref{de:derived}. For the resulting list of
+length \(k\le h\) and root \(z\to q\), its entry \(d\) is
+\(D_{k-1}(z)\) in odd length and \(zD_{k-1}(z)\) in even length.
+Hence \(d\to0\), whereas \(ad=\det H\) stays away from zero.
+Each sufficiently close root is in the pole case above, proving
+\(q\in R_h''\). For \(q=0\) use \(z=1/n\) as before. At these roots
+\(H\) is real upper triangular with negative determinant and thus
+unequal diagonal entries. The relative closedness over \(\Q\) follows
+from \(r(q)\le 2(m(q)+1)\) there by Proposition~\ref{co:short}.
+\end{proof}
+
+In Yaari's normalization \(G_{\lambda,2}\) the parameter here is
+\(q=2\lambda\), by diagonal conjugation. At zero we use the marked
+convention, or one may restrict throughout to nonzero parameters.
+Thus for each \(n\) the condition \(r(2\lambda)\ge n\) holds on a
+dense open subset of \(\C\), and likewise on a dense open subset
+of \(\R\) meeting the rationals densely. Every free parameter has a
+neighborhood on which that lower bound holds. For small thresholds
+these conclusions also follow directly from Corollary~\ref{co:gap}.
+The entire superlevel sets need not be open.
+
+\subsection{A finite test up to twice the continuant length}
+
+For \(q\ne0\) and \(u^2=-q\) use
+\[
+ x_0=0,\qquad x_i=-\frac{K_{i-1}(u)}{uK_i(u)}
+               =\frac{1/q}{n_i+x_{i-1}} .
+\]
+The stepwise recursion is used only up to the first pole.
+The quotient defining \(x_i\) makes sense whenever \(K_i(u)\ne0\),
+even if an earlier step had a pole.
+Call a string singular at \(q\) if its terminal \(K\) vanishes.
+For two strings \(L,R\) of length \(j\), let \(R^*\) denote reversal,
+and write \(K(L)\) for its continuant at \(u\), \(K^-(L)\) for that of
+the prefix of length \(j-1\), and \(x(L)\) for the last ratio.
+Expansion at the middle digit gives
+\begin{align}
+ K(L,N,R^*)&=Nu K(L)K(R)-K^-(L)K(R)-K(L)K^-(R).
+                                      \label{de:middle}
+\end{align}
+In particular, when both strings are nonsingular and the left side
+vanishes,
+\begin{equation}\label{de:balance}
+                    N+x(L)+x(R)=0.
+\end{equation}
+When one is singular the other must also be singular, as consecutive
+continuants cannot vanish together.
+
+\begin{proposition}\label{de:decision}
+For a nonzero algebraic \(q\) given exactly, one can decide
+\(r(q)\le 2h+2\) by a finite procedure whenever \(h\le m(q)\).
+Consequently the shortest syllable count and a word attaining it are
+computable for every nonzero rational input, with the value \(+\infty\)
+allowed.
+\end{proposition}
+\begin{proof}
+For \(j\le h\) find all singular strings of length \(j\) and effective
+positive lower bounds on \(|F_{\mathbf n}(q)|\) when nonzero. Induct
+upward, starting with the empty string. For \(i\le j\), putting \(p_i=0\)
+gives \eqref{de:split} with strictly shorter factors, none singular.
+Its modulus thus has a known positive lower bound. Restoring \(p_i\)
+changes that value by at most
+\((2\max(1,|q|))^j/|n_i|\) by \eqref{de:match}. If any digit exceeds
+a suitable explicit bound in modulus, the change is less than half
+the lower bound. For all remaining strings use exact algebraic arithmetic.
+This gives both the finite singular list and the required lower bounds.
+In particular, for a nonsingular string of length \(j\le h\) we have a
+computable bound \(M_j\) on \(|x_j|\), by \eqref{co:change} and
+\eqref{de:match} applied to numerator and denominator.
+
+For each possible cyclic syllable count \(2j+2\) with \(2\le j\le h\)
+choose an exponent \(N\) of maximum modulus and delete the opposite
+one, leaving \((L,N,R^*)\) as in \eqref{de:middle}. In the nonsingular
+case all exponents have modulus at most \(2M_j\). In the singular case
+there are only finitely many pairs \(L,R\). For each, the first-row
+test and the closing condition in Proposition~\ref{co:short} are
+affine equations in \(N\) and the closing exponent, since \(N\) occurs
+only once. Expand in a rational basis of \(\Q(q)\) and clear denominators.
+An integer linear system in two variables is decidable by elementary
+integer row and column operations. Requiring both coordinates nonzero
+is decidable on the resulting affine lattice. In this case there is
+no need to retain maximality of \(N\).
+
+For \(q\in\Q\) the interval test handles \(r(q)=+\infty\).
+Otherwise the first part of the algorithm, applied until the first
+singular length, finds \(m(q)\). Compare the minimal-degree procedure
+of \cite[Theorems B and C]{cjkl}. By Proposition~\ref{co:short} it
+now suffices to test through \(h=m(q)\).
+\end{proof}
+
+This procedure is finite without a practical running-time guarantee.
+It optimizes syllable count. The formalized weight search in
+Section~\ref{co:sec} has a different objective.
+
+\subsection{The first derived set and rational limits}
+
+\input{limits}
+\input{depth}
+\input{small-witnesses}
+
+\subsection{A lower bound for almost all fractions in every interval}
+
+Use natural logarithms here. For \(H\) sufficiently large let
+\[
+       \kappa(H)=\max\{h\ge2:(h+3)!\,h^3\le\log H\}.
+\]
+In particular \(\kappa(H)\sim\log\log H/\log\log\log H\) by Stirling's
+formula.
+
+\begin{theorem}\label{de:height}
+Let \(I\) be any interval of positive length contained in \((-4,4)\).
+Sample the reduced fractions \(q\in I\) of positive denominator at most
+\(H\), giving each equal weight. The same conclusions hold when the
+denominator is required to be exactly the integer \(H\).
+With \(h=\kappa(H)\), outside a proportion \(O_I(\exp(-c h^3))\) one has
+\[
+                    m(q)\ge h+1,\qquad r(q)\ge 2h+4,
+\]
+where \(c>0\) is absolute. All these parameters admit a relation.
+\end{theorem}
+
+For a bounded subset \(X\) of \(\C\), let \(N(X,\epsilon)\) be the
+minimum number of real intervals of length \(\epsilon\) needed to
+cover its projection onto the real axis. In the estimates below
+\(E_k,R_h\) are the complex sets. Using the projection allows
+nonreal roots in the factorization of a polynomial evaluated at a
+real point.
+
+\begin{lemma}\label{de:cover}
+Put \(t_1=1\) and, for \(k\ge2\), let
+\[
+      b_i=\max(i-1,k-i),\qquad
+      t_k=1+d_k\sum_{i=1}^k t_{b_i},\qquad
+      T_h=1+(2h+2)h\,t_h .
+\]
+Then for \(0<\epsilon\le1\)
+\begin{align*}
+ N(E_k,\epsilon)&\le \exp(O(k^2))\,\epsilon^{-1+1/t_k},\\
+ N(R_h\cup E_h,\epsilon)&\le \exp(O(h^2))\,\epsilon^{-1+1/T_h}.
+\end{align*}
+Moreover \(t_k=O((k+1)!)\) and \(T_h=O((h+3)!)\).
+\end{lemma}
+
+\begin{proof}
+When \(Y\) is a root of \eqref{de:match} the modulus of
+\eqref{de:split} there is at most \(8^k/|n_i|\), since \(|Y|\le4\)
+and the number of matchings is at most \(2^k\).
+The split polynomial is monic of degree \(d_k\) with all zeros in
+\(E_{b_i}\), including any zero at the origin. Thus if
+\(\operatorname{Re}Y\) has distance at least \(\delta\) from the
+projection of \(E_{b_i}\), then
+\begin{equation}\label{de:digit}
+                 |n_i|\le8^k\delta^{-d_k}.
+\end{equation}
+
+Induct on \(k\), writing \(A_k\) for the multiplicative factor in
+the first estimate and taking \(A_1=1\). For each \(1\le j<k\) cover
+the \(\delta_j\)-neighborhood of the projection of \(E_j\), where
+\(\delta_j=\epsilon^{t_j/t_k}\). Since \(\epsilon\le\delta_j\), the cost
+in intervals is at most
+\[
+ 4(\delta_j/\epsilon)N(E_j,\delta_j)
+             \le4A_j\epsilon^{-1+1/t_k}.
+\]
+Every remaining point from \(E_k\) requires a length \(k\) string.
+Use \eqref{de:digit} separately at each position with
+\(\delta=\delta_{b_i}\). The number of possible roots is at most
+\[
+         d_k (2\cdot 8^k)^k
+         \epsilon^{-(d_k/t_k)\sum_i t_{b_i}}
+       = d_k (2\cdot 8^k)^k\epsilon^{-1+1/t_k}.
+\]
+Hence we may take
+\(A_k=4\sum_{j<k}A_j+d_k(2\cdot8^k)^k=\exp(O(k^2))\).
+Using the length on each side of the cut in \eqref{de:digit} matters
+here. Each index \(j\) occurs as \(b_i\) at most twice, so
+\(t_k\le1+k\sum_{j<k}t_j\), giving the factorial bound by summation.
+
+For the second estimate cover the
+\(\delta=\epsilon^{t_h/T_h}\) neighborhood of the projection of
+\(E_h\) at cost at most \(4A_h\epsilon^{-1+1/T_h}\). For the remaining
+points of \(R_h\), cut a cyclic relation of length \(2j+2\le 2h+2\)
+opposite a largest exponent. The resulting length \(2j+1\) string
+has that exponent in the middle. By \eqref{de:digit} its modulus
+is at most \(8^{2h+1}\delta^{-h}\). This bounds every exponent in
+the cyclic relation. Counting these words and at most \(j\) roots
+per word by \eqref{de:match} gives at most
+\(\exp(O(h^2))\delta^{-(2h+2)h}\) points. This proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{de:height}]
+At \(\epsilon=1/(2H)\), Lemma~\ref{de:cover} covers all exceptions
+by at most \(O(H\exp(-c_0 h^3))\) intervals for some absolute \(c_0>0\).
+Indeed \(\log H/T_h\gg h^3\) and the factor \(\exp(O(h^2))\) is
+absorbed. Each interval contains at most one fraction per denominator.
+For a denominator \(b\), inclusion-exclusion gives
+\[
+  \#\{a:a/b\in I,\ \gcd(a,b)=1\}
+       = |I|\varphi(b)+O(2^{\omega(b)}),
+\]
+where \(\omega(b)\) counts the distinct prime divisors of \(b\).
+Here \(2^{\omega(b)}\le2\sqrt b\) by counting divisors, and
+\(\varphi(b)/b\ge1/(1+\omega(b))\) by bounding the \(i\)-th prime
+divisor below by \(i+1\). Thus the total sample size is
+\(\gg_I H/\log H\) for denominator \(H\), or \(\gg_I H^2/\log H\)
+by summing over \(H/2\le b\le H\). In both cases the proportion is
+\(O_I((\log H)\exp(-c_0 h^3))\), as required since
+\(\log\log H=O(h\log h)\). The least syllable count of a relation
+at a nonzero parameter is even by cyclic combination.
+\end{proof}
+
+\input{exact-degree}

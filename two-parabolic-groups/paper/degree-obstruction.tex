@@ -1,0 +1,45 @@
+\subsection{A degree obstruction from the trace}
+
+Let \(M_w(T)\in\SL(\Z[T])\) be the generic matrix of a word, with
+\(a\mapsto L(T)\), \(b\mapsto U(1)\). Here and below
+\(L(t)=\left(\begin{smallmatrix}1&0\\t&1\end{smallmatrix}\right)\) and
+\(U(t)=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)\).
+
+\begin{proposition}\label{tr:degree}
+Suppose \(w\) is a nonempty reduced word involving both generator types
+after cyclic reduction and combining its end syllables. Suppose also that
+all entries of \(M_w-I\) are divisible in \(\Q[T]\) by a nonzero
+polynomial \(P\) with \(P(0)\ne0\). Then
+\[
+                    \sigma(w)\ge4\deg P+2 .
+\]
+In particular a nonzero algebraic relation parameter of degree \(d\)
+requires at least \(4d+2\) syllables in every relation. If \(q=s/t\)
+in lowest terms is a nonzero rational relation parameter, the product
+of the exponents of the cyclically combined relation is divisible by \(t^2\).
+\end{proposition}
+\begin{proof}
+Conjugation and free reduction preserve trace. The cyclically combined
+word has \(2h\le\sigma(w)\) syllables. Rotate to
+\(a^{i_1}b^{j_1}\cdots a^{i_h}b^{j_h}\). In each pair the coefficient
+of \(T\) is
+\(\left(\begin{smallmatrix}0&0\\i_\nu&i_\nu j_\nu\end{smallmatrix}\right)\).
+The trace of the product of these coefficients is
+\(\prod_\nu i_\nu j_\nu\ne0\). Thus
+\(\operatorname{tr}(M_w)-2\) has degree \(h\).
+The identity
+\(\operatorname{tr}(M_w)-2=-\det(M_w-I)\)
+gives a factor \(P^2\), while evaluation at zero gives the independent
+factor \(T\). This proves \(h\ge 2\deg P+1\).
+For a relation at an algebraic number take its minimal polynomial.
+For a rational number Gauss's lemma gives divisibility in \(\Z[T]\)
+by \((tT-s)^2\), including the asserted divisibility of leading
+coefficients.
+\end{proof}
+
+The degree bound is attained for infinitely many degrees. If \(p\) is
+an odd prime, set \(q=2+2\cos(\pi/p)\). Its degree is \((p-1)/2\)
+since it generates the maximal real subfield of the \(p\)th cyclotomic
+field. The eigenvalues of \(A_qB^{-1}\) are \(-\exp(\pm\pi i/p)\).
+Its \(p\)th power is \(I\), giving exactly \(2p=4d+2\) syllables.
+This family also satisfies \(q=4\cos^2(\pi/(2p))\).

@@ -1,0 +1,334 @@
+\section{Complex parameters and commutator subwords}\label{yc:sec}
+
+Return to the parabolic pair \(A_q=L(q),B=U(1)\), with
+\(0\ne q\in\C\). We again allow projective relations, of value
+\(\pm I\). For these, the extraction in Theorem~\ref{co:iff}
+still gives an odd list with terminal continuant zero. Indeed
+the remaining product after removing the outer powers is now a
+signed power of the lower shear, which still has zero upper right
+entry. A single syllable cannot be a projective relation. The list
+consists of whole consecutive syllables, with generator types
+possibly exchanged. For a cyclically combined relation of \(r\)
+syllables we can delete any one syllable and obtain a list of
+length \(r-1\) this way.
+
+Fix \(\tau^2=q\). Write
+\[
+    \Lambda=|\operatorname{Re}\tau|+|\operatorname{Im}\tau|
+        =\sqrt{|q|+|\operatorname{Im}q|},
+           \qquad h=|\operatorname{Im}q| .
+\]
+
+\begin{theorem}[Complex length and run bounds]\label{yc:bounds}
+If \(K_k(i\tau)=0\) for a list of nonzero integers, then
+\begin{equation}\label{yc:two}
+ \Lambda\le 2\cos\frac{\pi}{k+1},\qquad
+ h\le 2\cos\frac{\pi}{\lfloor k/2\rfloor+1}.
+\end{equation}
+The following table gives lower bounds for lengths \(L\) of
+consecutive runs of digits of modulus one. In each row a run
+satisfying the indicated sign condition has length at least
+\(\lfloor\pi/\arccos(\lambda/2)\rfloor-2\), with a zero bound
+understood as vacuous.
+\[
+\begin{array}{ll}
+\toprule
+  \lambda &\text{Sign condition}\\
+\midrule
+ \Lambda &\text{None}\\
+ |\operatorname{Re}\tau| &\text{Alternating signs}\\
+ |\operatorname{Im}\tau| &\text{Constant sign}\\
+\bottomrule
+\end{array}
+\]
+In particular every projective relation with \(r\) syllables satisfies
+\[
+ |q|+|\operatorname{Im}q|\le4\cos^2(\pi/r),\qquad
+ |\operatorname{Im}q|\le 2\cos(2\pi/r).
+\]
+\end{theorem}
+
+The limiting inequality \(|q|+|\operatorname{Im}q|<4\) for a
+relation agrees with the classical \(T\)-Schottky boundary.
+In the parameter of Gilman \cite[Theorem 5.2]{gilmanparabolic},
+one takes \(x+iy=q/2\), since
+\(\operatorname{tr}[A_q,B]-2=q^2\).
+The displayed strict inequality is \(|y|<1-x^2/4\).
+The finite-length estimates above use only path recurrences.
+
+\begin{proof}
+For \(1\le j\le k\), set
+\[
+ d_j=(-1)^{j-1} n_j,\qquad a_j=|n_j|,\qquad
+ \epsilon_j=\operatorname{sgn}d_j,\qquad
+ z_j=\begin{cases}
+ K_{j-1}(i\tau)&j\text{ odd},\\
+ K_{j-1}(i\tau)/i&j\text{ even}.
+ \end{cases}
+\]
+Use \(z_0=z_{k+1}=0\) and write \(Y_j=|z_j|\).
+The signed path equation is
+\[
+       \tau d_j z_j=z_{j-1}+z_{j+1}.
+\]
+Here \(k\ge2\) and \(z_1,z_2\ne0\).
+Multiply by \(\epsilon_j\overline{z_j}\) and sum. The contribution
+of an edge \(j,j+1\) on the right is
+\[
+  \epsilon_j\overline{z_j}z_{j+1}
+    +\epsilon_{j+1}\overline{z_{j+1}}z_j .
+\]
+It is real for equal signs \(\epsilon\), purely imaginary for
+opposite signs, and has modulus at most \(2Y_jY_{j+1}\).
+Consequently each row of the table gives
+\begin{equation}\label{yc:edge}
+       \lambda\sum_j a_jY_j^2
+         \le 2\sum_{j\in J}Y_jY_{j+1},
+\end{equation}
+where \(J\) consists respectively of all edges, edges with
+\(n_jn_{j+1}<0\), or edges with \(n_jn_{j+1}>0\).
+
+On \(l\) consecutive vertices the path quadratic form satisfies
+\[
+ 2\sum_{j<l} x_jx_{j+1}\le
+             2\cos(\pi/(l+1))\sum_{j=1}^l x_j^2.
+\]
+This follows by using the positive sine vector with entries
+\(v_j=\sin(j\pi/(l+1))\) and summing
+\(2x_jx_{j+1}\le x_j^2 v_{j+1}/v_j+x_{j+1}^2 v_j/v_{j+1}\).
+Thus \eqref{yc:edge} first gives the bound for \(\Lambda\).
+For a run estimate use just the edges in \(J\), and split each
+vertex with \(a_j\ge2\) into two copies of value \(Y_j\), one
+for each side, with no edge between the copies. The sum of squares
+of the resulting entries is at most \(\sum_j a_jY_j^2\).
+If \(L\) is the longest run in the given row, each resulting path
+has at most \(L+2\) vertices, since all its interior vertices
+have unit digits. There is a component containing a copy of the
+first vertex with at most \(L+1\) vertices. If that vertex splits,
+take its isolated copy. Since \(Y_1=1\),
+we obtain the strict inequality
+\(\lambda<2\cos(\pi/(L+3))\), giving the stated bound.
+
+Apply the signed path equation twice. The neighbors at distance
+two are now joined through a middle vertex \(j\) with coefficient
+\(1/d_j\). More explicitly,
+\[
+   qd_i z_i=\sum_{\substack{1\le j\le k\\ |j-i|=1}}
+                     \frac{z_{j-1}+z_{j+1}}{d_j}.
+\]
+Multiply by \(\epsilon_i\overline{z_i}\) and sum separately on each
+parity class \(P\). The diagonal terms are real. Taking imaginary
+parts gives
+\begin{equation}\label{yc:stride}
+  h\sum_{i\in P} a_iY_i^2
+   \le 2\sum_{\substack{2\le j\le k-1\\j-1\in P}}
+                            \eta_jY_{j-1}Y_{j+1},\qquad
+ \eta_j=\begin{cases}
+  1/a_j & n_{j-1}n_{j+1}<0,\\
+  0 & n_{j-1}n_{j+1}>0.
+ \end{cases}
+\end{equation}
+Both parity vectors are nonzero. The shorter path has
+\(\lfloor k/2\rfloor\) vertices, proving \eqref{yc:two}.
+For a relation, reduce cyclically and combine the end syllables
+if needed. The resulting count \(r_0\le r\) is even, so apply
+\eqref{yc:two} with \(k=r_0-1\).
+\end{proof}
+
+\subsection{A forced period of four near the imaginary endpoints}
+
+For \(q\to\pm2i\), the unit-syllable conclusion of
+\cite[Theorem 1.2 and Corollary 1.3]{yaari} admits a sign refinement.
+We take \([a,b]=aba^{-1}b^{-1}\).
+
+\begin{theorem}\label{yc:comm}
+Suppose \(4/3\le h<2\) and let
+\(\omega=\arccos(h/2)\). Any list with \(K_k(i\tau)=0\) has a
+contiguous string of at least
+\begin{equation}\label{yc:period}
+                    2\lceil\pi/\omega\rceil-17
+\end{equation}
+unit digits satisfying \(n_{j+2}=-n_j\) within the string, whenever
+the bound is positive. Consequently any projective relation has
+a linear subword of at least this length in complete syllables
+following the periodic pattern of a cyclic permutation of
+\([a,b]\) or its inverse.
+\end{theorem}
+
+\begin{proof}
+Call an interior index \(j\) bad when \(\eta_j<1\).
+Put \(M=\sum_i Y_i^2\) and \(H=Y_1^2+Y_2^2+Y_{k-1}^2+Y_k^2\).
+Summing \eqref{yc:stride} over the two parities yields
+\begin{equation}\label{yc:energy}
+ (2-h)M\ge H+\sum_{j=2}^{k-1} E_j,\qquad
+ E_j=Y_{j-1}^2+Y_{j+1}^2-2\eta_j Y_{j-1}Y_{j+1}.
+\end{equation}
+For a good index this is \((Y_{j-1}-Y_{j+1})^2\).
+At a bad index we claim
+\begin{equation}\label{yc:boundary}
+    E_j\ge\tfrac14(Y_{j-1}^2+2Y_j^2+Y_{j+1}^2).
+\end{equation}
+Indeed let \(U=Y_{j-1}^2+Y_{j+1}^2\).
+The original equation gives
+\(Y_j^2\le 2U/(|q|a_j^2)\).
+If \(\eta_j=0\), use \(E_j=U\) and \(|q|\ge4/3\).
+Otherwise \(a_j\ge2\), so \(E_j\ge U/2\) and
+\(2Y_j^2\le U/|q|\le U\).
+
+Cut the list at all bad indices, including \(1,k\) as outer cuts.
+For each pair of consecutive cuts \(l<r\), take both parity
+strings on the closed interval \([l,r]\). Thus an interior cut
+vertex occurs twice. Let \(D\) be the largest difference \(r-l\).
+Each string has at most \(\lfloor D/2\rfloor+1\) entries.
+The squared successive differences within all these strings
+are precisely the good-index energies. The sum of squares of their
+endpoints, counting both ends of a singleton, is
+\[
+        H+\sum_{j\ \mathrm{bad}}
+                    (Y_{j-1}^2+2Y_j^2+Y_{j+1}^2).
+\]
+At both ends of each string continue linearly to zero in four
+steps. This adds three entries per end and contributes one quarter
+of the endpoint square to the sum of squared differences.
+By \eqref{yc:energy} and \eqref{yc:boundary} the total energy of
+the extended strings, including their edges to zero, is at most
+\((2-h)M\). Their total squared norm is at least \(M\).
+
+The path inequality in the preceding proof bounds the energy
+of a string of \(n\) entries with zero boundary values below by
+\((2-2\cos(\pi/(n+1)))\) times its squared norm. Here
+\(n\le\lfloor D/2\rfloor+7\), so
+\[
+           h\le2\cos\frac{\pi}{\lfloor D/2\rfloor+8}.
+\]
+The \(D-1\) interior entries of a longest interval are all good.
+They are units, and two entries at distance two have opposite signs.
+This gives \eqref{yc:period}. The extraction at the beginning of
+this section preserves a genuine linear subword.
+\end{proof}
+
+The projective presentation in the next corollary is the even Heckoid
+presentation for \(G(1/2;m)\), known for all integers \(m\ge2\).
+See Chesebro \cite[Example 7.47]{chesebro}, whose generators are
+\(U_0^{-1}=U(1)\) and \(W_0=L(-1/z)\) at
+\(z=(i/2)\sec(\pi/(2m))\), giving \(-1/z=q_m\).
+The reversed generator order inverts the commutator and preserves
+its normal closure.
+The argument here recovers the presentation for \(m\ge9\) by direct
+word shortening and gives the exact projective syllable minimum
+for every \(m\ge2\).
+
+\begin{corollary}\label{yc:sharp}
+For an integer \(m\ge2\), put \(q_m=2i\cos(\pi/(2m))\).
+The shortest projective relation at \(q_m\) has \(4m\) syllables.
+For odd \(m\) this is also the least syllable count for relations
+equal to \(I\). Thus the leading term in \eqref{yc:period} is sharp.
+
+For \(m\ge9\) the projective image has presentation
+\[
+                 \langle a,b\mid [a,b]^m=1\rangle .
+\]
+The special linear image has the same presentation for odd \(m\).
+For even \(m\ge10\) it is given by adjoining a central involution
+\(z\) and imposing \([a,b]^m=z\).
+\end{corollary}
+\begin{proof}
+The commutator has trace \(2+q_m^2=-2\cos(\pi/m)\), so its \(m\)-th
+power is \((-1)^{m+1}I\). The syllable lower bound follows from
+Theorem~\ref{yc:bounds}. If \(m\ge9\), Theorem~\ref{yc:comm} gives
+a subword of length at least \(4m-17>2m\) following the cyclic
+commutator pattern. Take \(2m+1\) letters of it and complete
+them to a cyclic permutation of \([a,b]^{\pm m}\).
+Replacing the chosen letters by the inverse of the complementary
+\(2m-1\) letters shortens the word and preserves its projective
+value. Induction on length proves the projective presentation.
+The remaining claims follow since the central element has order
+at most two in the given presentation and maps to \(-I\) in the
+even case.
+\end{proof}
+
+
+\subsection{The shortest relation in the special linear group}
+
+The central sign changes the answer for even orders. The following
+argument uses the known projective presentation for small \(m\) and
+only Corollary~\ref{yc:sharp} for \(m\ge9\).
+
+\begin{theorem}\label{yc:even}
+At \(q=\pm 2i\cos(\pi/(2m))\), the minimum syllable count and the
+minimum letter length of a nontrivial word of value \(I\) are
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+ &\text{Syllables}&\text{Letters}\\
+\midrule
+ m\ge 3\text{ odd}&4m&4m\\
+ m\ge 2\text{ even}&8m-4&8m-2\\
+\bottomrule
+\end{array}
+\]
+Both minima are attained by the same word in each case.
+\end{theorem}
+\begin{proof}
+It suffices to treat the positive imaginary sign. Write
+\(R=aba^{-1}b^{-1}\). The odd case follows from \(R^m\) and
+Corollary~\ref{yc:sharp}. Suppose \(m\) is even and consider a
+nonempty freely reduced word of value \(I\). We may cyclically
+reduce and combine its end syllables without increasing either count.
+
+Take a minimal-area planar van Kampen diagram over
+\(\langle a,b\mid R^m\rangle\) for this boundary word, using
+the projective presentation. We allow cut vertices and bridges.
+We use the usual diagram lemma and reduction of cancelling pairs
+\cite[Ch.~V]{lyndonschupp}. There are \(F>0\) bounded faces since
+the word is freely nontrivial. The boundary label is a product of
+\(F\) conjugates of \(R^{\pm m}\) in the free group. Each maps
+to \(-I\), hence \(F\) is even and \(F\ge2\).
+
+At every interior vertex the incident edge types alternate between
+the generators, so the valence is even. Valence two is impossible.
+Indeed a two-letter segment specifies a unique cyclic label word of
+\(R^{\pm m}\), allowing starting positions four steps apart. The faces on opposite sides of a two-edge path
+through that vertex would therefore cancel. They cannot be the same
+face, since a cyclic reading of \(R^m\) or of \(R^{-m}\) never
+contains both a two-letter segment and its inverse. Every interior
+vertex consequently has valence at least four. A vertex of valence
+one on the boundary would contradict cyclic reduction.
+
+At a vertex \(v\) count bounded-face corners \(f_v\), exterior
+corners \(b_v\), and exterior corners at which the generator changes
+\(c_v\), always with multiplicity. The valence is \(d_v=f_v+b_v\).
+We have
+\[
+                  c_v\ \ge\ f_v-2(d_v-2)=4-2b_v-f_v .
+\]
+For an interior vertex the right side is nonpositive. On the
+boundary it is positive only if \(b_v=f_v=1\), in which case the
+bounded face forces a change at the exterior corner. Now
+\(\sum_v f_v=4mF\), and Euler's formula gives
+\(\sum_v(d_v-2)=2(F-1)\). Thus the cyclic syllable count is at least
+\[
+                 \sum_v c_v\ \ge\ 4mF-4(F-1)\ \ge\ 8m-4 .
+\]
+If the letter length were \(8m-4\), all inequalities would be
+equalities and \(c_v=b_v\) everywhere. Local equality would force
+\(b_v=f_v=1\) at every boundary vertex. The exterior walk would
+then be a cycle of valence-two vertices, leaving no edge by which
+the connected graph could meet any other vertex. This gives only
+one bounded face, a contradiction. Both exponent sums vanish by
+the presentation, so the letter length is even and at least \(8m-2\).
+
+Finally the word
+\[
+                  R^m\bigl(b a^{-1} b^{-1} a\bigr)^m
+\]
+has value \(I\), since the second factor is a cyclic shift of
+\(R^m\). One \(b^{-1}b\) pair cancels, then two adjacent
+\(a^{-1}\)'s and two cyclically adjacent \(a\)'s combine.
+After rotating to start at a syllable boundary there are
+\(8m-4\) syllables and \(8m-2\) letters, as claimed.
+\end{proof}
+
+The program \texttt{scripts/angles.py} checks the central signs and
+the attaining words here and in Corollary~\ref{yd:kernel} for
+\(2\le m\le24\), reducing integer polynomials without floating point.

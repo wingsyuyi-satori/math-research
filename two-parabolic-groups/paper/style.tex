@@ -1,0 +1,73 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=23pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[final]{microtype}
+\usepackage{xcolor,titlesec,booktabs,array,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{142F44}
+\definecolor{teal}{HTML}{056B68}
+\definecolor{body}{HTML}{182734}
+\definecolor{slate}{HTML}{446179}
+\definecolor{rulecolor}{HTML}{C5D7DA}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdfauthor={wingsyuyi-satori},
+  pdftitle={\LUTitle},
+  pdfsubject={\LUSubject},
+  pdfkeywords={two parabolic matrices, Lyndon-Ullman, unipotent, continuant, Lean 4}]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt minus .4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\linespread{1.035}
+\raggedbottom
+\widowpenalty=5500
+\clubpenalty=5500
+\displaywidowpenalty=5000
+\predisplaypenalty=9000
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\hspace{.65em}#1}{}}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}\LURunning}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}wingsyuyi-satori\enspace\textperiodcentered\enspace Version 1.0.0}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\textcolor{teal}{\thesection}}{.55em}{}
+\titlespacing*{\section}{0pt}{15pt}{8pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{ink}}{\textcolor{teal}{\thesubsection}}{.6em}{}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{7pt}{.5em}
+\newtheoremstyle{lu}{8pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{lu}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\proofname}{\sffamily\bfseries\upshape\color{ink}Proof}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\code}[1]{\textcolor{ink}{\texttt{#1}}}
+\newcommand{\chapterline}{{\color{teal}\rule{\linewidth}{1.25pt}}\par}
+\newcommand{\minorheading}[1]{\par\medskip\noindent\textsf{\textbf{\color{teal}#1}}\par\nobreak\smallskip}

@@ -1,0 +1,639 @@
+\subsection{The exact openness thresholds}
+
+\begin{proposition}\label{de:first}
+The two superlevel sets in \cite[Section 4, question (2)]{yaari}
+are open for \(1\le n\le10\), on the nonzero parameter spaces or
+with the marked convention at zero.
+\end{proposition}
+\begin{proof}
+For \(n\le6\) use Corollary~\ref{co:gap}. For \(7\le n\le10\)
+the complement in the \(q\) coordinate is \(R_2\) or \(R_3\),
+since the least syllable count at a nonzero parameter is even.
+Every point of \(E_3\) is rational by \eqref{de:match}. Thus
+\(E_h\subseteq R_h\) for \(h=2,3\) by Proposition~\ref{co:short},
+and Theorem~\ref{de:closure} proves closedness in both spaces.
+\end{proof}
+
+\begin{theorem}\label{de:infinite}
+For \(k\ge4\), put \(d=\lfloor k/2\rfloor\), and take
+\[
+  a_0=\begin{cases}4&k=4,5,\\1&k\ge6.\end{cases}
+\]
+Let \(p\) be any prime at least \(4099\) for \(k=4,5\), or at least
+\(127\) for \(k\ge6\). Use the length \(k\) string
+\(\mathbf n_p=(a_0,-p,1,-1,1,-1,\ldots)\).
+The largest root \(q_p\) of \(D(\mathbf n_p;Y)\) has degree \(d\)
+and all its conjugates lie in \((0,4)\). It satisfies
+\[
+       m(q_p)=k,\qquad r(q_p)>2k+2,\qquad q_p\in R_k'\setminus R_k .
+\]
+For fixed \(k\) the roots \(q_p\) are distinct and tend to
+\(4\cos^2(\pi/(k-1))\).
+\end{theorem}
+
+\begin{proof}
+Write \(j=k-2\), \(\nu=k-2d\in\{0,1\}\), \(w=1/a_0\), and
+\(F_p=F_{\mathbf n_p}\) as in \eqref{de:match}. Set \(S_{-1}=0,\ S_0=1\)
+and \(S_i=xS_{i-1}-S_{i-2}\), so
+\(S_i(2\cos\theta)=\sin((i+1)\theta)/\sin\theta\).
+Splitting on the first two edges in \eqref{de:match} gives
+\begin{equation}\label{de:directpath}
+ x^\nu F_p(x^2)
+    =(x^2-w/p)S_j-(x/p)S_{j-1}
+    =(1-1/p)x^2 S_j+(S_{j+2}+(1-w)S_j)/p .
+\end{equation}
+This is the characteristic polynomial of the symmetric tridiagonal
+matrix with zero diagonal and successive off-diagonal entries
+\(\sqrt{w/p},1/\sqrt p,1,\ldots,1\), by expansion at the first row.
+Its roots are simple since an eigenvector is determined by its
+first coordinate. They occur in opposite pairs, with zero present
+only for odd \(k\). Thus all roots of \(F_p\) lie in \((0,4)\)
+by \eqref{co:root}. At \(x_0=2\cos(\pi/(j+1))\), we have
+\(S_j=0,\ S_{j-1}=1\). Consequently \(x_p=\sqrt{q_p}>x_0\)
+and \(x_p\to x_0\), since any subsequential limit is at least
+\(x_0\) and is a root of \(x^2S_j\). The recurrence precludes a
+common nonzero root of \(S_j,S_{j-1}\), so different primes give
+distinct roots.
+
+The polynomial \(D=(-1)^d a_0 p F_p\) is primitive, since the
+coefficient of \(Y^{d-1}\) in \(F_p\) is
+\(-\mu\), where \(\mu=j-1+(1+w)/p\).
+For \(k=4,5\) the respective polynomials \(D\) are
+\[
+       4pY^2-(4p+5)Y+1,\qquad 4pY^2-(8p+5)Y+6 .
+\]
+The discriminants \((4p+3)^2+16\) and \((8p-1)^2+24\)
+are nonsquares. For \(k\ge6\), if \(D\) were reducible it would
+have a nonconstant monic integral factor by Gauss's lemma.
+Let \(Y=x^2\) be a root of this factor. At every conjugate,
+\eqref{de:directpath} with \(w=1\) and the sine formula give
+\[
+        4\ \ge\ (4-Y) S_{j+2}^2
+          =(p-1)^2(4-Y)Y^2 S_j^2 .
+\]
+The factor \((4-Y)Y^2 S_j^2\) is a nonzero algebraic integer in
+\(\Q(Y)\), since \(S_j^2\) is an integral polynomial in \(Y\).
+Taking norms gives \(4\ge(p-1)^2\), impossible.
+Thus \(q_p\) has degree \(d\). Degree excludes any shorter string
+except possibly one of length \(2d\) for odd \(k\). In that case
+\(D(0)=a_0+d\), the sum of the odd-position digits. It cannot divide
+an even-length continuant with constant term one, by primitivity.
+Hence \(m(q_p)=k\).
+
+\smallskip
+\noindent\emph{A large digit in every half.}
+Suppose \(r(q_p)=2h\le2k+2\), taking a cyclically combined relation.
+Proposition~\ref{tr:degree} gives \(2d+1\le h\le k+1\).
+Put
+\[
+      M_a(x)=\begin{pmatrix}ax&-1\\1&0\end{pmatrix},
+      \qquad \rho=(-1)^h.
+\]
+At \(x=x_p\), conjugate by \(\operatorname{diag}(x,1)\)
+and start at \(B\). Since \(M_a M_b=-U(ax)L(-bx)\), this gives
+\begin{equation}\label{de:directtransfer}
+           M_{a_1}(x)\cdots M_{a_{2h}}(x)=\rho I
+\end{equation}
+with nonzero integral digits. Write \(M_H\) for the matrix of a
+string \(H\) and \(H^\circ\) for the string with its two ends omitted.
+The diagonal entries are \(K_H(x)\) and \(-K_{H^\circ}(x)\)
+for length at least two. The off-diagonal entries are minus the
+continuant of the prefix omitting the last digit and the continuant
+of the suffix omitting the first.
+
+Let \(C_H\) be the product of the digits of \(H\), and \(s_H\)
+the sum of the reciprocals of the products of consecutive digits
+within \(H\), without joining the ends. Take any consecutive half
+\(H\) in cyclic order and write \(H'\) for its complement.
+We have the polynomial and coefficient identities
+\begin{equation}\label{de:lowhalf}
+ K_H(x)+\rho K_{(H')^\circ}(x)=C_H x^{h-2d} F_p(x^2),\qquad
+ C_{(H')^\circ}=\rho C_H(s_H-\mu).
+\end{equation}
+Indeed the left side of the first identity vanishes at \(x_p\)
+by taking the top left entry after inverting the complementary
+product. It is odd for \(h=2d+1\), and for \(h=2d+2\) it is even
+with zero constant term since \(\rho=1\). Dividing out \(x^{h-2d}\)
+gives a polynomial of degree \(d\) in \(x^2\), as required.
+The second identity compares coefficients of \(x^{h-2}\).
+In particular \(p\mid C_H\) by primitivity of \(D\).
+Call a digit large if \(|a_i|\ge p\).
+There are at least two large digits, and each intervening string,
+called a gap, has length at most \(h-1\le j+2\).
+
+\smallskip
+\noindent\emph{Excluding \(h=5\) by a five-cycle.}
+Here \(k=4,5\). Put \(q=q_p\).
+Write the two halves as \(P,Q\), so \(M_Q=-\operatorname{adj}M_P\)
+at \(\sqrt q\). The two upper right entries coincide as polynomials,
+as do the two lower left entries. Indeed each difference has
+degree at most two in \(Y=x^2\), zero constant term, and a root
+at \(q\) of degree two. Write \(a,b\) for the diagonal entries
+of \(M_P\) and \(c,d'\) for those of \(M_Q\). If \(F\) is the monic
+minimal polynomial of \(q\), then \(a+d'=\alpha x F(x^2)\) and
+\(c+b=\beta x F(x^2)\) for nonzero rational constants, by parity
+and degree. The determinant identity \(ab=cd'\) gives
+\(c=s a,\ d'=b/s\) with \(s=\beta/\alpha\).
+
+Thus the digits of \(Q\) are those of \(P\) multiplied alternately
+by \(s,1/s\), starting at \(s\). This change produces just the
+indicated matrix entries by the recurrence, and the digits are
+uniquely recoverable over \(\Q(x)\). Indeed the ratio of the top
+left entry to the lower left entry has leading term \(a_1 x\)
+at infinity, recovering the first digit, and one can then strip
+off this first matrix and repeat.
+Write \(s=m/n\) in lowest terms. In the full word the odd digits
+are divisible by \(n\) and the even digits by \(m\).
+Consequently \(c_0 q=|mn|q\) is itself a ten-syllable relation
+parameter by diagonal conjugation and, if necessary, negating
+one generator's exponents. By Corollary~\ref{co:gap}, \(c_0q<4\).
+If \(c_0>1\), repeat the argument at \(c_0 q>2\), where the
+new scaling must have modulus one. Thus for \(k=4\) one may
+use \(c_0\in\{1,2,3\}\), and for \(k=5\) only \(c_0=1\),
+to obtain the identity
+\[
+     K_P(x)-\sigma K_{P^\circ}(x)
+         =\left(\prod_{i=1}^5 a_i\right)x F_{c_0q}(x^2),
+         \qquad \sigma=\pm1 ,
+\]
+with \(P=(a_1,\dots,a_5)\) and \(F_{c_0q}\) the monic minimal
+polynomial of \(c_0 q\).
+
+Give the edges of a five-cycle weights \(g_i=1/(a_i a_{i+1})\)
+for \(1\le i\le4\), and \(g_5=\sigma/(a_5 a_1)\). Write \(S\)
+for their sum and \(T\) for the sum of the products over pairs
+of disjoint edges. The displayed identity gives
+\(F_{c_0q}=Y^2-SY+T\), so
+\[
+ (S,T)=
+ \begin{cases}
+ (c_0+5c_0/(4p),c_0^2/(4p))& (k=4),\\
+ (2+5/(4p),6/(4p))& (k=5).
+ \end{cases}
+\]
+Thus \(p\mid\prod_i a_i\) since \(T\prod_i a_i\) is integral.
+
+Select a vertex whose digit is divisible by \(p\), and let
+\(u_1,u_2,u_3\) be the three edge weights in order on the remaining
+path. The two deleted weights have moduli at most \(1/p\). Writing
+\(s_0=c_0\) for \(k=4\), \(s_0=2\) for \(k=5\), we deduce
+\[
+     |u_1+u_2+u_3-s_0|\le6/p,\qquad |u_1u_3|\le7/p .
+\]
+After reversal if needed, \(|u_3|\le\sqrt{7/p}<1/20\), so
+\(|u_1+u_2-s_0|<1/16\). In particular \(s_0=3\) is excluded.
+As the weights are signed reciprocals of positive integers, either
+\(u_1=u_2=t=s_0/2\), or \(s_0=1\) and just one of \(u_1,u_2\)
+equals one.
+
+In the first case denote the other three weights in order by
+\(\alpha=u_3,\beta,\gamma\). The endpoint of \(u_3\) also incident
+to \(u_2\) has digit modulus at most two. Thus
+\(|\beta|\le2|u_3|/p\) and
+\[
+       |T-t(S-2t)|=|t\beta+\alpha\gamma|
+                        \le 3|u_3|/p<3/(20p).
+\]
+But the displayed values of \(S,T\) give at least \(1/(4p)\).
+
+In the remaining case \(k=4,c_0=1\). The endpoints of the unique
+edge of weight one have digits of modulus one. Along the other
+four edges write the weights as
+\[
+              1/A,\quad 1/(AM),\quad \kappa/(MD),\quad 1/D
+\]
+for signed integers \(A,M,D\) and \(\kappa=\pm1\).
+The three remaining digit moduli are \(|A|,|M|,|D|\), whence
+\(p\mid AMD\). Also \(|A|,|D|\ge16\), as each of the four weights
+has modulus at most \(1/16\). The equations for \(T,S-1=5T\) give
+\[
+ AMD=4p(D+\kappa A+\kappa+1+M),\qquad
+ (M-4)D+(M-4\kappa)A=5(M+\kappa+1).
+\]
+If \(\kappa=1\), \(M-4\) divides 30. Thus \(|M|\le34,\ |A+D|\le35\).
+This gives \(|AD|\le284p\), whereas \(p\mid AD\) and
+\(|A+D|\le35\) imply \(|AD|\ge p(p-35)\).
+
+For \(\kappa=-1\), let \(R=\max(|A|,|D|)\).
+If \(p\mid M\), then \(M(A+D-5)=4(D-A)\) gives \(p\le |M|\le8R\),
+since \(A+D-5=0\) would require \(A=D=5/2\).
+Hence \(|AD|\le40R\) by the first equation.
+The smaller modulus is at most 40, so \(R\le40+|A+D|\le45+8R/p\),
+contradicting \(R\ge p/8\).
+We may therefore assume \(p\mid A\), interchanging \(A,D\) and
+negating \(M\) if needed. Neither \(M=4\) nor \(M=-4\) allows
+integral solutions. The equations give
+\[
+          \frac A p=\frac{8}{M+4}+\frac{4(M-1)}{(M+4)D}.
+\]
+Thus \(|M+4|\le8+|M-1|/4\), giving \(|M|\le17\), and \(D\mid4(M-1)\).
+Since \(M=1\) gives \(A/p=8/5\), we have \(|D|\le72\). But then
+\(|A|\le5|M|+|M-4||D|<p\), impossible. This excludes \(h=5\).
+
+\smallskip
+\noindent\emph{A bound for a gap.}
+We now have \(h\ge6,\ j\ge3\). Put \(x=x_p\), so
+\(\sqrt2\le x_0<x<2\), with \(x_0>8/5\) for \(j\ge4\).
+For \(1\le i\le j-1\), \(S_i(x)\ge S_i(x_0)\ge1\) and
+\(0<S_{i-1}(x)/S_i(x)\le x\). Indeed \(S_i\) is monic with
+all roots below \(x_0\), the lower bound at \(x_0\) follows from
+the sine formula, and \(S_{i+1}>0\). By \eqref{de:directpath},
+\[
+ \delta:=\frac{S_j}{S_{j-1}}=\frac1{px-w/x}\in(0,1/p),\qquad
+ 1\le S_{j-1}=(1-x\delta+\delta^2)^{-1/2}<2 ,
+\]
+using \(S_{j-1}^2-S_jS_{j-2}=1\).
+
+Call a gap special if it contains \(j\) consecutive copies of
+\(\eta=1\) or of \(\eta=-1\). When \(j=3\), also call the following
+five-digit gaps special, allowing simultaneous negation.
+\begin{equation}\label{de:exceptional}
+    (1,1,2,1,1),\quad (2,1,1,2,1),\quad (1,2,1,1,2).
+\end{equation}
+For any other gap its matrix sends
+a column \((u,v)^{\mathsf T}\) with \(u\ne0\), \(|v/u|\le1/p\)
+to a column \((u',v')^{\mathsf T}\) satisfying
+\begin{equation}\label{de:directbound}
+                |u'|\ge |u|/2,\qquad |v'/u'|\le64 .
+\end{equation}
+We prove this for real columns, which suffice.
+
+First suppose that each run of equal unit digits has length at
+most \(j-2\). Read the factors in their order of action on the
+column, from right to left. On a run of \(l\) units of sign \(\eta\),
+write \(z=\eta v/u\) at the start. The first coordinate is multiplied
+in modulus by \(S_l-z S_{l-1}\), and the new signed ratio is
+\[
+             \frac{S_{l-1}-z S_{l-2}}{S_l-zS_{l-1}},
+\]
+provided the multiplier is positive. For \(z\le1/x\) and
+\(1\le l\le j-2\) the multiplier is at least \(S_{l+1}/x>1/2\).
+The ratio is positive and increases with \(z\) by
+\(S_{l-1}^2-S_l S_{l-2}=1\), so it is at most \(S_l/S_{l+1}\le x\).
+For \(z\le0\) the multiplier is at least one. This handles an
+initial run and any run beginning with a change of sign.
+
+Group each nonunit digit of sign \(\eta\) with its immediately
+following run of \(l\) units of that sign, allowing \(l=0\).
+If the incoming ratio has modulus at most \(x\), put
+\(t=|a|x-\eta v/u\ge x\). The first coordinate is multiplied
+in modulus by \(tS_l-S_{l-1}\ge S_{l+1}\ge1\).
+The new signed ratio is
+\((t S_{l-1}-S_{l-2})/(t S_l-S_{l-1})\) for \(l\ge1\),
+or \(1/t\) for \(l=0\). It is positive and at most \(x\) by the
+previous calculation with \(z=1/t\).
+Thus only the initial run can cost a factor of two, proving
+\eqref{de:directbound} in this case.
+
+It remains to handle a maximal run of \(j-1\) units of sign \(\eta\).
+There are at most three other digits in the gap. The recurrence gives
+\[
+ M_\eta^{j-1}
+    =\eta^{j-1} S_{j-1}(-M_\eta^{-2}+\eta\delta M_\eta^{-1}).
+\]
+After extracting the scalar, write the whole gap as
+\(T+\eta\delta E\), replacing the run by \(-M_\eta^{-2}\)
+in \(T\) and by \(M_\eta^{-1}\) in \(E\).
+Subtract \(\eta\) from each digit directly adjacent to the run.
+All altered digits remain nonzero by maximality. Let \(W\) be
+the product of the \(m\le3\) remaining matrices with those altered
+digits, and \(C\) the product of the absolute values of their
+digits, with the empty product equal to one. Direct multiplication
+gives
+\[
+ \begin{array}{c|c|c}
+ \text{neighbors of the run}&T&E\ \text{at and beside the run}\\ \hline
+ a,\ b&W&M_{a+b-\eta}\\
+ a\ \text{only on the left}&W U(-\eta x)&U((a-\eta)x)\\
+ b\ \text{only on the right}&L(\eta x)W&L((\eta-b)x)\\
+ \text{none}&-M_\eta^{-2}&M_\eta^{-1}.
+ \end{array}
+\]
+In the last column all factors farther from the run remain unchanged.
+
+We record the elementary estimates
+\[
+     |T_{11}|\ge 2C/3,\qquad
+     |T_{ab}|\le30 C,\qquad |E_{ab}|\le15 C\quad (a,b=1,2).
+\]
+Indeed \(T_{11}=W_{11}\). The top left entry after division by
+the signed digit product is \(1,x,x^2-1/(a b)\) or
+\(x^3-x/(a b)-x/(b c)\) for the respective altered strings.
+This is at least \(S_m(x)\ge1\) when \(m\le j-1\).
+In the remaining case \(j=m=3\), three identical unit digits in
+the altered string would have to equal \(\eta\), since no altered
+neighbor can be \(-\eta\). This gives exactly \eqref{de:exceptional}.
+Otherwise \(1/(ab)+1/(bc)\le3/2\), giving a lower bound of
+\(x^3-3x/2\ge x/2>2/3\).
+Entrywise, for up to three digits \(|W|/C\) is bounded by
+\(\left(\begin{smallmatrix}12&5\\5&2\end{smallmatrix}\right)\),
+and for up to two by
+\(\left(\begin{smallmatrix}5&2\\2&1\end{smallmatrix}\right)\),
+by multiplying with \(x\le2\).
+The table now gives the bounds, using
+\(|a+b-\eta|\le3|a-\eta||b-\eta|\) with at most one other digit
+in its first row. Thus the first coordinate after removing the
+scalar has modulus at least
+\(C|u|(|T_{11}|/C-30/p-15(1+1/p)/p)>C|u|/2\),
+using \(p\ge4099\) when \(j=3\) and \(|T_{11}|\ge C\) otherwise.
+The second has modulus at most
+\(C|u|(30+15/p)(1+1/p)<31 C|u|\).
+As \(S_{j-1}\ge1\), this proves \eqref{de:directbound}.
+
+\smallskip
+\noindent\emph{Two special gaps.}
+A large digit sends \(|v/u|\le64\) to \(|v'/u'|\le1/p\),
+multiplying the modulus of the first coordinate by at least
+\(px-64\ge p\). If there is no special gap, rotate
+\eqref{de:directtransfer} to act first by a large digit.
+Starting with \((1,0)^{\mathsf T}\), we get growth by a factor
+at least \(p/2\) per large digit, impossible.
+If just one gap is special, its complementary product starts
+and ends at large digits. The same calculation shows that its
+top left entry has modulus at least \(p^2/2\). But this modulus
+equals the modulus of the bottom right entry of the special gap
+by \eqref{de:directtransfer}. The latter is at most \(4p+4\).
+For \eqref{de:exceptional} its modulus is at most \(4^3+8\) directly.
+Otherwise, after removing the two end digits the remaining string
+is a constant unit run of length \(j-2,j-1\) or \(j\), or a run
+of length \(j-1\) with a single extra digit of modulus less than
+\(p\) at one end. Use \(S_j<2/p,\ S_{j-1}<2,\ S_{j-2}<4\)
+in the recurrence. This is a contradiction.
+
+\smallskip
+\noindent\emph{Eliminating the five-digit exceptions.}
+Suppose now that \(j=3\) and that one special gap \(W\) is
+as in \eqref{de:exceptional}. Then \(h=6,\ p\ge4099\).
+Write the cycle as \((a,W,b,Q)\), with \(Q\) of length five.
+Both \(a,b\) are divisible by \(p\)
+by \eqref{de:lowhalf}. Write \(C=C_W,\ D=C_Q,\ t=s_W-2>0\).
+Then
+\[
+ C_{(Q_1,\ldots,Q_4)}
+       =a C(t-5/(4p))+C/W_1,\qquad
+ C_{(Q_2,\ldots,Q_5)}
+       =b C(t-5/(4p))+C/W_5
+\]
+by applying \eqref{de:lowhalf} on the two sides of \(W\).
+Both moduli exceed \(p\), since \(|Ct|=2,\ |C|\le4\).
+Thus \(Q\) cannot itself be one of the exceptions in
+\eqref{de:exceptional}. It must contain a special gap by the
+preceding argument, hence a unit triple \((\tau,\tau,\tau)\). For a five-digit string \(R\) write
+\(l_R=R_1+R_3+R_5\). Directly
+\[
+        l_W-C(s_W-2)=Ct,\qquad l_Q-D(s_Q-2)=\tau .
+\]
+The second identity holds in each of the three possible placements
+of the unit triple. Also \(K_Q+K_W=(D+C)x F_p(x^2)\).
+Indeed the bottom right entry of \(M_a M_W M_b\) is \(-K_W\),
+so the sum vanishes at \(x_p\), and parity and degree suffice.
+Comparing coefficients of \(x\) and \(x^3\) with \(v=F_p(0)=3/(2p)\) gives
+\[
+          \tau+Ct=(D+C)(v-\mu+2)=(D+C)/(4p).
+\]
+Thus \(|D|\le12p+4\), excluding a central unit triple in \(Q\),
+since both four-digit products then have moduli greater than \(p\)
+and their overlapping digits have modulus one.
+After reversal if necessary, \(Q_5=\tau\). Reversal is allowed
+because \(M_a^{\mathsf T}=\operatorname{diag}(1,-1) M_a
+\operatorname{diag}(1,-1)\). We obtain
+\[
+   \tau\big(4p(\tau+Ct)-C\big)
+             =\tau D=a C(t-5/(4p))+C/W_1 .
+\]
+The integer \(m=a/p\) is nonzero, with
+\(|m|\le(12p+8)/(2p-5)\le7\). Therefore
+\[
+ p\big(4\tau(\tau+Ct)-mCt\big)=\tau C+C/W_1-5mC/4.
+\]
+The left side is a multiple of \(p\), whereas the right side has
+modulus at most 43. This gives \(5m/4=\tau+1/W_1\), impossible
+for \(|W_1|=1,2\).
+
+\smallskip
+\noindent\emph{At most six remaining digits.}
+Select one block of \(j\) equal unit digits in each of two special
+gaps. In cyclic order they have signs \(\sigma,\tau\) and are
+separated by strings \(P,Q\) of lengths \(r,s\) with \(1\le r\le s\),
+after rotating if necessary. Each separating product contains a
+large digit. We have \(r+s=2h-2j=6\), except that for odd \(j\)
+and \(h=2d+1\) the sum is four. At \(x=x_p\), put
+\[
+ z=px-w/x,\quad
+ G_\sigma=\begin{pmatrix}1&-\sigma z\\ \sigma z&1+w-px^2\end{pmatrix},
+ \quad
+ B_p(Y)=p(p-1)Y^2+(1+w-2pw)Y+w^2 .
+\]
+The recurrence and \eqref{de:directpath} give
+\(M_\sigma^j=\sigma^j S_j G_\sigma\).
+As \(\det M_\sigma=1\), we have
+\(S_j^2 B_p(x^2)/x^2=1\). Thus
+\[
+         G_\sigma M_P G_\tau
+                =\rho(\sigma\tau)^j B_p(x^2) M_Q^{-1}/x^2 .
+\]
+Compare top left entries, writing \(Y=x^2=q_p\) and
+\(\omega=\rho(\sigma\tau)^{j+1}\).
+
+If \(r=1\), write \(P=(a)\). After multiplication by \(x\)
+the equation is
+\[
+ (a-(\sigma+\tau)p)Y+(\sigma+\tau)w
+        =-\rho(\sigma\tau)^j B_p(Y) K_{Q^\circ}(x)/x.
+\]
+For \(s=3\) this is a nontrivial quadratic, impossible since
+\(r+s=4\) requires \(d\ge3\) after excluding \(h=5\).
+For \(s=5\) the last quotient is \(bceY-b-e\) for the three
+inner digits \(b,c,e\). When \(d\ge3\), the resulting cubic could
+vanish only for \(d=3\), when it would be proportional to \(F_p\).
+Then \(w=1\). Comparing ratios of the second leading coefficient to
+the leading coefficient gives \((b+e)/(bce)=j-1\), impossible
+since the left side has modulus at most two and \(j\ge4\).
+
+For \(d=2\) we have \(j=3,\ w=1/4,\ \rho=1\). Here
+\(B_p(Y)\equiv p(2p-1-w)Y+(1+w)^2-p(1+2w)\pmod {F_p}\).
+The constant term after reduction, divided by \(\sigma\tau\), gives
+\[
+ p(1+2w)(b+e-2bce)+(1+w)(1+2w)bce
+                       -(1+w)^2(b+e)+(\sigma+\tau)w=0.
+\]
+Dividing by \(bce\) shows \(|(b+e)/(bce)-2|\le6/p<1/2\).
+The two summands are signed reciprocals of positive integers,
+so \(b=c=e=\eta=\pm1\). Then \((\sigma+\tau)w=\eta(1+w)\),
+impossible.
+
+If \(r=s=2\), we have \(d\ge3,\ w=1,\ \omega=-1\).
+Write \(P=(a,c)\), \(A=\sigma a-p,\ C=\tau c-p\).
+Multiplication by \(x^2/(\sigma\tau)\) gives
+\[
+          (AY+1)(CY+1)-\sigma\tau Y=B_p(Y).
+\]
+Comparing coefficients yields \(AC=p(p-1)\) and
+\(A+C=\sigma\tau-2(p-1)\).
+For \(\sigma\tau=1\) the discriminant is \(9-8p<0\).
+For \(\sigma\tau=-1\) one of \(A,C\) equals \(-p\), which would
+force a zero digit.
+
+If \(r=2,\ s=4\), write \(Q=(d_1,b,e,f)\).
+Take the windows \(H\) consisting of \(P\) preceded by \(i\) copies
+of \(\sigma\) and followed by \(j+1-i\) copies of \(\tau\),
+\(1\le i\le j\). Each window has length \(h=j+3\) and the same
+sum \(s_H\). The ratios \(C_{(H')^\circ}/C_H\) therefore coincide
+by \eqref{de:lowhalf}. Comparing \(i=1,2\) gives \(d_1=\tau\),
+and comparing \(i=j-1,j\) gives \(f=\sigma\).
+Sliding the first block back one position reduces to \(r=s=3\).
+
+\smallskip
+\noindent\emph{Two separating triples.}
+Let \(P=(a,b,c)\), let \(e\) be \(\omega\) times the middle digit
+of \(Q\), and put
+\(U=\sigma a,\ V=\tau c,\ A=U-p,\ C=V-p\).
+The top left equation multiplied by \(x/(\sigma\tau)\) gives
+\begin{equation}\label{de:lowquad}
+ b(AY+w)(CY+w)-\tau(AY+w)-\sigma(CY+w)+e B_p(Y)=0 .
+\end{equation}
+Its coefficients must all vanish for \(d\ge3\).
+We show the same for \(d=2\).
+Here \(j=3,\ \omega=1\), so write \(Q=(d_1,e,f)\) and put
+\[
+        X=\tau d_1,\quad Z=\sigma f,\quad
+        N=b+e,\qquad D_0=(N-4(\sigma+\tau))/24 .
+\]
+Using \eqref{de:lowhalf} for the four windows consisting of \(P\)
+preceded by \(i\) copies of \(\sigma\) and followed by \(3-i\)
+copies of \(\tau\), \(0\le i\le3\), yields
+\[
+          L:=bUV+eXZ=bU+eX=bV+eZ.
+\]
+Indeed the change in \(s_H\) from \(i=1\) to \(0\) is \(1-1/U\),
+giving \(eZ(1-X)=bV(U-1)\). The change from \(i=2\) to \(3\)
+gives \(eX(1-Z)=bU(V-1)\).
+
+The constant coefficient in \eqref{de:lowquad} is \(pD_0 F_p(0)\),
+so its left side as a polynomial equals \(pD_0 F_p\).
+Its leading coefficient and that of
+the analogous identity exchanging the two triples give
+\[
+ \begin{aligned}
+   bUV &=p\big(b(U+V)-pN+e+D_0\big),\\
+   eXZ &=p\big(e(X+Z)-pN+b+D_0\big).
+ \end{aligned}
+\]
+Adding yields \(L=pN-2pD_0/(2p-1)\).
+Also \(bN UV=L(b(U+V)+e-L)\), by expanding
+\((L-bU)(L-bV)=e^2XZ\). Substitution gives \(2D_0 bUV=D_0 L\).
+
+If \(D_0\ne0\), then \(2bUV=L=2eXZ\). It follows that
+\(e=b(2U-1)(2V-1)\) and \(b=e(2X-1)(2Z-1)\).
+All four factors have modulus one, forcing \(U=V=X=Z=1\)
+since all digits are nonzero. Hence \(b=e,\ L=N\ne0\).
+This contradicts \(L=pN-2pD_0/(2p-1)\), as \(|D_0/N|\le5/24\).
+We conclude \(D_0=0\), so all coefficients vanish.
+
+\smallskip
+\noindent\emph{The final integer equations.}
+For either value of \(a_0\), vanishing of the coefficients in
+\eqref{de:lowquad} gives
+\begin{align*}
+ b+e&=a_0(\sigma+\tau),\\
+ (b-a_0\tau)A+(b-a_0\sigma)C&=e(2p-a_0-1),\\
+ bAC&=-ep(p-1).
+\end{align*}
+For \(\sigma=\tau\), \(b=a_0\sigma\) is impossible and
+\[
+ (b-a_0\sigma)^2(A-C)^2
+    =\frac e b\big(eb((a_0+1)^2-4a_0p)+4a_0^2p(p-1)\big).
+\]
+Thus \(e/b>0\) and \(|b|,|e|<2a_0\).
+For \(\sigma=-\tau\), \(e=-b\) and \(AC=p(p-1)\).
+The case \(|b|=a_0\) would force one of \(A,C\) to be
+\(-p+(a_0+1)/2\). This is a half-integer for \(a_0=4\), and
+for \(a_0=1\) the other number would be \(-p\), forcing a zero
+digit. If \(|b|>a_0\), both \(A,C\) are negative. By primality
+the two positive numbers \(-A,-C\) are \(lp,(p-1)/l\) in some
+order with \(l\mid p-1\). The choice \(l=1\) would again force
+a zero digit. For \(l\ge2\) the middle equation gives
+\[
+      |b|=a_0\frac{(l^2-1)p+1}{(l-1)^2p+(a_0+1)l-1}
+                       <a_0\frac{l+1}{l-1}\le3a_0 .
+\]
+
+Thus \(|b|,|e|<3a_0\) in all cases, and both linear coefficients
+are nonzero. By primality \(p\) divides one of \(A,C\), say
+\(A\) after interchanging \(A,C\) and \(\sigma,\tau\) if needed.
+Write \(A=pt,\ C=-e(p-1)/(bt)\) with \(t\) a nonzero integer.
+The linear equation gives
+\[
+         |bt|\le |e|(3|b|+a_0),\qquad
+                p\mid (a_0+1)bt+b-a_0\sigma ,
+\]
+the latter by clearing denominators and using \(p\nmid e\).
+The integer on the right has modulus at most 31 when \(a_0=1\)
+and at most 2050 when \(a_0=4\). Hence it vanishes and
+\(t=(a_0\sigma-b)/((a_0+1)b)\).
+Its modulus is at most one and equality requires \(t=-1\),
+which would make \(U=0\). This final contradiction proves
+\(r(q_p)>2k+2\). The closure assertion follows from
+Theorem~\ref{de:closure}.
+\end{proof}
+
+\begin{corollary}\label{de:thresholds}
+In the normalization of \cite[Section 4, question (2)]{yaari}, both
+\(U_n\) and \(V_n\) are open exactly for \(1\le n\le10\), on the
+nonzero parameter spaces or with the marked convention at zero.
+For every \(n\) both contain a dense open subset of the respective
+space, and \(U_n\) contains a dense set of rational numbers.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{de:first} handles \(n\le10\).
+For each \(k\ge4\), Theorem~\ref{de:infinite} supplies
+a real witness \(\lambda=q_p/2\) at \(n=2k+3,2k+4\), since the
+least syllable count is even at nonzero relation parameters.
+The density assertions follow from Theorem~\ref{de:closure}.
+\end{proof}
+
+\begin{corollary}[The lower semicontinuous envelope]\label{de:envelope}
+In either \(\R\) or \(\C\), with the marked values at zero,
+\[
+       \lim_{\epsilon\downarrow0}\inf_{|z-q|<\epsilon} r(z)
+                =\min\{r(q),\,2m(q)+2\}.
+\]
+On the real line the set where \(r\) fails to be lower semicontinuous
+is a countable set of algebraic irrationals dense in \([-4,4]\).
+More precisely, at every real conjugate \(y\) of any \(q_p\) in
+Theorem~\ref{de:infinite} there are real \(z\to y\) with
+\(r(z)=2k+2<r(y)\). For any interval \(I\subset(0,4)\), the number
+of these conjugates in \(I\), for a given \(k,p\), is
+\[
+                d\int_I\frac{dt}{\pi\sqrt{t(4-t)}}+O(1)
+\]
+with an absolute implied constant.
+\end{corollary}
+\begin{proof}
+The sublevel set at \(2h+2\) of the left side is
+\(\overline{R_h}\), since the finite values of \(r\) are integers.
+Theorem~\ref{de:closure} identifies this with the corresponding
+sublevel set of the right side. This suffices for \(h\ge2\)
+because off zero \(r\ge6\) is even when finite and \(m\ge2\).
+At zero the formula is immediate. Thus failure occurs exactly
+when \(r(q)>2m(q)+2\), which excludes rationals by
+Proposition~\ref{co:short} and requires a continuant root.
+
+Both \(m\) and \(r\) are unchanged under algebraic conjugation,
+as every test for a fixed string or word uses integral polynomials.
+Thus every conjugate \(y\) has \(m(y)=k\) and \(r(y)>2k+2\).
+It belongs to \(\overline{R_k}\) but not to \(\overline{R_{k-1}}\),
+so an approaching sequence can have \(r(z)=2k+2\) throughout.
+
+For the count, delete the first two rows and columns of the
+tridiagonal matrix in \eqref{de:directpath}. The resulting matrix
+has eigenvalues \(2\cos(i\pi/(k-1))\), \(1\le i\le k-2\).
+By eigenvalue interlacing the count in \(\sqrt I\) changes by at
+most two. Each positive eigenvalue of the original matrix gives
+exactly one conjugate by squaring. Counting the equally spaced
+angles in \((0,\pi/2)\) and substituting \(t=4\cos^2\theta\)
+gives the displayed estimate. This proves density on \([0,4]\)
+by taking \(k\to\infty\), and inverting one generator gives the
+reflected interval. The real locus of failure is the same under
+either choice of ambient space by the envelope formula.
+\end{proof}

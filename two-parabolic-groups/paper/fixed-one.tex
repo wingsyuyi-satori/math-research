@@ -1,0 +1,112 @@
+\begin{lemma}\label{ar:closure-gap}
+Let \(w=|\mu(K)|\) be the number of roots of unity in \(K\).
+If \(|S_{z_k}|\ge2\) and \(\Gamma_{z_k}\) is arithmetic, then \(\Gamma_{z_k}\) is
+normal in \(\mathcal C_k\) and \(\mathcal C_k/\Gamma_{z_k}\) is cyclic
+of order dividing \(w\).
+\end{lemma}
+\begin{proof}
+Theorem~\ref{ar:closure} handles all cases except the totally
+imaginary integer ring. In this case put \(G=\SL(\mathcal O_K)\),
+\(\Gamma=\Gamma_{z_k}\), and let \(D\) be the kernel from
+the profinite completion \(\widehat G\) onto the congruence
+completion. By Serre \cite[Sections~2.5--2.6, corollary to Proposition~5 and
+Theorem~2(a)]{ar:serre}, \(D\) is central and cyclic of order \(w\), since \(\mathcal O_K\) has infinitely many units.
+For the closure \(\widehat\Gamma\) in \(\widehat G\) we have
+\[
+          G\cap\widehat\Gamma=\Gamma,\qquad
+          \mathcal C_k=G\cap D\widehat\Gamma.
+\]
+Indeed a finite-index subgroup is closed in the profinite
+topology, and the image of its profinite closure is compact
+and dense in its congruence closure. By centrality, \(\widehat\Gamma\) is
+normal in \(D\widehat\Gamma\). The intersection with \(G\) meets
+each open coset there by density. Hence
+\[
+    \mathcal C_k/\Gamma\simeq D\widehat\Gamma/\widehat\Gamma
+       \simeq D/(D\cap\widehat\Gamma).
+\]
+\end{proof}
+
+\begin{corollary}[One fixed membership test]\label{ar:fixedtests}
+Let \(H,\beta\) be as in Theorem~\ref{ar:closure}. Suppose \(K\)
+has at least two archimedean places. One can compute a unit
+\(v\in\mathcal O_K^\times\) of infinite order such that the single
+matrix
+\[
+                 h=U(\beta)D(v)U(-\beta)
+\]
+satisfies, simultaneously for all \(k\ge1\),
+\[
+       \Gamma_{z_k}\text{ is arithmetic}
+         \quad\Longleftrightarrow\quad h\in\Gamma_{z_k}.
+\]
+For a real quadratic field one may also use the single translation
+\(U(H\beta)\).
+\end{corollary}
+\begin{proof}
+Choose a unit \(u\) of infinite order such that
+\[
+        u\equiv1\bmod H\mathcal O_K,\qquad
+        [K:\Q(u^a)]\le2\quad\text{for every }a\ge1 .
+\]
+Indeed, if \(F\subset K\) and \([K:F]\ge3\), each archimedean
+place of \(F\) has at least two extensions to \(K\), since each
+local degree is at most two. By Dirichlet's unit theorem
+\cite[Theorem~15.12]{ar:dirichlet}, the units of \(F\) thus have
+strictly smaller rank than those of \(K\). In the nonzero rational
+vector space \(\mathcal O_K^\times\otimes_{\Z}\Q\), choose a
+nonzero vector outside the spans of these finitely many subfield
+unit groups. Clear denominators to obtain a unit. If a positive
+power lay in such an \(F\), it would be a unit of \(\mathcal O_F\),
+contrary to the choice. A further positive power gives the required
+congruence.
+
+Set \(e=w\) with \(w\) as in Lemma~\ref{ar:closure-gap} and put
+\(v=u^e\). Equivalently one can find \(u\) by enumerating integral
+units subject to the congruence, \(u^w\ne1\) and the single degree
+test \([K:\Q(u^{2e})]\le2\). The argument above ensures termination.
+The integer \(w\) can be found by testing for primitive roots of
+unity of orders \(n\le2[K:\Q]^2\), since
+\(\varphi(n)^2\ge n/2\) by the prime-power formula.
+If \(K\) has a real place, one may take \(e=1\) instead.
+
+The matrix \(h_0=U(\beta)D(u)U(-\beta)\) lies in the principal
+kernel of level \(H\), hence in every \(\mathcal C_k\).
+If \(\Gamma_{z_k}\) is arithmetic, Lemma~\ref{ar:closure-gap}
+shows that the quotient by this group in \(\mathcal C_k\) has order dividing \(w\).
+Therefore \(h=h_0^e\) belongs to \(\Gamma_{z_k}\). When \(K\) has a
+real place, Theorem~\ref{ar:closure} gives this directly for \(h_0\).
+
+Conversely, suppose \(h\in\Gamma_{z_k}\). Conjugating translations
+by \(h\) shows that \(V_{z_k}\) is stable under
+\(F=\Q[v^2]=\Q(v^2)\). The reflection identity
+\eqref{ar:reflect} gives \(2(1-v^2)\beta\in M_{z_k}\).
+Since \(v^2\ne1\), we obtain \(1,\beta\in V_{z_k}\).
+Now \(F(\beta)=K\) and \([K:F]\le2\), so \(V_{z_k}=K\).
+Proposition~\ref{ar:span} gives arithmeticity.
+For real quadratic \(K\), necessity of \(U(H\beta)\) follows from
+Theorem~\ref{ar:closure}, and sufficiency follows from
+Proposition~\ref{ar:span} using \(1,H\beta\).
+\end{proof}
+
+When \(K\) has just one archimedean place and \(S_{z_k}\) contains
+a finite place, one matrix still suffices, now depending on the
+finite places in \(S_{z_k}\). Choose \(v\in\mathcal O_K\) generating
+a positive power of the product of the corresponding prime ideals,
+using finiteness of the class group
+\cite[Corollary~14.22]{ar:class}. It is an infinite-order unit in
+\(\mathcal A_k\). Replace it by a positive power so that
+\(v\equiv1\bmod H\mathcal A_k\).
+For \(h=U(\beta)D(v)U(-\beta)\), necessity follows from
+Theorem~\ref{ar:closure}. Conversely, the same reflection argument
+gives \(V_{z_k}=K\), since \([K:\Q]\le2\). Thus \(M_{z_k}\) and
+\(z_k M_{z_k}\) both contain \(m\mathcal O_K\) for some \(m\ge1\).
+They are stable under \(v^{\pm2}\) by conjugation of upper
+translations by \(h^{\pm1}\). Hence both contain
+\[
+       \bigcup_{i\ge0}m v^{-2i}\mathcal O_K
+          =m\mathcal O_K[1/v]=m\mathcal A_k .
+\]
+Conjugation by \(T_{z_k}\) and \eqref{ar:vl} give arithmeticity.
+These criteria do not decide matrix membership and do not cover
+the case \(|S_{z_k}|=1\).

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Palomar.Arithmeticity.Challenge",
+  "solution_module": "Palomar.Arithmeticity.Solution",
+  "theorem_names": [
+    "Audit.squareTranslation",
+    "Audit.integralTarget",
+    "Audit.denominatorLifting",
+    "Audit.allShifts",
+    "Audit.prescribedTarget",
+    "Audit.innerSpectrum",
+    "Audit.exactEven",
+    "Audit.shortestShift",
+    "Audit.shortestZero",
+    "Audit.shortestDegree",
+    "Audit.parabolicReduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

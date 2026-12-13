@@ -1,0 +1,211 @@
+\subsection{Arithmetic parameters approaching rational and quadratic points}
+
+We retain \(A=L(q)\), \(B=U(1)\). For a nonintegral rational \(q\)
+write \(q\in\mathcal C_S\) for the congruence equality in
+Theorem~\ref{ar:smilga-families}. We use the same criterion for
+membership as in that theorem.
+
+\begin{proposition}[Two equal first columns]\label{ar:columns}
+Let \(a,b,c,d,e,f,j\) be nonzero integers with
+\[
+          a+c=d+f,\qquad abc=def,\qquad a\ne d.
+\]
+Put
+\[
+          q=\frac1{jd}-\frac1{ja}-\frac1{ab}-\frac1{bc}.
+\]
+If \(q\ne0\), then
+\begin{equation}\label{ar:column-shift}
+ (B^j A^a B^b A^c)^{-1} A^d B^e A^f
+              =U\left(-\frac{jad}{cf}\right).
+\end{equation}
+In particular, if \(q\notin\Z\) and \(cf\nmid jad\), then
+\(q\in\mathcal C_S\).
+\end{proposition}
+
+\begin{proof}
+Write \(Y=a+c+abcq=d+f+defq\). The definition of \(q\) gives
+\[
+                 Y=\frac{bc(a-d)}{jd}\ne0,\qquad jY=ef-bc.
+\]
+Both matrices \(B^j A^a B^b A^c\) and \(A^d B^e A^f\) have
+first column \((1+efq,qY)^{\mathsf T}\). The lower right entries
+are \(1+abq\) and \(1+deq\), respectively. Thus the second
+matrix is the first multiplied on the right by
+\(U((de-ab)/Y)\), giving \eqref{ar:column-shift}.
+\end{proof}
+
+\begin{corollary}\label{ar:onestep}
+Every nonzero one-step relation number is an accumulation point
+of nonintegral rational parameters in \(\mathcal C_S\).
+The approximating parameters admit an upper translation by a
+noninteger given by a word of seven syllables.
+\end{corollary}
+
+\begin{proof}
+By \cite[Proposition~7.2]{ar:hao}, the target can be written
+as \(q_0=1/(jd)-1/(ja)\) with \(a,d,j\) nonzero integers and
+\(a\ne d\). Take \(c\) a large positive integer and put
+\[
+ f=a+c-d,\qquad b=df,\qquad e=ac.
+\]
+Proposition~\ref{ar:columns} gives
+\[
+ q=q_0-\frac{a+c}{adc(a+c-d)},\qquad
+ -\frac{jad}{cf}=-\frac{jad}{c(a+c-d)} .
+\]
+The first quantity approaches \(q_0\) without equalling it for
+large \(c\), so it is eventually nonintegral. The second tends
+to zero through nonzero values.
+\end{proof}
+
+For comparison, \cite[Theorem~2]{buyalos} gives accumulation
+of non-free rational parameters at the same one-step points.
+We next vary the two integer exponents in the palindrome used
+for the Pell family.
+
+\begin{theorem}[A binary quadratic form]\label{ar:binpell}
+Let \(r,s\) be nonzero integers. If \(x,t\) are integers with
+\(t>1\) and
+\begin{equation}\label{ar:pell-form}
+       2t^2-2(r+s)tx+rsx^2=E,\qquad E\in\{1,-1,2,-2\},
+\end{equation}
+then \(q=x/t\in\mathcal C_S\).
+Whenever \(D=r^2+s^2\) is not a square, each of the numbers
+\[
+                  \frac{r+s\pm\sqrt{D}}{rs}
+\]
+is an accumulation point of such parameters with \(E=2\).
+\end{theorem}
+
+\begin{proof}
+The square of \(\gcd(x,t)\) divides \(E\), so \(q\) is reduced
+and nonintegral. In particular \(q\ne0\). Completing the square
+gives \((q-1/r-1/s)^2=1/r^2+1/s^2+E/(rst^2)\), whence
+\(|q|\le 2+\sqrt{5/2}<4\). Interchange \(r,s\) if necessary
+so that \(s\) is even whenever \(rs\) is even.
+
+Put \(G=A^{-1}B^r A^{-1}\), \(W=GB^sG\), and
+\[
+ P=2-2(r+s)q+rsq^2=E/t^2,\qquad
+ C=q(rq-2)P,\qquad M=-\frac{2r+s-rsq}{P}.
+\]
+Then
+\begin{equation}\label{ar:general-pal}
+             W=U(-M)L(C)U(-M).
+\end{equation}
+Indeed \(G\) has both diagonal entries \(1-rq\), upper right
+entry \(r\) and lower left entry \(q(rq-2)\). Multiplication
+gives \(W_{21}=C\) and \(W_{11}=W_{22}=1-MC\).
+For the nonvanishing of \(C\), choose a prime \(p\mid t\)
+with \(p\nmid r\). Any odd prime divisor of \(t\) works by
+\eqref{ar:pell-form}. If \(t\) is a power of two and \(r\)
+were even, \(s\) would be even too, forcing \(4\mid E\).
+It follows that
+\[
+  C/q=\frac{E(rx-2t)}{t^3},\qquad
+  v_p(C/q)=v_p(E)-3v_p(t)<0.
+\]
+In particular \(C\ne0\), so the remaining entry of
+\eqref{ar:general-pal} follows from the determinant.
+
+If \(|E|=1\) or \(s\) is even, then
+\(M=-t((2r+s)t-rsx)/E\) is integral. Thus
+\(L(C)\in\Gamma_q\) and \(C/q\notin\Z\), as required.
+
+In the remaining case both \(r,s\) are odd and \(E=2\epsilon\)
+with \(\epsilon=\pm1\). Equation~\eqref{ar:pell-form} forces
+\(x=2u\) even and \(t\) odd. Now \(2M\in\Z\) and
+\[
+            C=\frac{8\epsilon u(ru-t)}{t^4}.
+\]
+By \eqref{ar:general-pal}, the conjugate
+\(U(-M)\Gamma_q U(M)\) contains \(U(1)\) and
+\(L(C)=U(-M)(B^{2M}W)U(M)\). Moreover
+\begin{align*}
+ t^4-1&=(t^2-\epsilon)(t^2+\epsilon)\\
+      &=4u(ru-t)\big((r+s)t-rsu\big)(su-t).
+\end{align*}
+The last two factors have opposite parity, so \(8u(ru-t)\)
+divides \(t^4-1\). With \(v=t^4\), both \(v-1\) and \(v^{-1}-1\)
+are integral multiples of \(C\). Hence this conjugate contains
+\[
+        L(v-1)U(1)L(v^{-1}-1)U(-v)
+             =\operatorname{diag}(v^{-1},v).
+\]
+It contains \(U(v^{-2})\), which is fixed by the translation
+undoing the conjugacy. This proves the congruence equality.
+
+Finally let \(D\) be nonsquare. Take positive solutions of
+\(w^2-Du^2=1\) with \(u\to\infty\), given by Pell's theorem.
+Set \(x=2u\), \(t=(r+s)u\pm w\). These satisfy
+\eqref{ar:pell-form} with \(E=2\). Each choice has
+\(|t|\to\infty\), since \((r+s)^2-D=2rs\ne0\). Negate
+\((x,t)\) together if needed. The quotients tend to
+\(2/(r+s\pm\sqrt D)=(r+s\mp\sqrt D)/(rs)\).
+The limits are irrational, giving infinitely many distinct
+parameters on each branch.
+\end{proof}
+
+For \(r=s=1\) the limits are \(2\pm\sqrt2\). For \(r=1\)
+and odd \(s\ge3\), \(s^2+1\) is nonsquare and the two limits
+are the roots of \(sX^2-2(s+1)X+2\). Their reciprocals are
+not algebraic integers, since their monic minimal polynomial is
+\(X^2-(s+1)X+s/2\). In particular these limits do not arise
+as roots of the integral quadratic polynomials with constant
+term \(1\) in \cite[Theorem~E]{ar:hao}.
+
+\subsection{Geometric sums and consecutive Pell ratios}
+
+\begin{corollary}\label{ar:buyalos}
+All nonzero parameters in \cite[Propositions~15, 17 and 19]{buyalos}
+satisfy the congruence equality of Theorem~\ref{ar:smilga-families}.
+More generally, for any integers \(x,t\) with \(t>1\),
+\[
+          t^2+2xt-x^2\in\{1,-1,2,-2\}
+          \quad\Longrightarrow\quad x/t\in\mathcal C_S .
+\]
+\end{corollary}
+
+\begin{proof}
+For the two geometric sums take \(k>1\), as \(k=1\) gives zero.
+The first has \(q=k^{1-s}-k^{-l}\), \(l\ge s\ge1\). The second
+has \(q=(k-1)\sum_{i=0}^l k^{-s-2i}\), \(s\ge2,\ l\ge1\).
+In the respective cases put
+\[
+       (m,N)=(k^{s-1},k^{l-s+1})\quad\text{or}\quad
+       (m,N)=\big(k^{s-2}(k+1),k^{2l+2}\big).
+\]
+In each case \(mq=1-1/N\). Since \(q=1/m-1/(mN)\), both
+geometric families already follow from \cite[Proposition~7.2]{ar:hao}.
+Here is a direct word. The subgroup generated by
+\(A^m\) and \(B\) contains
+\[
+       L(N-1)U(1)L(N^{-1}-1)U(-N)
+                   =\operatorname{diag}(N^{-1},N),
+\]
+so it contains \(U(N^{-2})\).
+
+For the quadratic form let \(q=x/t\), \(J=1+2q-q^2\).
+The form is \(t^2J\) and as above \(x,t\) are coprime.
+Here \(J\ne0\) and \(|J|\le2/t^2<1\).
+The matrix \(V=A^{-1}B^{-1}AB^{-1}A\) has entries
+\[
+    V_{11}=1-3q+q^2,\quad V_{22}=1+q-q^2,\quad V_{21}=qJ.
+\]
+Consequently
+\[
+              U((3-q)/J)\,V\,U((q-1)/J)=L(qJ).
+\]
+Both upper translations have integral parameters, since their
+numerators after clearing denominators are \(t(3t-x)\) and
+\(t(x-t)\), and \(x,t\) are both odd if \(|t^2J|=2\).
+This proves the assertion.
+
+Finally, the pairs \((x,t)=(P_{k+1},P_k)\) and
+\((H_{k+1},H_k)\) start at \((1,0)\) and \((1,1)\)
+for \(k=0\), respectively. The shift
+\((x,t)\mapsto(2x+t,x)\) negates \(t^2+2xt-x^2\).
+Thus the two families in \cite[Proposition~19]{buyalos}
+are included, with integral values handled as before.
+\end{proof}

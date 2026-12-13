@@ -1,0 +1,162 @@
+\subsection{Norm growth for words with an omitted pattern}\label{bd:expansion}
+
+Use the Euclidean operator norm. Throughout this subsection we fix
+\(q_*\in\mathcal R'\). Let \(\mathcal B\) be a collection of nonempty
+reduced words, closed under taking nonempty contiguous blocks of
+whole syllables. A cut is taken between two syllables, so that the
+two letters at the cut have different generator names. We say that
+a line through the identity is a limit at cuts if its two rays from
+the identity arise as prefix limits of \(X_i^{-1}\) and \(Y_i\)
+at cuts \(X_i\mid Y_i\) with \(X_iY_i\in\mathcal B\).
+Both lengths in letters must tend to infinity.
+
+\begin{lemma}\label{bd:expand}
+Suppose no limit at cuts of \(\mathcal B\) has the same ideal
+image at both ends. There are a neighborhood \(D\) of \(q_*\)
+and a real \(\lambda>1\) such that
+\[
+        \|\rho_q(Z)\|\ge \lambda^{s(Z)}
+        \qquad(q\in D,\ Z\in\mathcal B),
+\]
+where \(s(Z)\) counts syllables. No bound on the exponents is needed.
+\end{lemma}
+
+\begin{proof}
+At the base point there is \(\delta>0\) such that
+\begin{equation}\label{bd:sep}
+ \frac{\|\rho_*(XY)\|}{\|\rho_*(X)\|\|\rho_*(Y)\|}\ge\delta
+           \qquad(XY\in\mathcal B)
+\end{equation}
+at every cut, where \(\rho_*=\rho_{q_*}\).
+Indeed, if the ratio tends to zero, both norms tend to infinity,
+since \(\|g^{-1}\|=\|g\|\) in \(\SL(\C)\). The two lengths tend
+to infinity as well. Pass to subsequences giving two prefix limits.
+These ends are distinct since the cut is reduced. With the standard
+base point \(o\) in \(\mathbb H^3\), one has
+\(d(o,go)=2\log\|g\|\) by singular value decomposition.
+The negative logarithm of the ratio is the Gromov product of
+\(\rho_*(X^{-1})o\) and \(\rho_*(Y)o\) at \(o\).
+Its divergence forces the two ideal images to agree, by the
+continuous orbit extension established in the proof of
+Proposition~\ref{ct:twoends}. This contradicts the hypothesis.
+
+Take \(0<c<1/8\) with \(2c<\delta\). By discreteness and
+faithfulness there are only finitely many words of norm at most
+\(8/c\) at \(q_*\). Choose \(h\ge1\) so that all words with
+at least \(h\) syllables have norm greater than \(8/c\) there.
+Every nonempty reduced word has norm strictly larger than one
+there, since the intersection of the discrete image with the
+compact unitary group is finite and the image is torsion-free.
+
+We next justify the following uniform estimates for \(q\) in a
+neighborhood of \(q_*\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,nosep]
+\item For \(1\le s(X)<h\) the norm is greater than some fixed \(b>1\).
+\item For \(h\le s(X)\le2h\) the norm is greater than \(4/c\).
+\item At cuts in \(\mathcal B\) with \(h\le s(X),s(Y)\le2h\)
+the ratio in \eqref{bd:sep} at \(q\) is greater than \(c\).
+\end{enumerate}
+Only the last assertion needs the restriction to \(\mathcal B\).
+
+For each fixed number of syllables and initial generator let
+\[
+  E=\{0\}\cup\{1/n:n\in\Z\setminus\{0\}\},\qquad
+  T(q,t)=\prod_i(t_i I+N_i(q)),\qquad t_i\in E,
+\]
+where \(I+N_i(q)\) is the indicated lower or upper generator.
+For \(t_i=1/n_i\) the matrix is the word matrix multiplied by
+\(\prod_i t_i\). For all \(t\), including those with zeros,
+\(T(q_*,t)\ne0\).
+In fact a factor at zero has rank one with identical kernel and
+image, the indicated cusp line. Between two successive zero factors
+the intervening finite word cannot carry the second cusp line to
+the first. For different types of cusps this would conjugate their
+maximal parabolic subgroups to one another. For equal types the
+intervening word starts and ends in the other generator and cannot
+belong to the cyclic stabilizer. The empty intervening word occurs
+only for different types. This proves nonvanishing by multiplication
+of rank-one factors, since all remaining end factors are invertible.
+
+Now \(\|T(q_*,t)\|>\prod_i|t_i|\) holds on a compact set, so we
+can increase the coefficient one slightly, uniformly for all the
+short types, and then vary \(q\) a little. The same argument with
+\(4/c\) proves (b). In (c) take the closure of the tuples from
+admissible pairs of blocks. The ratio is unchanged by the
+normalizing scalars and extends continuously to this compact set,
+where it is at least \(\delta\). This proves all three assertions.
+
+For completeness consider a product of \(r\) blocks \(X_i\), now
+denoting their matrices, satisfying (b) and (c) at adjacent pairs.
+Write \(\widehat X=X/\|X\|\) for \(X\ne0\).
+For any triple \(X,Y,Z\) of determinant-one matrices, put
+\(\alpha=\|\widehat X\widehat Y\|\), \(\gamma=\|\widehat Y\widehat Z\|\)
+and \(\sigma=\|Y\|\). Then
+\begin{equation}\label{bd:svd}
+        \|\widehat X\widehat Y\widehat Z\|
+                  \ge\alpha\gamma-3\sigma^{-2}.
+\end{equation}
+Indeed a rank-one matrix \(uv^*\) with unit \(u,v\) approximates
+\(\widehat Y\) to within \(\sigma^{-2}\). The corresponding
+three-factor norm is the product of the two adjacent norms.
+Each of the three norms changes by at most \(\sigma^{-2}\) and all
+are at most one. This proves \eqref{bd:svd}. If \(\alpha\ge c/2\),
+\(\gamma\ge c\) and \(\sigma\ge4/c\), division by \(\alpha\)
+gives \(\|\widehat{XY}\widehat Z\|\ge c-6c/16>c/2\).
+Starting with the first pair, induction gives
+\begin{equation}\label{bd:avalanche}
+           \|X_1\cdots X_r\|\ge(c/2)^{r-1}\prod_i\|X_i\|>2^r .
+\end{equation}
+Any word with \(s\ge h\) syllables splits into such blocks of
+length \(h\) through \(2h\) in syllables, by appending a short
+remainder to the last block. Closure under blocks guarantees (c).
+Take \(\lambda=\min(b^{1/h},2^{1/(2h)})\).
+\end{proof}
+
+In particular a geometrically finite boundary point must have an
+additional cusp. Otherwise at a change of generator no two ideal
+images could coincide by the geometrically finite case of
+Proposition~\ref{ct:twoends}. Apply Lemma~\ref{bd:expand} to all
+nonempty reduced words. The uniform norm gap from one would give
+an entire neighborhood of faithful discrete representations.
+At most one additional cusp is possible since the four-holed sphere
+supports at most one disjoint nonparallel essential nonperipheral
+curve. Conversely the presence of this extra cusp forces geometric
+finiteness, by the pairs of pants argument above.
+
+\paragraph{Effective certification}
+Here is a precise search procedure for the families used below.
+Fix finitely many forbidden blocks of complete unit syllables and
+take \(\mathcal B\) to consist of words containing none of them.
+In (a)--(c) the number of syllables is bounded. For each exponent
+distinguish \(1,-1\) and all other nonzero integers. These choices
+determine every avoidance test even at a cut. In the third class
+test \(1/n\) individually for \(2\le |n|<J\), and allow the entire
+real interval \([-1/J,1/J]\) for the remaining reciprocals.
+Use \(\|T(q,t)\|>b\prod |t_i|\), or its analogue with \(4/c\),
+and clear the positive norm denominators in (c). These are finite
+real algebraic tests on a closed rational rectangle in the parameter
+plane, by quantifier elimination. The norm is semialgebraic, since
+its square is the larger eigenvalue of \(T^*T\).
+
+Enumerate \(h,J\ge2\), rational \(0<c<1/8,\ b>1\) and rectangles
+by increasing description length. Return the interiors on which all
+tests pass. Every such rectangle certifies avoidance of projective
+relations in \(\mathcal B\). If the hypothesis of the lemma holds
+at \(q_*\), one of these interiors contains \(q_*\).
+Indeed choose the constants with strict margins, on a sufficiently
+small closed rectangle. If the interval tests kept failing as
+\(J\to\infty\), a convergent subsequence of bad tuples for some
+fixed pattern of exponent classes would limit to an allowed tuple
+of reciprocals or zeros. The unit classes stay fixed and every
+nonunit tail limit is allowed. This contradicts the strict margins.
+
+For the unrestricted unit-run conclusion forbid all blocks of
+\(N\) consecutive complete unit syllables. Dovetail the searches
+for all \(N\). Given an effectively presented sequence \(q_i\to q_*\)
+one may at stage \(i\) retain the largest \(N\) so far certified on
+an open rectangle containing a closed error box of radius at most
+\(2^{-i}\) about an approximation to \(q_i\) enclosing \(q_i\).
+Use zero if no test succeeds. For each fixed \(N\) some successful
+rectangle contains the limit in its interior, so these lower bounds
+tend to infinity. This construction needs neither a rate of
+convergence nor a decision procedure for the boundary.

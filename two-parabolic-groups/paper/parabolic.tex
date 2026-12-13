@@ -1,0 +1,197 @@
+\section{A trace criterion with one parabolic generator}\label{pa:sec}
+
+A single parabolic generator suffices for a complete rational test.
+We first give the statement for determinant one, where the input
+consists of two rational traces and the trace of the product.
+Write \(U(s)=\left(\begin{smallmatrix}1&s\\0&1\end{smallmatrix}\right)\)
+and \(L(s)=\left(\begin{smallmatrix}1&0\\s&1\end{smallmatrix}\right)\).
+A pair is called free if it freely generates a free group of rank two.
+
+\begin{theorem}[One parabolic]\label{pa:trace}
+Let \(X,Y\in\SL(\Q)\) with \(\operatorname{tr}Y=2\), and put
+\[
+         t=\operatorname{tr} X,\qquad
+         d=\operatorname{tr}(XY)-\operatorname{tr}X.
+\]
+Then the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item The pair \(X,Y\) is free.
+\item \(d\ne0\) and \(|t+nd|\ge2\) for every \(n\in\Z\).
+\item \(D=|d|>0\) and, writing \(n_0=\lceil(2-t)/D\rceil\),
+\[
+                       2\le t+n_0D\le D-2 .
+\]
+\end{enumerate}
+In fact \(\operatorname{tr}(XY^n)=t+nd\). For \(d\ne0\) failure of
+the test gives a group that is not abstractly free.
+\end{theorem}
+
+For \(X=L(q)\), \(Y=U(1)\) we have \(t=2\), \(d=q\).
+Thus the test reduces to \(|q|\ge4\).
+It also gives the rational classification for the family in
+\cite[Section 4, question (3)]{yaari}.
+\begin{corollary}\label{pa:yaari}
+If \(\lambda\in\Q\), then
+\[
+ A'_\lambda=\begin{pmatrix}1+2\lambda&2\\ \lambda&1\end{pmatrix},
+ \qquad B_2=\begin{pmatrix}1&0\\2&1\end{pmatrix}
+\]
+freely generate precisely when \(\lambda\in 2\Z\).
+\end{corollary}
+\begin{proof}
+The trace and step are \(2+2\lambda\) and \(4\), so (iii)
+requires that some term of the progression be exactly \(2\).
+\end{proof}
+
+\subsection{The obstruction from an elliptic element}
+
+The free part of the test will follow from disjoint intervals,
+a special case of the classical free and discrete region for a
+three-holed sphere \cite[Theorem 4.1.1]{goldmantrace}.
+The direction using the rational result is the exclusion of
+infinite-order elliptic elements in the presence of a parabolic.
+
+\begin{lemma}\label{pa:ell}
+A subgroup of \(\mathrm{PGL}_2(\Q)\) containing both a nonidentity
+parabolic and an orientation-preserving elliptic element cannot be free.
+\end{lemma}
+\begin{proof}
+A nonidentity element of finite order gives the conclusion immediately.
+Otherwise choose rational coordinates so the parabolic is \(U(s)\),
+where \(s\in\Q^\times\). Use a real determinant-one lift \(E\)
+of the elliptic element. There are positive powers approaching \(I\),
+by conjugating to rotations and using compactness. If
+\(E^j=\left(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\right)\),
+then \(c\ne0\), since an infinite-order elliptic power has no real
+fixed point. Moreover \(c^2\in\Q\), since \(E^j\) is a rational
+matrix divided by the square root of its determinant. We have
+\[
+ E^j U(s) E^{-j} =
+   \begin{pmatrix}1-acs&a^2s\\-c^2s&1+acs\end{pmatrix}.
+\]
+In the basis with columns \((sc,0)^{\mathsf T},(a,c)^{\mathsf T}\),
+this matrix and \(U(s)\) become \(L(-(sc)^2)\) and \(U(1)\).
+Choose a return with \(0<|sc|<2\). By
+Corollary~\ref{rel:rational} the pair has a relation. Its projective
+image is noncommutative because the two parabolics have distinct
+fixed points. The Hopf property therefore excludes abstract freeness
+for this subgroup as well. A subgroup of a free group would be free.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:trace}]
+Since \((Y-I)^2=0\), we have \(Y^n=I+n(Y-I)\) for every integer
+\(n\), proving the progression formula. It suffices to test
+projective freeness. Indeed a nontrivial word evaluating to a scalar
+has a nontrivial commutator in the abstract free group with at least
+one generator, since the center is trivial. This commutator gives a
+linear relation.
+
+If \(Y=I\) the conclusion is immediate. Otherwise choose coordinates
+with \(Y=U(s)\), \(s\ne0\). Then \(d=sX_{21}\). For \(d=0\)
+the pair is triangular and generates a solvable group.
+For \(d\ne0\) the matrices do not commute, even projectively, since
+\(X\) moves the unique fixed point of \(Y\). Whenever an entry of
+the progression lies in \((-2,2)\), use Lemma~\ref{pa:ell}.
+Thus (i) implies (ii). Replacing \(Y\) by \(Y^{-1}\) if necessary
+makes the step \(D>0\). The entry \(t+n_0D\) is the first at least
+\(2\). Its predecessor must be at most \(-2\), which proves the
+equivalence with (iii).
+
+For sufficiency we give an explicit normalization. Choose a nonzero
+vector \(v\) fixed by \(Y\). The vectors \(v,Xv-tv\) form a basis,
+since \(d\ne0\). In that basis the two matrices are
+\[
+         S(t)=\begin{pmatrix}t&-1\\1&0\end{pmatrix},
+                       \qquad U(D),
+\]
+by Cayley--Hamilton and the trace formula. Replace the first
+generator by \(Y^{n_0}X\), an invertible change of free generators.
+It has the same form with parameter \(T=t+n_0D\).
+On the real projective line the new generators act as \(z\mapsto
+T-1/z\) and \(z\mapsto z+D\). Assign the four open intervals
+\[
+ (T-1,T+1),\quad (-1,1),\quad (T+1,\infty),\quad (-\infty,-1)
+\]
+in order to the first generator, its inverse, the second generator
+and its inverse. They are disjoint by (iii). Each letter takes every
+interval other than that assigned to its inverse into its own.
+For a reduced nonempty word, start in an interval different from the
+one for its first letter and the one for the inverse of its last
+letter. The word moves the point. This proves (i), including equality
+at either end of the strip. The claim about abstract freeness for
+\(d\ne0\) follows from noncommutation and the Hopf property.
+\end{proof}
+
+The same proof applies when \(X,Y\in\SL(\C)\),
+\(\operatorname{tr}Y=2\) and \(t,d\) are rational. Indeed, in the
+transverse case the normalized pair itself has rational entries.
+In the Lean proof the small-return step uses a rational grid on
+the ellipse \(u^2-tuv+v^2=1\) for \(|t|<2\), applied to the first
+columns of powers of \(S(t)\). The determinant of two nearby columns
+is the lower left entry of a positive power. A zero determinant
+causes no problem because the two conjugate shears then commute.
+
+\subsection{Either sign of the determinant}
+
+For a matrix of negative determinant one can still decide freeness
+with rational operations, but the relevant elliptic element may now be
+a product of two orientation-reversing elements.
+
+\begin{theorem}\label{pa:gl}
+Let \(A,B\in\mathrm{GL}_2(\Q)\), with \(B\) projectively parabolic.
+Set \(Y=2B/\operatorname{tr} B\) and put
+\[
+ T=\operatorname{tr}A,\quad
+ H=|\operatorname{tr}(AY)-T|,\quad
+ R=T-H\lfloor T/H\rfloor\quad(H>0).
+\]
+For \(H=0\) there is a relation. Otherwise \(0\le R<H\).
+The pair is free, equivalently projectively free, precisely under
+the following condition.
+\[
+\begin{array}{ll}
+       \det A>0 & \min(R,H-R)^2\ge4\det A,\\
+       \det A<0 & R(H-R)\ge4|\det A|.
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+The reduction to projective freeness and the case \(H=0\)
+are as above. Put \(s=\sqrt{|\det A|}\) and \(\epsilon=\operatorname{sgn}(\det A)\).
+Use \(X=A/s\), invert \(Y\) to make the step positive as needed
+and take the basis \(v,Xv-(T/s)v\). The new second generator is
+\(U(D)\), \(D=H/s\). By a left multiplication by a power of it,
+make the first generator
+\[
+           V(t)=\begin{pmatrix}t&-\epsilon\\1&0\end{pmatrix},
+                    \qquad t=R/s\in[0,D).
+\]
+For \(\epsilon=1\) the two terms bracketing zero are
+\(t,t-D\), and the previous proof applies. In using
+Lemma~\ref{pa:ell} take the elliptic word in the original rational
+projective group, before the real change of basis.
+
+For \(\epsilon=-1\) the case \(t=0\) gives an involution.
+If \(0<t(D-t)<4\), then \(V(t)V(t-D)\) has determinant one
+and trace \(2-t(D-t)\), so the same lemma applies.
+Finally suppose \(t(D-t)\ge4\). Put \(u=2/t,\ v=t/2\), so
+\(v+1/u=t\) and \(u+1/v\le D-t\). The matrix \(V(t)\) acts by \(z\mapsto t+1/z\).
+Take
+\[
+             I_-=(-u,v),\qquad I_+=(t-1/u,t+1/v).
+\]
+The map \(V(t)\) takes the exterior of the closed interval
+\(\overline{I_-}\) into \(I_+\), and its inverse takes the exterior
+of \(\overline{I_+}\) into \(I_-\). The other two intervals are
+\((t+1/v,\infty)\) and \((-\infty,-u)\) for \(U(D)\) and
+\(U(-D)\). The two displayed conditions on \(u,v\) give the four
+interval inclusions as before, proving freeness.
+\end{proof}
+
+For example the pairs
+\[
+        \left(\begin{pmatrix}1&1\\1&0\end{pmatrix},U(D)\right)
+\]
+with positive integral \(D\) are free exactly for \(D\ge5\).
+The program \texttt{scripts/parabolic.py} implements the trace test
+with rational arithmetic.

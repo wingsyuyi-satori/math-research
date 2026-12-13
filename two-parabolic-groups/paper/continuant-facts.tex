@@ -1,0 +1,130 @@
+\begin{theorem}[Rational interval with normalization]\label{co:iff}
+For \(q\in\Q\) and any \(u\in\C\) satisfying \(u^2=-q\), the following
+conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \(|q|<4\).
+\item \(K_k(u)=0\) for some list of nonzero integers.
+\item For a list of nonzero integers of odd length \(k=2l+1\ge5\),
+\(D_k(q)=0,\ D_{k-1}(q)=1\).
+\end{enumerate}
+In (iii), both choices of \(u\) simultaneously satisfy
+\(K_k(u)=0,\ K_{k-1}(u)=(-1)^l\).
+For \(q\ne0\) the list in (iii) can be extracted from any nonempty
+reduced relation \(w\), with \(k<\sigma(w)\) and \(\|\mathbf n\|_1<|w|\).
+\end{theorem}
+
+\begin{proof}
+First take \(q\ne0\). By Corollary~\ref{rel:rational}, (i) gives a
+relation. The extraction works over \(\C\) whenever such a relation is
+given. Group maximal powers together. The first power can be assumed
+to be of \(a\) since conjugation by
+\(\left(\begin{smallmatrix}0&1\\q&0\end{smallmatrix}\right)\)
+interchanges the generators. Remove this power. If the remaining number
+of powers is even, also remove the last, which is of \(a\).
+The remaining alternating product begins and ends with a power of \(B\).
+It is a power of \(A_q\), possibly the zeroth. It is nonempty since
+neither generator has finite order.
+For \(k\) odd the first row of
+\(W=B^{n_1} A_q^{n_2}\cdots B^{n_k}\) is
+\((D_{k-1},D_k)\), as one sees by multiplying successively by the
+two shears. Hence (iii) holds, with the stated strict bounds on the list.
+Length one would require \(n_1=0\), and length three would require
+\(1+qn_1n_2=1\). For \(q=0\) use \((1,1,1,1,-2)\) directly.
+Equation~\eqref{co:change} proves (iii) implies (ii).
+
+To see (ii) implies (i), we prove the more precise root estimate
+\begin{equation}\label{co:root}
+       |u|\le 2\cos \frac{\pi}{k+1}.
+\end{equation}
+Let \(v_i=|K_{i-1}(u)|\) for \(0\le i\le k+1\).
+Then \(v_0=v_{k+1}=0,\ v_1=1\), and
+\(|u|v_i\le v_{i-1}+v_{i+1}\), since \(|n_i|\ge1\).
+Multiply by \(\sin(i\theta)>0\) for \(\theta=\pi/(k+1)\) and
+\(1\le i\le k\), and sum. The sine addition formula gives
+\[
+ |u|\sum_i v_i\sin(i\theta)
+    \le 2\cos\theta\sum_i v_i\sin(i\theta).
+\]
+The sum is positive. In particular \(|q|=|u|^2<4\).
+\end{proof}
+
+The exclusion of zero in the usual formulation of the group problem has
+a simple reason. At zero the lower generator is the identity, so the marked
+pair is dependent while the image group is infinite cyclic.
+The equivalence with the other generalized Chebyshev tests of
+\cite[Theorem A]{cjkl} follows for nonzero rational parameters by their
+theorem. The additional normalization above gives an especially convenient
+integer search. Enumerate lists in increasing order of positive weight and
+test (iii) exactly. There are finitely many signed compositions at each
+weight. The function \(\texttt{LU.Continuant.witness}\) terminates for
+every input satisfying (i) and minimizes weight among lists passing
+\emph{both} tests with the required odd length. This does not assert
+minimal degree or minimal length of the associated group relation.
+
+\begin{corollary}[Separation from the endpoints]\label{co:gap}
+For every \(q\in\C\setminus\{0\}\) and every nonempty reduced relation,
+\(r=\sigma(w)\) satisfies
+\[
+ r\ge6,\qquad |q|\le4\cos^2(\pi/r),\qquad (4-|q|)r^2\ge36 .
+\]
+In particular \(q_n=4-1/n^2\), \(n\ge1\), admits a relation and every
+relation has at least \(6n\) syllables. Equality holds when \(n=1\).
+\end{corollary}
+\begin{proof}
+Use the extracted list and \(k+1\le r\) in \eqref{co:root}.
+Concavity gives \(\sin x\ge3x/\pi\) on \([0,\pi/6]\).
+Thus \(4-|q|\ge4\sin^2(\pi/r)\ge36/r^2\).
+For \(q=3\) the trace of \(A_3B^{-1}\) is \(-1\), so its cube is the
+identity. This word has six syllables.
+\end{proof}
+
+\subsection{Recovering shortest words}
+
+Let \(r(q)\) and \(\ell(q)\) be the least syllable and letter counts of
+nonempty reduced relations for \(q\ne0\). We give them the value \(+\infty\)
+when there is no relation. Define \(m(q)\) as the least length of a list
+satisfying (ii), with the same convention. These definitions are independent
+of the sign chosen for \(u\).
+
+\begin{proposition}\label{co:short}
+For a list of odd length \(k\ge5\), put
+\(e=D((n_2,\ldots,n_{k-1});q)\). Minimize over the lists in (iii)
+for which \(e\in\Z\setminus\{0\}\). Then for any nonzero complex parameter
+\[
+       r(q)=\min (k+1),\qquad
+       \ell(q)=\min\bigl(\|\mathbf n\|_1+|e|\bigr).
+\]
+When \(m(q)<\infty\),
+\[
+   m(q)+1\le r(q)\le 4(m(q)+1).
+\]
+For rational \(q\) the upper bound improves to \(2(m(q)+1)\).
+\end{proposition}
+
+\begin{proof}
+In (iii) the first row of \(W\) is \((1,0)\) and its lower left entry
+is \(qe\), again by alternating multiplication. Thus \(W=A_q^e\)
+whenever \(e\) is integral. Appending \(a^{-e}\) gives both upper
+bounds in the minimum formulas. Conversely cyclically reduce a relation
+and, if the first and last powers have the same generator, rotate and
+combine them. This never increases either length. The result has even
+syllable count, is still nonempty, and after a cyclic rotation has the form
+\(W a^j\) with \(j\ne0\) and \(W\) beginning and ending with powers of
+\(b\). Its list satisfies (iii) and \(e=-j\). This proves the formulas
+by starting separately with a minimizer for each length.
+
+For a list giving \(m(q)=k\), start its alternating word \(W\) at \(b\).
+When \(k\) is odd, \(D_k=0\) says that \(W\) fixes \(0\). When \(k\) is
+even, \(D_k=0\) says that \(W\) sends \(\infty\) to \(0\).
+Accordingly let \(s=a\) or \(s=b\). Then \(WsW^{-1}\) evaluates to a
+nonidentity lower unipotent \(L(c)\). The formal commutator of
+\(WsW^{-1}\) with \(a\) is reduced at all junctions and has \(4(k+1)\)
+syllables. For rational \(q\), write \(c/q=i/j\) with \(ij\ne0\).
+The word \(Ws^j W^{-1} a^{-i}\) is a reduced relation with \(2(k+1)\)
+syllables. The lower bound follows from extraction.
+\end{proof}
+
+For example, the list \((2,-1,1,-1,2)\) at \(q=5/2\) has
+\(D_5=0,\ D_4=1\), but \(e=1/2\). The extra integrality condition in
+the minimum formulas cannot be dropped just because the parameter is
+rational. The commutator construction still applies.

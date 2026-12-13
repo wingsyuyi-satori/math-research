@@ -1,0 +1,121 @@
+\subsection{Prescribing an inner continuant}\label{ar:spectrum}
+
+Let \(z\in\C^\times\). For a list \(\mathbf n\) of length \(k\ge2\) write \(D,D_L,D_R,D_I\)
+for the four values of the recursion in Section~\ref{co:sec}, on the
+whole list, on deletion of the last digit, on deletion of the first,
+and on deletion of both. In particular \(D_L=D_{k-1}\) for a list
+of length \(k\). We continue to require all digits to be nonzero.
+Define
+\[
+ \mathcal I_z=\{D_I \mid k\ge5\text{ odd},\ D=0,\ D_L=1\},
+ \qquad M_z=\{x\in\C\mid U(x)\in\Gamma_z\}.
+\]
+The entries of the generators ensure that \(M_z\subseteq\Z[z]\).
+The interval test in Theorem~\ref{co:iff} asks whether the first
+set is nonempty. One can also prescribe its value exactly.
+
+\begin{theorem}[Inner values and matrix membership]\label{ar:inner}
+If the pair \(A_z,B\) freely generates, then \(\mathcal I_z\)
+is empty. Otherwise \(\mathcal I_z=M_z\). In the latter case,
+each of the following two arrays, with lists of the indicated
+parity, ranges over every element of \(\Gamma_z\) even if one
+imposes an arbitrary lower bound on the length. The two arrays are
+\[
+ \begin{pmatrix}D_R&D_I\\zD&D_L\end{pmatrix}
+     \quad(k\text{ odd}),\qquad
+ \begin{pmatrix}D_I&D_R\\zD_L&D\end{pmatrix}
+     \quad(k\text{ even}).
+\]
+In particular every allowed inner value occurs at unbounded lengths.
+\end{theorem}
+\begin{proof}
+The arrays are the alternating words starting with a power of
+\(A_z\), by multiplication. An odd list with \(D=0,D_L=1\)
+represents \(U(D_I)\), since the determinant forces \(D_R=1\).
+Commuting this word with \(B\) gives a nonempty reduced relation,
+as the word starts and ends at \(A_z\). This proves the free case
+and \(\mathcal I_z\subseteq M_z\).
+
+Given a relation, the cyclic reduction in
+Proposition~\ref{co:short} and interchange of the generators
+give a reduced word \(W\) starting and ending at \(A_z\), with
+value \(U(j)\) for a nonzero integer \(j\). Indeed, after rotation
+remove a terminal power \(B^{-j}\) from the cyclically reduced
+relation. Now
+\[
+                 R=W B W^{-1} B^{-2} W B W^{-1}
+\]
+is a reduced word for \(I\), starting and ending at \(A_z\).
+Its interchange \(R'\) starts and ends at \(B\). Take any reduced
+representative of a given element. If it starts with \(B\), prepend
+\(R\). For the empty word start instead with \(R\).
+When the last block has the wrong type, append the identity word
+starting and ending at the desired type. All junctions are between
+different generators. Prepending any number of copies of \(RR'\)
+preserves both endpoint types and increases the length without
+bound. Applied to \(U(x)\) with odd length, this proves the
+reverse inclusion.
+\end{proof}
+
+\begin{corollary}[A trichotomy]\label{ar:trichotomy}
+For a reduced \(q=s/t\in\Q^\times\), \(t>0\), one has
+\[
+ \mathcal I_q=
+ \begin{cases}
+   \varnothing & |q|\ge4,\\
+   \Z & |q|<4,\quad t=1\text{ or }\Gamma_q\text{ nonarithmetic},\\
+   R_t & |q|<4,\quad t>1,\quad\Gamma_q\text{ arithmetic}.
+ \end{cases}
+\]
+For \(|q|<4\), \(t>1\), the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \(\Gamma_q\) is arithmetic.
+\item \(1/t\) occurs as the exact value \(D_I\) with \(D=0,D_L=1\)
+on an odd list.
+\item Every \(a,b,c,d\in R_t\) with \(ad-bc=1\),
+\(a,d\in1+sR_t\), \(c\in sR_t\) occurs with
+\[
+                 (D_R,D_I,D,D_L)=(a,b,c/q,d)
+\]
+on an odd list.
+\end{enumerate}
+In (ii) and (iii) one can in addition require any lower bound on
+the length.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{co:iff} and Theorem~\ref{ar:inner}.
+If \(t=1\), integrality gives \(M_q=\Z\). If \(t>1\),
+Theorem~\ref{ar:lift} gives \(M_q=R_t\) in the arithmetic case
+and \(M_q=\Z\) otherwise. It also characterizes the full group
+in (iii). Taking \(a=d=1,c=0,b=1/t\) there gives (ii).
+\end{proof}
+
+There is a short conversion when the initial normalized return
+already has the desired value modulo \(\Z\). Suppose the odd word
+\(W\) has \(k\) syllables, starts and ends at \(A_z\), and equals
+\(U(y)\). For \(x-y\in\Z\) choose nonzero integers \(a,b\) with
+\(a+b=x-y\). Then
+\[
+                       W B^a W B^b W^{-1}
+\]
+has \(3k+2\) syllables and exact inner value \(x\).
+This procedure changes the integral part only. Theorem~\ref{ar:lift}
+supplies the separate change of denominator.
+
+\begin{corollary}[A slice with one diagonal entry fixed]\label{ar:slice}
+Suppose \(q=s/t\) is reduced, \(0<|q|<4\) and \(t>1\).
+Over odd lists with \(D_L=1\) the ordered pairs \((D_I,D)\)
+range over \(R_t^2\) in the arithmetic case. In the other case
+their set is
+\[
+      \{(x,y)\in\Q^2 \mid nx\in\Z,\quad y-wx\in\Z\}
+\]
+for the \(n,w\) of Proposition~\ref{ar:adjacent}. In particular,
+arithmeticity is equivalent to unbounded reduced denominators of
+\(D\) subject to \(D_L=1\), without requiring \(D=0\).
+\end{corollary}
+\begin{proof}
+The odd array is \(U(D_I)L(qD)\) when \(D_L=1\).
+Apply Theorem~\ref{ar:inner}, Theorem~\ref{ar:lift} and
+Proposition~\ref{ar:adjacent}.
+\end{proof}

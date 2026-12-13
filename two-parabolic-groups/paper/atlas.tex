@@ -1,0 +1,77 @@
+\subsection{Two tables of rational certificates}\label{ru:atlas}
+
+The preceding examples fit into two finite searches. Their bounds
+are on the number of powers. A single exponent can be very large.
+
+\begin{theorem}[Finite certificates]\label{ru:finite}
+Take all reduced \(q=s/t\) with \(0<s<4t\).
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item For \(1\le t\le22\), \(m(q)\le51\) and \(r(q)\le100\).
+There are \(599\) inputs. For each one the two bounds are witnessed
+by an odd list and an even word, respectively.
+\item For \(2\le t\le100\), every input admits an odd list of
+length at most \(555\) with terminal value zero and either a
+preceding value different from \(\pm1\) or a nonintegral inner
+continuant. In particular all \(12\,172\) groups equal the subgroup
+of \(\SL(\Z[1/t])\) fixing the first basis vector modulo \(s\),
+of index \(s^2\prod_{p\mid s}(1-p^{-2})\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Verification]
+For (i) the data are in \code{LUPlus/Continuant/Atlas22.lean}.
+The theorem \code{full\_range22} checks the list of indices against
+a filter on all pairs, and \code{verified22} checks the lists.
+The integer recurrence in \code{IntegerCheck.lean} multiplies both
+members of the continuant pair by \(t^i\) after \(i\) steps.
+Theorems \code{zeroCheck\_root} and \code{matrixCheck\_spec} convert
+the tests to a polynomial zero and an identity of rational matrices.
+The nonintegral inputs also pass the extra test in (ii). The script
+\code{scripts/atlas.py} checks the same \(14\,691\) digits by direct
+rational arithmetic.
+
+For (ii) use the separate file \code{data/atlas100.tsv.gz}.
+Each row contains \(s,t\), then all digits. The script checks
+the rows in order against the full list of coprime pairs.
+To see exactly what is being certified, compute
+\[
+ X_{-1}=0,\quad X_0=1,\quad
+ X_i=n_i s^{[2\mid i]} X_{i-1}+tX_{i-2}.
+\]
+Then \(X_i=t^{\lfloor i/2\rfloor}D_i\).
+In each row of length \(2k+1\) all digits are nonzero and
+\(X_{2k+1}=0\). In \(2\,376\) rows \(|X_{2k}|\ne t^k\).
+In the other \(9\,796\) rows the value of \(X_{2k-1}\)
+computed on the inner list is not divisible by \(t^{k-1}\).
+The longest list occurs at \(387/97\).
+The alternating product starting with \(A_q\) is upper triangular,
+with diagonal entry \(D_{2k}\) in the second row and the inner
+continuant in its upper right corner. The first case therefore
+enlarges the stabilizer of infinity beyond \(\langle B\rangle\),
+as does the second. The equality follows from \cite[Theorem~D]{ar:hao}.
+Counting primitive first columns modulo \(|s|\) gives the index,
+since elementary matrices act transitively on these columns.
+\end{proof}
+
+For reproducibility, the smaller table uses the six special runs
+above and the word \((1,-3,1,-3,1,-3)\) for the identity at \(q=1\).
+For other inputs keep the first state with a given key
+\[
+           \bigl(|P(W)|,\max(|P(W_{\rm tail})|,|P(W_{\rm prefix})|)\bigr).
+\]
+Use the nearest two bracketing choices on each side,
+omitting zero, and retain \(128\) keys. For a zero use the signed
+factor pairs through core lengths below \(110\), and for an identity
+use the integral ratio through lengths below \(70\).
+For the larger table, try just the pair \(f=g=t^k\) at odd length
+\(2k-1\), keeping \(48\) keys through lengths below \(360\).
+On failure start at the single digit \(1\) and double both limits.
+Both procedures also accept any odd zero encountered directly.
+The script options \code{--search22} and \code{--search100} repeat
+the two bounded searches. Use \code{six.py --search} for the six
+special runs. Exhaustiveness is required only for the input list
+and plays no role in the success of an individual certificate.
+
+By \cite[Corollary~1.5]{ar:hao}, the arithmetic conclusion also
+passes to \(q/n\) for every nonzero integer \(n\).
+No assertion of minimality follows from either table.

@@ -1,0 +1,119 @@
+\subsection{How often can an early triangular return change the diagonal?}
+\label{ar:square-density}
+
+Take \(N\ge4\) and consider both \(q=(N-1)^2/N^2\) and
+\(q=(N+1)^2/N^2\). All conclusions persist under negation.
+In either family an upper translation of nonintegral size costs
+at most seven syllables. For most \(N\), the least length of a word giving a triangular
+matrix with nontrivial diagonal tends to infinity.
+
+\begin{theorem}\label{ar:sparse}
+Let \(E_H(X)\) count the integers \(4\le N\le X\) for which at least
+one of the two groups has a word of at most \(H\) syllables
+satisfying either condition below.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item Its matrix is triangular and its diagonal entries have
+absolute value different from one.
+\item One diagonal entry is \(\pm1/a\) with \(a>1\) an integer.
+\end{enumerate}
+For fixed integral \(H\ge2\), put \(h=2\lfloor H/2\rfloor\).
+For every \(\epsilon>0\),
+\begin{equation}\label{ar:sparse-fixed}
+ E_H(X)\ll_{H,\epsilon} X^{1-1/(2h+1)+\epsilon}.
+\end{equation}
+For condition (ii) alone the exponent may be replaced by
+\(1-1/(h+1)+\epsilon\). Moreover, uniformly for \(H\ge2\)
+and \(X\) sufficiently large,
+\begin{equation}\label{ar:sparse-growing}
+                  E_H(X)\ll \frac{HX}{\log\log X}.
+\end{equation}
+Logarithms in this subsection are natural. In particular, for
+any \(H(X)=o(\log\log X)\), outside a set of density zero
+neither condition holds within \(H(X)\) syllables.
+\end{theorem}
+
+\begin{proof}
+Put \(M=N-\eta\) with \(\eta=\pm1\). Denote a diagonal entry in
+(i) or the indicated entry in (ii) by \(u\). In both cases it is a
+unit in \(\Z[1/N]\), \(|u|\ne1\), and \(u\equiv1\bmod M^2\).
+Write \(N=\prod_{p\mid N}p^{e_p}\).
+Each diagonal entry is a polynomial of degree at most \(h/2\)
+in \(q\) with integer coefficients. Hence
+\[
+       u=\sigma\prod_{p\mid N}p^{j_p},\qquad
+       \sigma\in\{1,-1\},\qquad -he_p\le j_p\le he_p .
+\]
+For (i), apply the denominator bound also to the other diagonal
+entry, which is the inverse. For (ii), all \(j_p\le0\).
+
+For each \(p\) express \(j_p\) as a sum of \(e_p\) integers in
+\([-h,h]\) differing by at most one. For each such summand \(i\)
+include one copy of \(p\) in \(x_i\), taking empty products to be one.
+We obtain the factorization
+\[
+ N=\prod_{i=-h}^{h}x_i,\quad u=\sigma\prod_{i=-h}^{h}x_i^i,
+ \qquad\gcd(x_i,x_j)=1\quad\text{if }|i-j|\ge2.
+\]
+For (ii) the indices \(1,\dots,h\) may be omitted.
+
+We may assume \(M>h\) at a cost of \(O(h+1)\) integers.
+If only one \(x_i\) exceeds one then \(u=\sigma N^i\).
+Since \(M>2\), reduction modulo \(M\) fixes the sign, and
+expanding \(N^{|i|}=(M+\eta)^{|i|}\) modulo \(M^2\) gives
+\(M\mid i\). This contradicts \(0<|i|\le h\).
+
+Now fix one index \(i\) and all factors except \(x_i\). The
+congruence \(N\equiv\eta\bmod M\) gives
+\begin{equation}\label{ar:sparse-divisor}
+ M\ \bigm|\ %
+ K_i:=\sigma\eta^i\!\!\prod_{j>i}x_j^{j-i}
+                       -\!\!\prod_{j<i}x_j^{i-j}.
+\end{equation}
+Indeed divide \(u\) by \(N^i\) before reducing, so \(x_i\)
+disappears. The two positive products are coprime by the spacing
+property. Equality would force them both to be one, which
+was excluded. Thus \(K_i\ne0\), and \(M\), hence also \(N\), has
+at most \(\tau(|K_i|)\) choices, where \(\tau\) counts positive
+divisors. Also \(|K_i|\le2X^{2h}\).
+
+Let \(B\) be the number of indices, \(2h+1\) in general and
+\(h+1\) for (ii) alone. Choose \(x_i\) largest. The product of the
+remaining \(B-1\) factors is at most \(X^{1-1/B}\).
+The number of ordered \(l\)-tuples of positive integers of product
+at most \(Y\) is at most \(Y(1+\log Y)^{l-1}\), by summing over
+the first \(l-1\) factors. With the elementary divisor estimate
+\(\tau(|K_i|)\ll_{h,\epsilon}X^\epsilon\) and absorption of
+logarithmic factors this proves \eqref{ar:sparse-fixed}.
+
+For completeness, put \(L=\log\log X\). To prove
+\eqref{ar:sparse-growing} it suffices to treat \(2\le H\le L/8\).
+Uniformly in this range we have
+\[
+             \log\tau(|K_i|)\le 3H\log X/L
+\]
+for all sufficiently large \(X\). Indeed primes at most
+\(\sqrt{\log X}\) contribute
+\(O(\sqrt{\log X}\log(H\log X))\). The remaining prime factors,
+with multiplicity, number at most
+\(2\log(2X^{2h})/L\), each contributing at most \(\log 2\)
+since \(e+1\le2^e\). This also proves the fixed-\(h\) divisor
+estimate used above.
+
+Put \(Y=X^{4H/L}\). If \(N\) has a prime factor larger than
+\(Y\), one \(x_i\) exceeds \(Y\). There are at most
+\[
+    4(2h+1)(X/Y)(1+\log X)^{2h-1}\exp(3H\log X/L)
+\]
+choices by \eqref{ar:sparse-divisor}, including both signs and
+both families. This is \(O(X/L)\), since \(L^2=o(\log X)\).
+For the remaining integers, sum \(\log N\) over all \(N\le X\)
+supported on primes up to \(Y\). The sum is at most
+\[
+ X\sum_{p\le Y}\frac{\log p}{p-1}\ll X\log Y.
+\]
+Indeed \(\log(\lfloor Y\rfloor!)\) is at least
+\(\sum_{p\le Y}\lfloor Y/p\rfloor\log p\), and
+\(\lfloor Y/p\rfloor\ge Y/(2p)\).
+Discarding \(N\le\sqrt X\) and dividing by \((\log X)/2\)
+gives \(O(HX/L)\) integers. This proves the uniform claim.
+\end{proof}

@@ -1,0 +1,219 @@
+\section{Relative growth in a real box}\label{rel:sec}
+
+Let \(F=F(a,b)\) be the free group, and define \(\rho_q:F\to\SL(\R)\) by
+\[
+  a\longmapsto A_q=\begin{pmatrix}1&0\\q&1\end{pmatrix},\qquad
+  b\longmapsto B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+We write \([w]_q=\rho_q(w)\), dropping the subscript when \(q\) is fixed.
+For \(t\ge1\) let \(H_t=\langle a^t,b\rangle\). Define \(\nu_t(x)\)
+as the smallest number of individual signed letters in a product representing
+\(x\in F\) in which arbitrary factors from \(H_t\) may be inserted at no cost.
+In particular \(\nu_t(x^{-1})=\nu_t(x)\) and \(\nu_t(xy)\le\nu_t(x)+\nu_t(y)\).
+The predicate \(\texttt{Paid}\ t\ n\ x\) in the formalization allows idle steps
+and expresses \(\nu_t(x)\le n\). We use the submultiplicative height
+\(H(X)=2\max_{i,j}|X_{ij}|\).
+
+A subgroup \(J\le F\) is commensurated if \(J\cap xJx^{-1}\) has finite
+index in both \(J\) and \(xJx^{-1}\) for every \(x\in F\). Equivalently, for
+each signed generator \(s\), the double coset \(JsJ\) is a finite union of
+left cosets of \(J\). Indeed the left cosets in \(JxJ\) are counted by
+\([J:J\cap xJx^{-1}]\), and covers for products are obtained by multiplying
+representatives. Testing the inverse gives the other index.
+
+\begin{theorem}[Relative growth]\label{rel:tail}
+Suppose \(0<q<4\), \(t\ge1\) and \(J\) is a commensurated subgroup of
+\(F\) containing \(H_t\). For every integer \(R\ge0\) and every sufficiently
+large integer \(N\), there are more than \(2^{RN}\) distinct \(x\in J\)
+with
+\[
+                \nu_t(x)\le N,\qquad H([x]_q)\le32 .
+\]
+In particular, this holds for \(J=F\). The assertion also holds for
+\(-4<q<0\) by inverting the first generator and transporting \(J\).
+\end{theorem}
+
+This theorem counts elements of the abstract free group. It imposes no
+algebraicity condition on the real parameter and makes no assertion that the
+matrix values being counted are distinct. A transcendental \(q\) gives a
+useful example where the values are distinct. A relation at such a \(q\)
+would be an identity in the indeterminate. This is impossible by
+specializing at \(q=4\), where the generators freely generate by
+the ping-pong argument of Theorem~\ref{pa:trace}.
+
+\subsection{Two finite families}
+
+We adapt the counting argument of \cite{wang} by measuring cost in \(F\)
+before evaluating. A table consists of reduced words of one positive length,
+starting with \(a^{\pm1}\) and ending with \(b^{\pm1}\). Thus strings of
+entries are reduced and the equal block lengths make the coding injective.
+
+\begin{lemma}\label{rel:box}
+For \(w\ge0\) an integer, the set \(H(X)\le2^w\) in \(\SL(\R)\)
+admits a labeling with at most \(Z_w=(w+2)2^{2w+6}\) labels such that
+equal labels imply \(H(Y^{-1}X)\le32\).
+\end{lemma}
+\begin{proof}
+Choose the position \((i,j)\) of an entry of maximum modulus \(x\),
+breaking ties consistently. We have \(x\ge1/\sqrt2\).
+Record the position, a dyadic \(D\in[x,2x]\) of exponent in \([0,w]\),
+and the interval of length \(2^{-2w}\) containing the ratio
+\(X_{i'j}/X_{ij}=\lambda_X\in[-1,1]\), where \(i'\ne i\).
+These data use at most \(4(w+1)2^{2w+1}\) labels. By the determinant identity,
+\(|X_{i'r}-\lambda_X X_{ir}|\le2/D\) for either column \(r\).
+For two equally labeled matrices every entry of \(Y^{-1}X\), up to sign,
+is a cross product of a column of each. Subtracting the two slopes bounds
+its modulus by \(2+2+D^2 2^{-2w}\le5\).
+\end{proof}
+
+\begin{lemma}\label{rel:tables}
+There is a table \(\mathcal D\) with \(2^{c+1}\) entries of cost zero
+and height at most \(2^c\), for some integer \(c>0\). For each \(r\ge1\)
+there is also a table with \(2^r\) entries of height at most \(4\).
+\end{lemma}
+\begin{proof}
+Put \(s=4t\). For \(r_i=a^t b^i\) with \(2^j\le i<2^{j+1}\) we have
+\[
+ H([r_i])\le 2(s+1)\,2(i+1)\le2^{s+3+j}.
+\]
+Choose \(J_0=2^{2(s+3)+2}\) and \(h=2(s+3)+J_0\). In the pairs
+\(r_i r_{i'}\) let the two dyadic indices be \(j,J_0-j\), with
+\(0\le j<J_0\). Their number is \(J_0 2^{J_0}=2^{h+2}\), and each
+has height at most \(2^h\). In a string of \(m\) pairs, the positive
+\(b\)-runs determine all the original indices. If \(E\) is the maximum
+length of a pair, some length class has at least \(2^{(h+2)m}/(mE+1)\)
+elements. For large \(m\) take \(2^{hm+1}\) of them and set \(c=hm\).
+
+For the second table use \(P=A_q B^{-1}\) and \(Q=B^{-1}A_q\).
+Their trace is \(2-q\in(-2,2)\), so \(P\) is conjugate over \(\R\) to
+a rotation and \(Q\) is conjugate to \(P\). Positive powers with a
+common exponent \(k\) approach the identity simultaneously, by compactness
+of the rotation group, with exact returns in the periodic case. Choose
+\(k\) so that every product of \(r+2\) factors chosen from \(P^k,Q^k\)
+has height at most \(4\). Use the corresponding blocks
+\((ab^{-1})^k,(b^{-1}a)^k\) in \(r\) free positions with the first
+block fixed at both ends. No cancellation occurs, and different choices
+give different words of the same length.
+\end{proof}
+
+\subsection{Amplification without denominators}
+
+Fix \(\mathcal D,c\) as above, put \(T=8(c+1)\) and choose \(g\) so
+that \(2^g\ge32\cdot2(4t+1)\). Call a table of size \(2^{Tk}\), height
+at most \(2^g\) and cost at most \(n\) a \((k,n)\)-table.
+
+\begin{lemma}\label{rel:amplify}
+From any \((k,n)\)-table with \(k\ge8(g+1)\), \(n>0\), one can construct
+a \((k',n')\)-table with
+\[
+ k'=(2(m-j)+M)k,\qquad n'=2(m-j)n,
+ \qquad M\ge1,\quad m=TM,\quad 0\le j<m .
+\]
+\end{lemma}
+\begin{proof}
+Write \(\mathcal C\) for the input table, \(d,e\) for the lengths in
+\(\mathcal C,\mathcal D\), and \(A=2^{Tk}\), \(P_0=2^{c+1}\) for their
+sizes. Put \(l=km,\ w=mg+lc\). Label each
+\((u,h)\in\mathcal C^m\times\mathcal D^l\) by the box of \([uh]\)
+from Lemma~\ref{rel:box}. Cauchy--Schwarz gives at least
+\((A^m P_0^l)^2/Z_w\) ordered pairs of equal label. For all sufficiently
+large \(M\) this number exceeds
+\[
+                      A^m P_0^{2l}+md A^{2m+M+1}.
+\]
+Indeed the binary logarithms of the two corresponding ratios are
+\(m(Tk-2g-2kc)-6-\log_2(w+2)\) and
+\(m(k-2g)-Tk-6-\log_2(md(w+2))\). Both tend to infinity.
+
+Delete all pairs \((u,h),(v,z)\) with \(u=v\), at most the first summand.
+Pigeonhole the exact common prefix length \(p\) of \(u,v\) among
+\(0,\ldots,md-1\). More than \(A^{2m+M+1}\) pairs survive for some fixed \(p\).
+Write \(u=xu_*,\ v=xv_*\) with \(|x|=p\), and put \(j=\lfloor p/d\rfloor\).
+The word
+\[
+                     Y=z^{-1}v_*^{-1}u_*h
+\]
+is reduced. The first letters of \(v_*,u_*\) differ, and the other two
+junctions have opposite generator types. Both ends of \(Y\) have type \(b\).
+Its height is at most \(32\). For its cost one can instead delete just the
+\(j\) complete common blocks. Subadditivity bounds the result by
+\(2(m-j)n\), independently of the partial block.
+
+With \(p\) fixed, the ends of length \(le\) and the two middle pieces of
+length \(md-p\) can be read off from \(Y\). The missing prefix \(x\)
+has at most \(A^{j+1}\) possibilities. Hence the number of different
+quotients exceeds \(A^{2m+M-j}\ge A^{2(m-j)+M}\).
+Prepending \(a^t\) restores the required first letter, adds no cost and
+keeps height at most \(2^g\). The lengths remain equal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rel:tail}]
+Start with \(k_0=8(g+1)\) and the second table of Lemma~\ref{rel:tables}
+for \(r=Tk_0\), paying for all its letters. Lemma~\ref{rel:amplify}
+multiplies \(k/n\) by at least \(1+1/(2T)\). We may therefore obtain
+a table \(\mathcal C\) with cost bound \(n\ge1\), height at most \(2^g\)
+and more than \(2^{Wn}\) entries for any fixed \(W\).
+
+Choose a finite set of representatives \(U\) containing \(1\) so that
+\(JsJ\subset UJ\) for the four signed letters \(s\). Every element of
+cost at most \(h\) then belongs to \(U^h J\), since all free factors lie
+in \(J\). Set \(W=|U|+3g+8+4R\). For \(N\ge2n\) put
+\(m=\lfloor N/(2n)\rfloor\). Concatenate \(m\) entries of this table.
+Color the strings by their representative in \(U^{mn}\) and their box
+from Lemma~\ref{rel:box} at \(w=gm\). There are at most
+\[
+ |U|^{mn}(gm+2)2^{2gm+6}\le 2^{(|U|+3g+8)mn}
+\]
+colors. As \(2mn\le N<4mn\), a class has size greater than \(2^{RN}\).
+Fix one string \(v\) in it and send every string \(u\) in that class to
+\(v^{-1}u\). These elements are distinct, lie in \(J\), cost at most \(N\)
+and have height at most \(32\).
+\end{proof}
+
+\subsection{Arithmetic and topological consequences}
+
+We now recover the rational assertion for the two parabolics
+of \cite{LU}, formulated as the Main Conjecture of \cite{KK}
+and as Conjecture~3.9 in \cite{BF}.
+
+\begin{corollary}[Rational specialization]\label{rel:rational}
+For \(q\in\Q\setminus\{0\}\) with \(|q|<4\), the two indicated matrices
+satisfy a nonempty reduced relation. Their group is not abstractly free.
+\end{corollary}
+\begin{proof}
+Write \(|q|=s/t\) with integers \(s,t>0\), and take \(J=F\).
+Each free factor has an integral value and every paid letter has
+denominator dividing \(t\). Thus \(t^N[x]_q\) is integral at cost at most \(N\).
+Among matrices of height at most \(32\) this permits at most
+\((32t^N+1)^4\) values. Choosing \(R\) large gives two different words
+with the same value, hence a nontrivial kernel element.
+The two matrices do not commute when \(q\ne0\). If the group were free,
+its rank would be two. A surjection from \(F\) onto it would then be
+injective by the Hopf property of finitely generated free groups.
+\end{proof}
+
+\begin{corollary}\label{rel:compact}
+Let \(G\) be a locally compact Hausdorff group having a compact open
+subgroup, and let \(\sigma:F\to G\) be a homomorphism such that the
+cyclic subgroups generated by \(\sigma(a)\) and \(\sigma(b)\) have compact
+closures. For \(0<|q|<4\), if the joint image
+\((\rho_q,\sigma)(F)\) is discrete in \(\SL(\R)\times G\), the joint
+homomorphism has a nontrivial kernel.
+\end{corollary}
+\begin{proof}
+The compact group \(C=\overline{\langle\sigma(b)\rangle}\) normalizes
+some compact open subgroup \(K_0\). Indeed, start with any compact open
+subgroup. Its normalizer is open, so its orbit under \(C\) is finite.
+Intersect those conjugates. Now \(K=CK_0\) is compact open, contains
+\(\sigma(b)\), and contains a positive power of \(\sigma(a)\) by compactness.
+The subgroup \(J=\sigma^{-1}(K)\) is commensurated, since intersections
+of compact open subgroups have finite index in each. Theorem~\ref{rel:tail}
+gives infinitely many elements with joint image in a compact set. A discrete
+subgroup meets a compact set in only finitely many points, proving the claim.
+\end{proof}
+
+In fact any fixed neighborhood of the real identity can replace the box in
+Theorem~\ref{rel:tail} in the paper argument. Partition the compact height
+box into finitely many sets whose pairwise quotients lie in the neighborhood.
+Apply the theorem at cost \(\lfloor N/2\rfloor\) with rate \(3R+3\), take
+the largest class and translate by the inverse of a member.

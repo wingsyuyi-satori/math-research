@@ -1,0 +1,33 @@
+\section{The rational input}
+
+For \(q\in\C\) put
+\[
+ A_q=L(q)=\begin{pmatrix}1&0\\q&1\end{pmatrix},\qquad
+ B=U(1)=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ \Gamma_q=\langle A_q,B\rangle.
+\]
+The letters \(a,b\) denote abstract free generators with these respective
+images. In this paper a relation means a nonempty freely reduced word
+with value \(I\). The projective convention also allows \(-I\).
+At \(q=0\), the marked pair has a relation and its image is cyclic.
+For nonzero \(q\) the generators do not commute, so freeness of the
+image would imply that they form a basis, by the Hopf property of
+finitely generated free groups. Inverting the first generator takes
+\(q\) to \(-q\).
+
+We recall the rational Lyndon--Ullman theorem in the form used here.
+The counting argument, a proof in Lean and two matrix normalizations
+are available in \cite{wang}. The same rational result follows from
+the relative growth estimate in the companion paper on freeness.
+
+\begin{corollary}[Rational interval]\label{rel:rational}
+For a rational \(q\) there is a relation on the marked pair
+\(A_q,B\) if and only if \(|q|<4\).
+\end{corollary}
+\begin{proof}
+For \(0<|q|<4\) use \cite{wang}. At \(q=0\) use the letter \(a\).
+For \(|q|\ge4\), diagonally conjugate the two shears to parameters
+of absolute value \(\sqrt{|q|}\). Every nonzero power of the upper
+shear takes \(|x|<1\) into \(|x|>1\) on the real projective line,
+and the lower shear has the reverse property. Ping-pong applies.
+\end{proof}

@@ -1,0 +1,261 @@
+\section{Alternating runs and a midpoint bound}\label{ru:sec}
+
+Yaari proves that long alternating subwords are forced as the parameter
+approaches \(4\), including an explicit estimate on the real line
+\cite[Theorems 1.2 and 1.4]{yaari}. In the real case his parameter
+pair \((\lambda,2)\) corresponds to \(q=2\lambda\). We give a direct
+continuant estimate and exploit the arithmetic of an exponent halfway
+around a cyclic relation.
+
+For \(0<|q|<4\) write
+\[
+   \rho=\sqrt{|q|}=2\cos\theta,\qquad
+   0<\theta<\pi/2,\qquad N=\lfloor\pi/\theta\rfloor .
+\]
+If \(|q|\) is rational and nonintegral, then \(\theta/\pi\) is
+irrational. Otherwise \(2\cos(2\theta)=|q|-2\) would be a rational
+algebraic integer.
+
+\begin{proposition}[Forced unit run]\label{ru:units}
+Let \(1<q<4\) be real with \(\pi/\theta\) nonintegral.
+If \(u^2=-q\) and \(K_k(u)=0\), the list contains
+\(N-2\) consecutive entries alternating between \(1\) and \(-1\).
+In particular every reduced relation has such a sublist of exponents.
+For \(-4<q<-1\) under the same angle condition the corresponding
+entries have a common sign.
+\end{proposition}
+\begin{proof}
+For positive \(q\) set \(v=1/q\) and start at \(x_0=0\). Until a pole,
+\[
+       x_j=\frac{v}{n_j+x_{j-1}}=-\frac{K_{j-1}(u)}{uK_j(u)} .
+\]
+For \(f(x)=v/(1-x)\) the sine addition formula gives
+\begin{equation}\label{ru:iter}
+     z_j=f^j(0)=\frac{\sin(j\theta)}{\rho\sin((j+1)\theta)},
+     \qquad 0\le j\le N-1 .
+\end{equation}
+In particular \(z_j<1\) up to \(j=N-2\), since the sign of
+\(1-z_j\) is then the sign of \(\sin((j+2)\theta)\).
+The first \(z_j>1\) occurs at \(j=N-1\).
+
+As long as \(|x_{j-1}|<1\), the sign of \(x_j\) is that of \(n_j\).
+At the first digit, at a digit of modulus at least two or at a digit
+of the same sign as its predecessor, \(|x_j|\le v=z_1\).
+Each other step applies \(f\) to the absolute value. If there were
+no indicated run, at most \(N-3\) such successive steps could follow
+a bound by \(z_1\). Monotonicity of \(f\) below one would keep
+all \(|x_j|\le z_{N-2}<1\), precluding a pole. The extraction
+in Theorem~\ref{co:iff} yields the assertion for relations.
+Changing the signs of the even digits converts \(D_j(-q)\) into
+\(D_j(q)\), giving the negative case.
+\end{proof}
+
+\begin{theorem}[Midpoint bound]\label{ru:mid}
+Let \(q\in\C\) with \(0<|q|<4\). Suppose a cyclically reduced relation
+with its end powers combined has \(2h\) syllables and an exponent of
+modulus \(D\ge2\). Then
+\begin{equation}\label{ru:angle}
+     h\theta\ \ge\ \pi-\arctan\!\left(\frac{\tan\theta}{D-1}\right).
+\end{equation}
+If \(q\) is a nonintegral rational number with reduced denominator \(t\)
+and \(p\) is the largest prime factor of \(t\), then
+\[
+  r(q)\ \ge\
+  2\left\lceil\frac{\pi-\arctan(\tan\theta/(p-1))}{\theta}\right\rceil
+  \ \ge\ 2N .
+\]
+Consequently \(r(4-1/n^2)\ge12n\) for \(n\ge2\), and
+\(\liminf_{n\to\infty} r(4-1/n^2)/n\ge4\pi\).
+\end{theorem}
+\begin{proof}
+By cyclic rotation and, if necessary, interchanging the generators,
+delete the syllable opposite the specified one. The remaining list of
+length \(2h-1\) has a zero continuant, with \(|n_h|=D\).
+Set \(y_i=|K_{i-1}(u)|\), where \(u^2=-q\), for \(0\le i\le2h\).
+Then \(y_0=y_{2h}=0\), \(y_1=1\), and
+\[
+   \rho\,|n_i|y_i\le y_{i-1}+y_{i+1}.
+\]
+We may suppose \(h\theta<\pi\). Multiply the inequalities by the
+positive weights \(\sin(\min(i,2h-i)\theta)\) at the interior sites.
+Use \(|n_i|\ge1\) off the midpoint. After summation the sine
+recurrence cancels all terms except
+\[
+  \bigl(D\rho\sin(h\theta)-2\sin((h-1)\theta)\bigr)y_h\le0 .
+\]
+If \(y_h=0\), all weighted inequalities must be equalities, so its
+neighbors vanish and induction contradicts \(y_1=1\).
+Divide by \(2y_h\sin(h\theta)\sin\theta\) to obtain
+\(\cot(h\theta)\le-(D-1)\cot\theta\), as asserted.
+
+For nonintegral rational \(q\), Proposition~\ref{tr:degree} supplies
+a syllable with \(D\ge p\). The angle on the right of
+\eqref{ru:angle} is at least \(\pi-\theta\), and \(\pi/\theta\)
+is nonintegral. Finally \(\theta=\arcsin(1/(2n))\) in the displayed
+family. Convexity gives \(\theta\le\arcsin(1/2)/n=\pi/(6n)\), and
+\(n\theta\to1/2\).
+\end{proof}
+
+\subsection{An exact test using two halves}\label{ru:arms}
+
+The same midpoint also allows a small rational computation. We give
+details so that the exclusions in Table~\ref{ru:table} can be checked
+independently. Throughout this computation \(q=s/t>1\) is in lowest
+terms and nonintegral, \(v=t/s\), and \(p\) is as above. Put
+\[
+ \Phi_{-1}=0,\qquad \Phi_0=1,\qquad
+ \Phi_j=n_j \Phi_{j-1}+v \Phi_{j-2},\qquad
+ x_j=v \Phi_{j-1}/\Phi_j .
+\]
+Thus \(D_j=q^{\lfloor j/2\rfloor} \Phi_j\).
+For a list \(\alpha\) write \(\Phi(\alpha),x(\alpha)\) for the final
+values, and \(\alpha^*\) for the reversed list.
+Delete the syllable opposite one with exponent \(c\) divisible by \(p\)
+in a cyclic relation. Write the resulting list as
+\(\alpha,c,\beta^*\), with each arm of length \(k=h-1\).
+If neither arm has zero \(\Phi\), then
+\begin{equation}\label{ru:glue}
+       x(\alpha)+x(\beta)=-c,\qquad \Phi(\beta)=(-1)^k \Phi(\alpha).
+\end{equation}
+Indeed the full \(\Phi\) equals
+\(\Phi(\alpha)\Phi(\beta)(c+x(\alpha)+x(\beta))\).
+To see both identities, the product of the matrices
+\(\left(\begin{smallmatrix}n_i&v\\1&0\end{smallmatrix}\right)\)
+in list order has top row \((\Phi_j,v\Phi_{j-1})\).
+The first column for \(\beta^*\) is
+\((\Phi(\beta),\Phi_{k-1}(\beta))^{\mathsf T}\), by transposition and
+diagonal conjugation. The top row through the central digit is
+\(\Phi(\alpha)(-x(\beta),v)\) when the full \(\Phi\) vanishes.
+Using determinant \((-v)^k\) for the last \(k\) factors gives
+\(D_{2k}=(-1)^k\Phi(\alpha)/\Phi(\beta)\). This must equal one.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(q\)&\(p\)&\(N\)&Bound from \eqref{ru:angle}&First \(k\)&Arms&Bound on \(r(q)\)\\
+\midrule
+\(51/13\)&13&22&46&24&7&52\\
+\(67/17\)&17&25&52&26&3&56\\
+\(74/19\)&19&19&40&20&15&44\\
+\(75/19\)&19&27&56&27&1&58\\
+\(83/21\)&7&28&58&29&3&62\\
+\(87/22\)&11&29&60&29&1&62\\
+\midrule
+\(41/13\)&13&6&14&7&3&16\\
+\(5/2\)&2&4&8&3&1&10\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds by exact arithmetic. The first six inputs occur
+in the introduction to \cite{cjkl}. The arm count includes all lists
+at the first length \(k\) with \(x_k\ge p/2\). The last two final
+bounds are attained.}\label{ru:table}
+\end{table}
+
+Here is the finite verification in \texttt{scripts/examples.py}.
+The recurrence \eqref{ru:iter} computes \(N\) without rounding.
+The angle bound is \(2N\) if \(2z_{N-1}\ge p\), and \(2N+2\)
+otherwise, by the midpoint inequality at \(h=N\).
+To check shorter arms use the caps \(|x_j|\le C_j=z_j\)
+while \(z_j<p/2\) in \eqref{ru:iter}. These follow by induction
+since all earlier \(z_i<1\). After these caps, test each successive
+length for the first occurrence of \(x_k\ge p/2\) or a pole.
+Negating all digits reverses the sign of \(x_k\), so a failed test
+gives the new cap \(C_k=p/2\) with strict inequality.
+
+Start the test with \(0\le n_k+x_{k-1}\le 2v/p\).
+For an interval \(L\le x_j\le U\) at an earlier step intersect with
+\([-C_j,C_j]\). Discard an empty interval. When \(j>0\), an interval
+containing zero would already give a shorter qualifying suffix, by
+starting the remaining recurrence at zero. The program checks this
+never occurs. Otherwise enumerate the nonzero integers in
+\[
+        [v/U-C_{j-1},\ v/L+C_{j-1}]
+\]
+and continue with \([v/U-n_j,v/L-n_j]\). At depth zero check
+\(x_0=0\). This exhausts the relevant arms, including any pole,
+and no pole occurs for the lengths used.
+
+Equation~\eqref{ru:glue} requires at least one arm with
+\(|x|\ge p/2\), so all smaller lengths are excluded. At the first
+successful length, exchange the arms or negate all exponents as
+needed to assume \(x=x(\alpha)\ge p/2\). Let \(M\) be the greatest
+qualifying \(x\). Try all nonzero multiples \(jp\) with
+\(|jp-x|\le M\) and put \(y=jp-x\). For the second arm start with
+\((\Phi_k,\Phi_{k-1})=(Q,Qy/v)\), where \(Q=(-1)^k \Phi(\alpha)\).
+Discard \(y=0\). Recover the preceding entries by trying
+\[
+ \left|n_i-\frac{\Phi_i}{\Phi_{i-1}}\right|\le C_{i-1},\qquad
+ \Phi_{i-2}=(\Phi_i-n_i \Phi_{i-1})/v .
+\]
+Up to index zero all required \(\Phi\)'s are nonzero and the denominator
+of \(\Phi_j\) must divide \(s^{\lfloor j/2\rfloor}\).
+Check \(\Phi_0=1,\ \Phi_1=n_1\ne0\) and the integrality and nonvanishing
+of the closing exponent in Proposition~\ref{co:short}. Only \(41/13\)
+admits a closing word at this first length. This gives the last
+column of Table~\ref{ru:table}. Corollary~\ref{rel:rational} proves
+existence in all six cases in the upper part of the table without
+supplying short explicit words.
+
+\subsection{Two minima and a short continuant at \(41/13\)}\label{ru:short}
+
+The following lists in Theorem~\ref{co:iff}(iii), with their return
+exponents \(e\) in Proposition~\ref{co:short}, attain the last two
+bounds in Table~\ref{ru:table}.
+\[
+\begin{array}{c@{\quad}l@{\quad}r}
+ q & (n_1,\ldots,n_k)&e\\
+ 41/13 &(3,-1,1,-1,1,-1,2,182,-3,1,-1,1,-1,1,-2)&182\\
+ 5/2   &(-2,1,-1,1,-4,1,-1,1,-2)&-1
+\end{array}
+\]
+Thus \(r(41/13)=16\) and \(r(5/2)=10\).
+
+There is a separate issue concerning the minimum \(u\)-degree of
+\cite[Definition 6.1]{cjkl}, which is our \(m(q)\).
+At \(41/13\) take the eleven entries
+\[
+         (-29198,2,-1,1,-1,1,-1,3,104,1,-54).
+\]
+Direct substitution gives
+\[
+\begin{aligned}
+ (D_0,\ldots,D_5)&=(1,-29198,-184171,154973,304590,-149617),\\
+ (D_6,\ldots,D_{11})&=(-167279,17662,-2201/13,54,1,0).
+\end{aligned}
+\]
+This alone gives \(m(41/13)\le11\), inconsistent with the lower
+endpoint \(13\) printed in the \(41/13\) row of
+\cite[Table 2, arXiv v1]{cjkl}. The return exponent is \(-1/169\),
+so this list does not close with one integral power.
+
+For completeness the same script verifies \(m(41/13)=11\).
+The root estimate \eqref{co:root} excludes lengths below six.
+Every even \(D_{2j}\) is an integral polynomial with constant term
+one, so the rational root theorem excludes all even lengths here.
+For lengths \(2l+1=7,9\) the two arms have \(|x|,|y|\le z_l<1\).
+After negating all digits if necessary the central digit must be one.
+Thus it suffices to exclude \(x+y+1=0\).
+
+More generally consider \(Axy+Bx+Cy+D=0\) with arms of remaining
+lengths \(a,b\). Start at \((A,B,C,D)=(0,1,1,1)\).
+If \(a>0\) and \(Cy+D\) has no zero on \([-z_b,z_b]\), then the
+last left digit lies within \(z_{a-1}\) of the range of
+\(-v(Ay+B)/(Cy+D)\), determined by its two endpoints.
+For each such nonzero integer \(n\), substitute \(x=v/(n+x')\).
+The new coefficients are
+\((C,D,vA+nC,vB+nD)\), and \(a\) decreases by one.
+Use the symmetric projection when only the right one is available.
+When both are available take the narrower integer range, breaking
+ties to the right.
+
+If neither is available and \(D\ne0\), both arms are nonempty and
+\(B\ne0\). Put \(R=|D|/(2|B|)\).
+For \(|x|\ge R\) try all nonzero left digits of modulus at most
+\(v/R+z_{a-1}\). For \(|x|\le R\) use the right projection over
+\([-R,R]\), where \(Bx+D\) cannot vanish. These branches cover
+every possibility. The computation visits respectively \(10\)
+and \(6141\) nodes, including the initial and terminal ones.
+At no node does \(D\) vanish, as a solution would require at
+\(a=b=0\).
