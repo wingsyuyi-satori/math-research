@@ -13,7 +13,7 @@
 
 ## 原猜想在何处出现
 
-令 $X,Y\in\mathrm{SL}_2(\mathbb Q)$，$\operatorname{tr}Y=2$，取 $T=\operatorname{tr}X$ 和 $d=\operatorname{tr}(XY)-T$。这对指定生成元自由生成的充要条件为
+令 $X,Y\in\mathrm{SL}_2(\mathbb Q)$，$\mathrm{tr}(Y)=2$，取 $T=\mathrm{tr}(X)$ 和 $d=\mathrm{tr}(XY)-T$。这对指定生成元自由生成的充要条件为
 
 $$d\ne0\quad\text{且}\quad |T+nd|\ge2\quad(n\in\mathbb Z).$$
 

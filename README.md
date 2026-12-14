@@ -10,7 +10,7 @@
 
 [Trace criterion, lines 42–48](https://github.com/wingsyuyi-satori/math-research/blob/v1.0.0/two-parabolic-groups/Statement.lean#L42-L48) · [Polynomial law, lines 81–90](two-parabolic-groups/Statement.lean#L81-L90) · [Global reduction, lines 252–260](two-parabolic-groups/Statement.lean#L252-L260)
 
-For rational determinant-one matrices $X,Y$ with $\operatorname{tr}Y=2$, put $T=\operatorname{tr}X$ and $d=\operatorname{tr}(XY)-T$. The marked pair freely generates exactly when
+For rational determinant-one matrices $X,Y$ with $\mathrm{tr}(Y)=2$, put $T=\mathrm{tr}(X)$ and $d=\mathrm{tr}(XY)-T$. The marked pair freely generates exactly when
 
 $$
 d \ne 0 \quad\text{and}\quad \lvert T+nd\rvert \ge 2 \quad \text{for every } n \in \mathbb{Z}.
