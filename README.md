@@ -1,14 +1,22 @@
 # Mathematical research
 
-[Trace criterion, lines 42–48](https://github.com/wingsyuyi-satori/math-research/blob/v1.0.0/two-parabolic-groups/Statement.lean#L42-L48) · [Polynomial law, lines 81–90](two-parabolic-groups/Statement.lean#L81-L90) · [Global reduction, lines 252–260](two-parabolic-groups/Statement.lean#L252-L260) · [中文导读](two-parabolic-groups/README_zh.md)
+[![Lean verification](https://github.com/wingsyuyi-satori/math-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/wingsyuyi-satori/math-research/actions/workflows/verify.yml)
 
-[![Lean verification](https://github.com/wingsyuyi-satori/math-research/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/wingsyuyi-satori/math-research/actions/workflows/verify.yml) [Version 1.0.0](https://github.com/wingsyuyi-satori/math-research/releases/tag/v1.0.0) · [Reproduction](two-parabolic-groups/VERIFICATION.md) · [Proof index](two-parabolic-groups/verification/THEOREMS.md)
+[Version 1.0.0](https://github.com/wingsyuyi-satori/math-research/releases/tag/v1.0.0) · [Reproduction](two-parabolic-groups/VERIFICATION.md) · [Proof index](two-parabolic-groups/verification/THEOREMS.md) · [中文导读](two-parabolic-groups/README_zh.md)
 
 **wingsyuyi-satori** · OpenAI Codex assisted substantially with mathematical derivation, formalization, testing and writing. These are research preprints. Scope and correspondence to the literature remain open to review.
 
 ## [Two-parabolic groups](two-parabolic-groups/)
 
-For rational determinant-one matrices $X,Y$ with $\operatorname{tr}Y=2$, put $T=\operatorname{tr}X$ and $d=\operatorname{tr}(XY)-T$. The marked pair freely generates exactly when $d\ne0$ and $|T+nd|\ge2$ for every integer $n$. For the two standard shears this recovers the rational Lyndon–Ullman criterion. The four articles develop the group-theoretic, ring-theoretic, geometric and arithmetic consequences.
+[Trace criterion, lines 42–48](https://github.com/wingsyuyi-satori/math-research/blob/v1.0.0/two-parabolic-groups/Statement.lean#L42-L48) · [Polynomial law, lines 81–90](two-parabolic-groups/Statement.lean#L81-L90) · [Global reduction, lines 252–260](two-parabolic-groups/Statement.lean#L252-L260)
+
+For rational determinant-one matrices $X,Y$ with $\operatorname{tr}Y=2$, put $T=\operatorname{tr}X$ and $d=\operatorname{tr}(XY)-T$. The marked pair freely generates exactly when
+
+$$
+d \ne 0 \quad\text{and}\quad \lvert T+nd\rvert \ge 2 \quad \text{for every } n \in \mathbb{Z}.
+$$
+
+For the two standard shears this recovers the rational Lyndon–Ullman criterion. The four articles develop the group-theoretic, ring-theoretic, geometric and arithmetic consequences.
 
 | Paper | Main question | Lean comparison |
 | --- | --- | --- |
