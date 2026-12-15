@@ -1,0 +1,1060 @@
+{
+  "Next.StatementsIV": {
+    "original_sha": "3a5343b90c986898f759ed1753a9f50e1ebe01953f0e7d9010413dd4feda8d0e",
+    "selected": [
+      "Claim.IV.SL",
+      "Claim.IV.L",
+      "Claim.IV.U",
+      "Claim.IV.Γ",
+      "Claim.IV.SL₂",
+      "Claim.IV.rationalsAt",
+      "Claim.IV.level",
+      "Claim.IV.RationalCriterion",
+      "Claim.IV.Interval"
+    ],
+    "target": "IVBase.Language"
+  },
+  "Next.StatementsGreenberg": {
+    "original_sha": "07561a4ae21fdbd3c52a7073c76cf80692accf02309e2d48c5d44e04ea9da1d9",
+    "selected": [
+      "Claim.Greenberg.embedding",
+      "Claim.Greenberg.realGroup",
+      "Claim.Greenberg.DenseReal",
+      "Claim.Greenberg.integral",
+      "Claim.Greenberg.cut",
+      "Claim.Greenberg.Interior",
+      "Claim.Greenberg.ArithmeticCuts",
+      "Claim.Greenberg.SmallEntry"
+    ],
+    "target": "IVBase.Language"
+  },
+  "Next.StatementsZariski": {
+    "original_sha": "b71fe6949e5cbfcc91e4b4cdd26393a71a216c682d0c22db400b21856b8cd96a",
+    "selected": [
+      "Claim.Greenberg.Zariski"
+    ],
+    "target": "IVBase.Language"
+  },
+  "Next.StatementsRationalBridge": {
+    "original_sha": "05216be2148dbd7a84fd8398c605b5c53ed5f6f58e22076ccef574788f40f2fa",
+    "selected": [
+      "Claim.Greenberg.SectionHypotheses",
+      "Claim.Greenberg.SectionCase"
+    ],
+    "target": "IVBase.Language"
+  },
+  "Next.StatementsOvergroup": {
+    "original_sha": "b11d30738a205003d397cce85f61ab08b85152e1a4e25808d0ba2aadf3522aac",
+    "selected": [
+      "Claim.Greenberg.Clears",
+      "Claim.Greenberg.ExactDen",
+      "Claim.Greenberg.UnboundedAt",
+      "Claim.Greenberg.BoundedOutside"
+    ],
+    "target": "IVBase.Language"
+  },
+  "LUPlus.Continuant.Syllables": {
+    "original_sha": "80f05993e93886a05e07521a0ae930b59512b2663a51f7af227ea9c1b68f4a09",
+    "selected": [
+      "LU.Continuant.QMat",
+      "LU.Continuant.block",
+      "LU.Continuant.alt",
+      "LU.Continuant.Nonzero",
+      "LU.Continuant.nonzero_cons",
+      "LU.Continuant.block_add"
+    ],
+    "target": "IVBase.Shears"
+  },
+  "LyndonUllman.FreeGroupQ": {
+    "original_sha": "970f41b8398b555533a90a6cf26849dafba48b93877518c9250feceaa5ad9fe0",
+    "selected": [
+      "LU.SL2Q"
+    ],
+    "target": "IVBase.Shears"
+  },
+  "Next.FixedTransfer": {
+    "original_sha": "41ff9d9670aa840b3e8d6ad0a27ffb8ededa96dc498697349c9764b5a6a3351a",
+    "selected": [
+      "LU.Continuant.Fixed.Mat"
+    ],
+    "target": "IVBase.Shears"
+  },
+  "Next.FixedBlocks": {
+    "original_sha": "75d0623df748a46ff44dd196b450175299d3a9918b2d327eab284dfb5028d524",
+    "selected": [
+      "LU.Continuant.Fixed.powerBlock"
+    ],
+    "target": "IVBase.Shears"
+  },
+  "Next.FullSpectrumWords": {
+    "original_sha": "3d8ce23cce72fdce2e90882f3aa196513b494f256ab15acfe73746860c0b31f1",
+    "selected": [
+      "LU.Arithmetic.Spectrum.SL",
+      "LU.Arithmetic.Spectrum.single",
+      "LU.Arithmetic.Spectrum.pair",
+      "LU.Arithmetic.Spectrum.pair_explicit"
+    ],
+    "target": "IVBase.Shears"
+  },
+  "Next.FullSpectrumInner": {
+    "original_sha": "529f19ec4cf94f4e62a91d52a6a3da5f02db77e9800dc853fa83f6d1e40afc24",
+    "selected": [
+      "LU.Arithmetic.Spectrum.shift"
+    ],
+    "target": "IVBase.Shears"
+  },
+  "Next.SpectrumExtraField": {
+    "original_sha": "4c6dd2322872d790a1b89b816cf6e67fd8dd59e96c8b54abb444cb2f208ad7c9",
+    "selected": [
+      "LU.Arithmetic.Coefficient.down",
+      "LU.Arithmetic.Coefficient.shift_val",
+      "LU.Arithmetic.Coefficient.down_val",
+      "LU.Arithmetic.Coefficient.det",
+      "LU.Arithmetic.Coefficient.shift_add",
+      "LU.Arithmetic.Coefficient.shift_zero",
+      "LU.Arithmetic.Coefficient.down_zero",
+      "LU.Arithmetic.Coefficient.shift_neg",
+      "LU.Arithmetic.Coefficient.shifts",
+      "LU.Arithmetic.Coefficient.pair_eq",
+      "LU.Arithmetic.Coefficient.A",
+      "LU.Arithmetic.Coefficient.B"
+    ],
+    "target": "IVBase.Shears"
+  },
+  "Next.SpectrumExtraHalf": {
+    "original_sha": "6e770b482a19f2c8a1bb72b86bc57ba7ca6e6a2d395be8bbc14cb4133b9f9139",
+    "selected": [
+      "LU.Arithmetic.Coefficient.upper_conj"
+    ],
+    "target": "IVBase.Shears"
+  },
+  "LUPlus.Parabolic.Pair": {
+    "original_sha": "d6649fd62198c2a0c167b8cf7486ba5156fe3b14b3142f538c5f46d951578353",
+    "selected": [
+      "LU.Parabolic.R",
+      "LU.Parabolic.upper",
+      "LU.Parabolic.lower",
+      "LU.Parabolic.standard",
+      "LU.Parabolic.upper_val",
+      "LU.Parabolic.lower_val",
+      "LU.Parabolic.standard_val"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Parabolic.Conjugate": {
+    "original_sha": "72d859f61371e9c73159704ad1521ba2d71a5a0ed108b53b339151a75601793d",
+    "selected": [
+      "LU.Parabolic.det_eq",
+      "LU.Parabolic.conjugate_form",
+      "LU.Parabolic.lower_pow"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Parabolic.NormalForm": {
+    "original_sha": "23f5ef6fb0c6ec6150b4aecfefb8e3e2a90e3f1b3d7a2dba3d93aebde507b5cc",
+    "selected": [
+      "LU.Parabolic.tr"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Parabolic.Elliptic": {
+    "original_sha": "08308440f0dbaff439a19e49d6416e2dc08f485ddfda6fc4ed0496f651d043ef",
+    "selected": [
+      "LU.Parabolic.bound_column",
+      "LU.Parabolic.small_square",
+      "LU.Parabolic.small_return"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Parabolic.Criterion": {
+    "original_sha": "60faf9b21d46ceaa8842be18e50196e94e20ebbf4036875e17668cb553a7ea58",
+    "selected": [
+      "LU.Parabolic.upper_neg",
+      "LU.Parabolic.upper_pow",
+      "LU.Parabolic.upper_zpow"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Arithmetic.Translations": {
+    "original_sha": "b3ef45a96882be7136d1d2b549d18317e159238cb57f29545c508efc53a0cbbc",
+    "selected": [
+      "LU.Arithmetic.group",
+      "LU.Arithmetic.lower_neg",
+      "LU.Arithmetic.lower_zpow",
+      "LU.Arithmetic.lower_mem",
+      "LU.Arithmetic.upper_mem",
+      "LU.Arithmetic.add_upper",
+      "LU.Arithmetic.change_prime_identity"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Arithmetic.Entry": {
+    "original_sha": "035eebb645a4b3a7a2212d0a8a9b53ed3576804129ed2046bf906327ceca5bb8",
+    "selected": [
+      "LU.Arithmetic.preserves",
+      "LU.Arithmetic.exchange",
+      "LU.Arithmetic.exchange_val",
+      "LU.Arithmetic.exchange_shift",
+      "LU.Arithmetic.lower_conjugate",
+      "LU.Arithmetic.descend",
+      "LU.Arithmetic.conjugate_reciprocal",
+      "LU.Arithmetic.reciprocal_shift",
+      "LU.Arithmetic.divide_shift",
+      "LU.Arithmetic.powered_shift"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Arithmetic.Powers": {
+    "original_sha": "fa15ab81e7186d84ae6dfd443af11d86e025ec333fa9cf9e3762cd1e8b5f102a",
+    "selected": [
+      "LU.Arithmetic.expand_power",
+      "LU.Arithmetic.raise_exact",
+      "LU.Arithmetic.choose_powers"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Arithmetic.Transport": {
+    "original_sha": "e881da3e28958898816b7b103e4e6d748d471594d1cbc19b8644a8e1eb7edc2a",
+    "selected": [
+      "LU.Arithmetic.bezout_shift",
+      "LU.Arithmetic.divisor_shift",
+      "LU.Arithmetic.solve_upper",
+      "LU.Arithmetic.change_prime",
+      "LU.Arithmetic.transport"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Arithmetic.Lifting": {
+    "original_sha": "d0ebc942d807f8f659fd4e6eb9babda6c8828987c19fba6bd2e9988aaa6e18db",
+    "selected": [
+      "LU.Arithmetic.fractional",
+      "LU.Arithmetic.prime_of_fractional",
+      "LU.Arithmetic.fractional_of_reciprocal",
+      "LU.Arithmetic.lifting",
+      "LU.Arithmetic.group_neg",
+      "LU.Arithmetic.group_natAbs",
+      "LU.Arithmetic.signed_lifting",
+      "LU.Arithmetic.local_shifts"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Arithmetic.FromZero": {
+    "original_sha": "22628de27f451a11a1e6940b5a6e970312eb10de872698a51c3d4e83cc564392",
+    "selected": [
+      "LU.Arithmetic.conjugate_translation",
+      "LU.Arithmetic.sq_ge_one",
+      "LU.Arithmetic.fractional_of_triangular"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "LUPlus.Arithmetic.NormalForm": {
+    "original_sha": "81b6a72477aeab2be01b89c5d974f85437d2f9ccdac0fabfe1b868dd47b79f36",
+    "selected": [
+      "LU.Arithmetic.form",
+      "LU.Arithmetic.prepend",
+      "LU.Arithmetic.as_alt"
+    ],
+    "target": "IVBase.Translation"
+  },
+  "Next.Localization": {
+    "original_sha": "a8c19794efd4b6b6a59b3da52df354d6e02331661ede492897819cb83e8d608c",
+    "selected": [
+      "LU.Arithmetic.Local.loc",
+      "LU.Arithmetic.Local.mem_loc",
+      "LU.Arithmetic.Local.oneOver_mem",
+      "LU.Arithmetic.Local.cancel_level",
+      "LU.Arithmetic.Local.ambient",
+      "LU.Arithmetic.Local.level",
+      "LU.Arithmetic.Local.level_le_ambient",
+      "LU.Arithmetic.Local.elementary",
+      "LU.Arithmetic.Local.elem_upper",
+      "LU.Arithmetic.Local.elem_lower",
+      "LU.Arithmetic.Local.elementary_le_level",
+      "LU.Arithmetic.Local.group_le_elementary",
+      "LU.Arithmetic.Local.group_le_level",
+      "LU.Arithmetic.Local.group_le_ambient",
+      "LU.Arithmetic.Local.elementary_iff",
+      "LU.Arithmetic.Local.fractional_of_finite",
+      "LU.Arithmetic.Local.finite_ambient_implies_fractional"
+    ],
+    "target": "IVBase.Integral"
+  },
+  "Next.Columns": {
+    "original_sha": "887fbb54c5f473b7c1526e357cd6b008f11b6908ce0a366614868879369fb15b",
+    "selected": [
+      "LU.Arithmetic.Local.Column",
+      "LU.Arithmetic.Local.Column.up_iff",
+      "LU.Arithmetic.Local.Column.down_iff",
+      "LU.Arithmetic.Local.Column.scale_b",
+      "LU.Arithmetic.Local.Column.scale_a",
+      "LU.Arithmetic.Local.Column.scale_a_iff",
+      "LU.Arithmetic.Local.Column.realize",
+      "LU.Arithmetic.Local.same_column",
+      "LU.Arithmetic.Local.elementary_of_column"
+    ],
+    "target": "IVBase.Integral"
+  },
+  "Next.Reduction": {
+    "original_sha": "4d787b9c0a7e1c74b7dca4caf52a67f629c93f6c55a5b8134cf9352fe90e1dff",
+    "selected": [
+      "LU.Arithmetic.Local.int_mem",
+      "LU.Arithmetic.Local.nat_mem",
+      "LU.Arithmetic.Local.pow_unit",
+      "LU.Arithmetic.Local.pow_congr",
+      "LU.Arithmetic.Local.pow_quotient",
+      "LU.Arithmetic.Local.clear_top",
+      "LU.Arithmetic.Local.Representative",
+      "LU.Arithmetic.Local.exists_representative",
+      "LU.Arithmetic.Local.minimal_coprime",
+      "LU.Arithmetic.Local.coprime_of_top",
+      "LU.Arithmetic.Local.IntegralReduction",
+      "LU.Arithmetic.Local.column_unimodular",
+      "LU.Arithmetic.Local.level_le_elementary_of_integral"
+    ],
+    "target": "IVBase.Integral"
+  },
+  "Next.SmallIntegral": {
+    "original_sha": "99a8c30d4a25690c4512e505e2c6b1529c5cc84375413b6583e4b338d1aca9d0",
+    "selected": [
+      "LU.Arithmetic.Local.mem_loc_one",
+      "LU.Arithmetic.Local.balanced",
+      "LU.Arithmetic.Local.smaller_top",
+      "LU.Arithmetic.Local.integral_column",
+      "LU.Arithmetic.Local.integral_elementary",
+      "LU.Arithmetic.Local.integral_group_le"
+    ],
+    "target": "IVBase.Integral"
+  },
+  "Next.SmallIntegralOutside": {
+    "original_sha": "cb3f5ee506c5ad81deecd41adcf9b0197e65c74babb0a906cdeb1a31885e0ba7",
+    "selected": [
+      "LU.Arithmetic.Local.dominates",
+      "LU.Arithmetic.Local.sectors",
+      "LU.Arithmetic.Local.column_sectors",
+      "LU.Arithmetic.Local.outsideMatrix",
+      "LU.Arithmetic.Local.outside_mem",
+      "LU.Arithmetic.Local.outside_orbit",
+      "LU.Arithmetic.Local.outside_not_mem",
+      "LU.Arithmetic.Local.outside_infinite",
+      "LU.Arithmetic.Local.outside_level",
+      "LU.Arithmetic.Local.outside_ambient",
+      "LU.Arithmetic.Local.integral_group_iff"
+    ],
+    "target": "IVBase.Integral"
+  },
+  "Next.DirichletPrime": {
+    "original_sha": "c757df7131e92898cf3c094dcff01cdbd025f7663c40efce43a32ccf7c08615d",
+    "selected": [
+      "LU.Arithmetic.Dirichlet.PrimesInAP",
+      "LU.Arithmetic.Dirichlet.coprime_of_congr",
+      "LU.Arithmetic.Dirichlet.crt_prime",
+      "LU.Arithmetic.Dirichlet.first_prime",
+      "LU.Arithmetic.Dirichlet.choose_sign",
+      "LU.Arithmetic.Dirichlet.second_prime"
+    ],
+    "target": "IVBase.Generation"
+  },
+  "Next.DirichletLift": {
+    "original_sha": "14f999c126fc1656eac0bd086ecf8e757c04b2bcf45130a28219227ca5a533f2",
+    "selected": [
+      "LU.Arithmetic.Dirichlet.combine",
+      "LU.Arithmetic.Dirichlet.lift_power"
+    ],
+    "target": "IVBase.Generation"
+  },
+  "Next.DirichletBridge": {
+    "original_sha": "4c88a59adac1b43f38391da8edd20842a4e30d7841786f2076278393b19f632e",
+    "selected": [
+      "LU.Arithmetic.Dirichlet.coprime_lt",
+      "LU.Arithmetic.Dirichlet.exponent",
+      "LU.Arithmetic.Dirichlet.bridge"
+    ],
+    "target": "IVBase.Generation"
+  },
+  "Next.DirichletReduction": {
+    "original_sha": "f349453ab0bced3263fd887765de5304a19a9b2f4132b46c5acb8e08f3cbc091",
+    "selected": [
+      "LU.Arithmetic.Dirichlet.reduce_of_progressions"
+    ],
+    "target": "IVBase.Generation"
+  },
+  "Next.Dirichlet": {
+    "original_sha": "c22de2f786037a7be0adf1c1fad2a598542c022d1ae04f90ed6ef8adeedca8cf",
+    "selected": [
+      "LU.Arithmetic.Dirichlet.progressions",
+      "LU.Arithmetic.Dirichlet.reduce"
+    ],
+    "target": "IVBase.Generation"
+  },
+  "Next.RelativeGeneration": {
+    "original_sha": "689663cdbe3bb07d5faa99c46963fe54f94edc314390225a4f09b05076b2faf5",
+    "selected": [
+      "LU.Arithmetic.Local.integer_reduction",
+      "LU.Arithmetic.Local.elementary_nat",
+      "LU.Arithmetic.Local.level_neg",
+      "LU.Arithmetic.Local.elementary_neg",
+      "LU.Arithmetic.Local.level_natAbs",
+      "LU.Arithmetic.Local.elementary_natAbs",
+      "LU.Arithmetic.Local.relative_generation",
+      "LU.Arithmetic.Local.congruence_iff"
+    ],
+    "target": "IVBase.Generation"
+  },
+  "Next.MembershipTests": {
+    "original_sha": "6388d33a128a035647c9bf3d1ad1c467825e89d4b88ed5c22a7437e5f806787a",
+    "selected": [
+      "LU.Arithmetic.Local.fractional_of_minus_one"
+    ],
+    "target": "IVBase.Generation"
+  },
+  "Next.LevelIndexReduction": {
+    "original_sha": "17e1cba847c48b9114e12719bc6dc9bbfacf7fc5d8f17157848d8737349f606c",
+    "selected": [
+      "LU.Arithmetic.Local.Modulo.int_mem",
+      "LU.Arithmetic.Local.Modulo.representative",
+      "LU.Arithmetic.Local.Modulo.residue",
+      "LU.Arithmetic.Local.Modulo.residue_iff",
+      "LU.Arithmetic.Local.Modulo.reduce",
+      "LU.Arithmetic.Local.Modulo.reduce_zero",
+      "LU.Arithmetic.Local.Modulo.reduce_one"
+    ],
+    "target": "IVBase.Index"
+  },
+  "Next.Jordan": {
+    "original_sha": "ba28de5ccd3ecdb5f5683e3adf67723b0b0d16d11a632d7e4d701f007c251b31",
+    "selected": [
+      "LU.Arithmetic.Jordan.Primitive",
+      "LU.Arithmetic.Jordan.transport",
+      "LU.Arithmetic.Jordan.coprime_prod",
+      "LU.Arithmetic.Jordan.split",
+      "LU.Arithmetic.Jordan.count_mul",
+      "LU.Arithmetic.Jordan.unit_or_unit",
+      "LU.Arithmetic.Jordan.count_add_bad",
+      "LU.Arithmetic.Jordan.count_nonunits_succ",
+      "LU.Arithmetic.Jordan.count_prime_pow_succ",
+      "LU.Arithmetic.Jordan.aux",
+      "LU.Arithmetic.Jordan.count",
+      "LU.Arithmetic.Jordan.unit_add_mul"
+    ],
+    "target": "IVBase.Index"
+  },
+  "Next.LevelIndex": {
+    "original_sha": "2fd79456349d8a3896180a4adbbe06a36cd0e9173a5ce18e5c6f3540529fbb19",
+    "selected": [
+      "LU.Arithmetic.Local.Modulo.coord",
+      "LU.Arithmetic.Local.Modulo.entry",
+      "LU.Arithmetic.Local.Modulo.entry_mul",
+      "LU.Arithmetic.Local.Modulo.entry_det",
+      "LU.Arithmetic.Local.Modulo.level_iff",
+      "LU.Arithmetic.Local.Modulo.column",
+      "LU.Arithmetic.Local.Modulo.column_eq",
+      "LU.Arithmetic.Local.Modulo.column_mul",
+      "LU.Arithmetic.Local.Modulo.column_base",
+      "LU.Arithmetic.Local.Modulo.coset_iff",
+      "LU.Arithmetic.Local.Modulo.Hit",
+      "LU.Arithmetic.Local.Modulo.Hit.base",
+      "LU.Arithmetic.Local.Modulo.Hit.up",
+      "LU.Arithmetic.Local.Modulo.Hit.down",
+      "LU.Arithmetic.Local.Modulo.column_surjective",
+      "LU.Arithmetic.Local.Modulo.columnsEquiv",
+      "LU.Arithmetic.Local.Modulo.index_eq",
+      "LU.Arithmetic.Local.level_index",
+      "LU.Arithmetic.Local.level_finite"
+    ],
+    "target": "IVBase.Index"
+  },
+  "Next.Lifting": {
+    "original_sha": "5fd2ebcb681aa977be3de1373ab0296098836c2b11aad3745c767cc0dc58b19a",
+    "selected": [
+      "LU.Arithmetic.Local.level_iff_fractional",
+      "LU.Arithmetic.Local.finite_iff_level",
+      "LU.Arithmetic.Local.finite_iff_fractional",
+      "LU.Arithmetic.Local.group_index"
+    ],
+    "target": "IVBase.Index"
+  },
+  "Next.SmallIntegralClassification": {
+    "original_sha": "7437f69f8a9746154ac2d13c84568a303db02d07b8725ad60a44565743fb3feb",
+    "selected": [
+      "LU.Arithmetic.Local.signed_level_finite",
+      "LU.Arithmetic.Local.global_finite_iff_level",
+      "LU.Arithmetic.Local.global_level_iff",
+      "LU.Arithmetic.Local.global_index",
+      "LU.Arithmetic.Local.global_classification"
+    ],
+    "target": "IVBase.Index"
+  },
+  "Next.CuspTransfer": {
+    "original_sha": "7b1ecb1e1c25f3de77d6eff0c6ad91f4829b4980c47f12cd660ec7f074552ee0",
+    "selected": [
+      "LU.Arithmetic.Propagation.upper_fixed",
+      "LU.Arithmetic.Propagation.parabolic_form",
+      "LU.Arithmetic.Propagation.shift_from_parabolic",
+      "LU.Arithmetic.Propagation.shift_from_square",
+      "LU.Arithmetic.Propagation.upper_one",
+      "LU.Arithmetic.Propagation.lower_self",
+      "LU.Arithmetic.Propagation.fractional_square",
+      "LU.Arithmetic.Propagation.from_square",
+      "LU.Arithmetic.Propagation.from_dyadic_power",
+      "LU.Arithmetic.Propagation.from_multiple",
+      "LU.Arithmetic.Propagation.fractional_neg",
+      "LU.Arithmetic.Propagation.fractional_abs"
+    ],
+    "target": "IVBase.Window"
+  },
+  "Next.EllipticReturns": {
+    "original_sha": "a520620200d056bdb38662192a42382f346671db94009a7c7201013df247ee98",
+    "selected": [
+      "LU.Arithmetic.Propagation.turn",
+      "LU.Arithmetic.Propagation.turn_mem",
+      "LU.Arithmetic.Propagation.turn_val",
+      "LU.Arithmetic.Propagation.turn_link",
+      "LU.Arithmetic.Propagation.clear_column",
+      "LU.Arithmetic.Propagation.den_mk",
+      "LU.Arithmetic.Propagation.turn_den",
+      "LU.Arithmetic.Propagation.turn_nonzero",
+      "LU.Arithmetic.Propagation.turn_small"
+    ],
+    "target": "IVBase.Window"
+  },
+  "Next.WindowReduction": {
+    "original_sha": "84dd2ffd6ded3648c56da126d8c2bc58f5d9dfd1649e8985fbc8be456f3041ad",
+    "selected": [
+      "LU.Arithmetic.Propagation.scale_den",
+      "LU.Arithmetic.Propagation.mesh",
+      "LU.Arithmetic.Propagation.transport_window",
+      "LU.Arithmetic.Propagation.InteriorShifts",
+      "LU.Arithmetic.Propagation.WindowSquares",
+      "LU.Arithmetic.Propagation.square_window_iff"
+    ],
+    "target": "IVBase.Window"
+  },
+  "Next.NormalizerReduction": {
+    "original_sha": "b4eca612ba06fae944f981522e80fffea6b3837ca4224b8c2c9e41dc19394063",
+    "selected": [
+      "LU.Arithmetic.Propagation.ArithmeticInterval",
+      "LU.Arithmetic.Propagation.CongruenceInterval",
+      "LU.Arithmetic.Propagation.arithmetic_iff_congruence",
+      "LU.Arithmetic.Propagation.congruence_iff_shifts",
+      "LU.Arithmetic.Propagation.arithmetic_iff_shifts"
+    ],
+    "target": "IVBase.Window"
+  },
+  "Next.CertifiedIV": {
+    "original_sha": "363bd6ac3a913bb8ea48038d082e9164fc5d4cb8a68899d16de099db9f15c400",
+    "selected": [
+      "Certified.IV.rat_ring",
+      "Certified.IV.rational",
+      "Certified.IV.interval_iff"
+    ],
+    "target": "IVBase.Window"
+  },
+  "Next.FiniteReduction": {
+    "original_sha": "c24747f4c2e97bd482b9a57a21936250db7992002fe7746d1e72df7e29b68119",
+    "selected": [
+      "LU.Arithmetic.FiniteReduction.G",
+      "LU.Arithmetic.FiniteReduction.up",
+      "LU.Arithmetic.FiniteReduction.low",
+      "LU.Arithmetic.FiniteReduction.map_up",
+      "LU.Arithmetic.FiniteReduction.map_low",
+      "LU.Arithmetic.FiniteReduction.det_one",
+      "LU.Arithmetic.FiniteReduction.column_one",
+      "LU.Arithmetic.FiniteReduction.unit_add_mul",
+      "LU.Arithmetic.FiniteReduction.elementary",
+      "LU.Arithmetic.FiniteReduction.eq_top",
+      "LU.Arithmetic.FiniteReduction.map_surjective"
+    ],
+    "target": "IVBase.Reduction"
+  },
+  "Next.UpwardApproximation": {
+    "original_sha": "aae3dfa3afe692d8566d5e85d460a09e565d740f35bad0b59a02a1e70220a7a2",
+    "selected": [
+      "LU.Arithmetic.Upward.Near",
+      "LU.Arithmetic.Upward.Close",
+      "LU.Arithmetic.Upward.Bound",
+      "LU.Arithmetic.Upward.Clears",
+      "LU.Arithmetic.Upward.Near.refl",
+      "LU.Arithmetic.Upward.Near.symm",
+      "LU.Arithmetic.Upward.Near.neg",
+      "LU.Arithmetic.Upward.Near.add",
+      "LU.Arithmetic.Upward.Near.left",
+      "LU.Arithmetic.Upward.Near.weaken",
+      "LU.Arithmetic.Upward.Near.mul",
+      "LU.Arithmetic.Upward.Close.refl",
+      "LU.Arithmetic.Upward.Close.weaken",
+      "LU.Arithmetic.Upward.Close.inv",
+      "LU.Arithmetic.Upward.Bound.inv",
+      "LU.Arithmetic.Upward.Bound.enlarge",
+      "LU.Arithmetic.Upward.Bound.mul",
+      "LU.Arithmetic.Upward.Close.mul",
+      "LU.Arithmetic.Upward.Clears.matrix",
+      "LU.Arithmetic.Upward.Reach",
+      "LU.Arithmetic.Upward.reach_of_mem",
+      "LU.Arithmetic.Upward.Reach.inv",
+      "LU.Arithmetic.Upward.Reach.mul",
+      "LU.Arithmetic.Upward.approximable",
+      "LU.Arithmetic.Upward.reach_all",
+      "LU.Arithmetic.Upward.atSlope",
+      "LU.Arithmetic.Upward.atSlope_val",
+      "LU.Arithmetic.Upward.conjugate",
+      "LU.Arithmetic.Upward.translate",
+      "LU.Arithmetic.Upward.untranslate",
+      "LU.Arithmetic.Upward.two_slopes",
+      "LU.Arithmetic.Upward.shift_bound",
+      "LU.Arithmetic.Upward.slope_bound",
+      "LU.Arithmetic.Upward.slope_close",
+      "LU.Arithmetic.Upward.triple"
+    ],
+    "target": "IVBase.Reduction"
+  },
+  "Next.FiniteReductionLevel": {
+    "original_sha": "7161f2d26b6b226dc8db6ede47188d259692a659bc699bb63bfdde0b2a0e0f15",
+    "selected": [
+      "LU.Arithmetic.FiniteReduction.ideal",
+      "LU.Arithmetic.FiniteReduction.Mod",
+      "LU.Arithmetic.FiniteReduction.reduce",
+      "LU.Arithmetic.FiniteReduction.reduce_eq"
+    ],
+    "target": "IVBase.Reduction"
+  },
+  "Next.FiniteReductionSize": {
+    "original_sha": "ef7e63e78f1070929883096a68a2fb41ebd20215a6558eab69a4c7c3503abdc6",
+    "selected": [
+      "LU.Arithmetic.FiniteReduction.span_rank",
+      "LU.Arithmetic.FiniteReduction.subset_card_bound",
+      "LU.Arithmetic.FiniteReduction.quotient_size"
+    ],
+    "target": "IVBase.Reduction"
+  },
+  "Next.FiniteReductionDedekind": {
+    "original_sha": "95a8bc834e2e17c56239501f762936fd3cbc3a95f3b6bd9c896cb173d8714e47",
+    "selected": [
+      "LU.Arithmetic.FiniteReduction.integral_pair",
+      "LU.Arithmetic.FiniteReduction.denominator_pair",
+      "LU.Arithmetic.FiniteReduction.finite_overring_mem",
+      "LU.Arithmetic.FiniteReduction.base_surjective"
+    ],
+    "target": "IVBase.Reduction"
+  },
+  "Next.FiniteReductionMaps": {
+    "original_sha": "590399304c1db1cf2dd17382ec5896a271c8d738b5956b972e108b64c6fe306e",
+    "selected": [
+      "LU.Arithmetic.FiniteReduction.overring",
+      "LU.Arithmetic.FiniteReduction.generator"
+    ],
+    "target": "IVBase.Reduction"
+  },
+  "Next.RadicalIntegral": {
+    "original_sha": "49a78db2255e8977cf5574aa49dba2c2a5a8c48c59e8daa007ff5a1a45ea52c8",
+    "selected": [
+      "LU.Arithmetic.Radical.integer_multiple"
+    ],
+    "target": "IVBase.Reduction"
+  },
+  "Next.UpwardPlaces": {
+    "original_sha": "1d6658e3b6a1cd6285e60dd0b50eec4efc7eeb738480e1c6bbd815bb0738c22f",
+    "selected": [
+      "LU.Arithmetic.Upward.separate",
+      "LU.Arithmetic.Upward.newPlaces",
+      "LU.Arithmetic.Upward.valuation_contains",
+      "LU.Arithmetic.Upward.intersect",
+      "LU.Arithmetic.Upward.inv_mem_new",
+      "LU.Arithmetic.Upward.local_unit"
+    ],
+    "target": "IVBase.Reduction"
+  },
+  "Next.DyadicFinite": {
+    "original_sha": "fb49549976ed59bb553419182840c3a1f6142c4d2b76bae6c4c9f319e8ccc9f7",
+    "selected": [
+      "LU.Arithmetic.Dyadic.idempotent_power"
+    ],
+    "target": "IVBase.Overgroups"
+  },
+  "Next.FiniteReductionTails": {
+    "original_sha": "8f34618d2d48f8ce3ca7f24d34b5e28da198c362b9c1e8c7a52530d4a2e6489e",
+    "selected": [
+      "LU.Arithmetic.FiniteReduction.normSize",
+      "LU.Arithmetic.FiniteReduction.normSize_pos"
+    ],
+    "target": "IVBase.Overgroups"
+  },
+  "Next.FiniteReductionIdeals": {
+    "original_sha": "26092f44b0bcb495cefe5cc10bbc87c945ca002e7b3bbee97662cea61ee8d930",
+    "selected": [
+      "LU.Arithmetic.FiniteReduction.contains_integer",
+      "LU.Arithmetic.FiniteReduction.finite_ideal"
+    ],
+    "target": "IVBase.Overgroups"
+  },
+  "Next.UpwardColumn": {
+    "original_sha": "e0a69454561e7b6d2a82cfe35368cba97abf46182e474cb2d113920dcdb9fa1d",
+    "selected": [
+      "LU.Arithmetic.Upward.finite_quotient",
+      "LU.Arithmetic.Upward.reduce_integer",
+      "LU.Arithmetic.Upward.small_power",
+      "LU.Arithmetic.Upward.column_power",
+      "LU.Arithmetic.Upward.column"
+    ],
+    "target": "IVBase.Overgroups"
+  },
+  "Next.UpwardDensity": {
+    "original_sha": "4d47ac7385846b7852730ad396b7d2cf64a86b24f734c803bb675137a90a8552",
+    "selected": [
+      "LU.Arithmetic.Upward.clears",
+      "LU.Arithmetic.Upward.Conjugates",
+      "LU.Arithmetic.Upward.adjusted",
+      "LU.Arithmetic.Upward.both_slopes",
+      "LU.Arithmetic.Upward.upper",
+      "LU.Arithmetic.Upward.lower",
+      "LU.Arithmetic.Upward.density"
+    ],
+    "target": "IVBase.Overgroups"
+  },
+  "Next.UpwardFactor": {
+    "original_sha": "e60cc91b34d8d35510e775232a8a4f4dd880a0822b31c23d3be233bf119467e5",
+    "selected": [
+      "LU.Arithmetic.Upward.sl",
+      "LU.Arithmetic.Upward.sl_entry",
+      "LU.Arithmetic.Upward.residual"
+    ],
+    "target": "IVBase.Overgroups"
+  },
+  "Next.UpwardArithmetic": {
+    "original_sha": "c4ecf6e74bdb5ef4753ec7aea274fd0d6f121a1e5ace462aeb8f47bd01e85712",
+    "selected": [
+      "LU.Arithmetic.Upward.index_of_factor"
+    ],
+    "target": "IVBase.Overgroups"
+  },
+  "Next.WidthIntegral": {
+    "original_sha": "84e3df01f2eec07fc66d33086569269d5c29ee50032423bea4c2406ba1c84a69",
+    "selected": [
+      "LU.Arithmetic.Width.Scaled",
+      "LU.Arithmetic.Width.H",
+      "LU.Arithmetic.Width.integer_iff",
+      "LU.Arithmetic.Width.integral_iff",
+      "LU.Arithmetic.Width.scaled_iff"
+    ],
+    "target": "IVBase.Width"
+  },
+  "Next.WidthCosets": {
+    "original_sha": "4c3d42850d06c466eca135f2c4f8dc20630c81911f2050e96ffba591129b1f55",
+    "selected": [
+      "LU.Arithmetic.Width.pair_eq_group",
+      "LU.Arithmetic.Width.rational_integer",
+      "LU.Arithmetic.Width.integer_conjugates",
+      "LU.Arithmetic.Width.loc_overring",
+      "LU.Arithmetic.Width.integral_le",
+      "LU.Arithmetic.Width.integral_residual",
+      "LU.Arithmetic.Width.representative",
+      "LU.Arithmetic.Width.product_iff",
+      "LU.Arithmetic.Width.index_integral",
+      "LU.Arithmetic.Width.upper_integral"
+    ],
+    "target": "IVBase.Width"
+  },
+  "Next.WidthSign": {
+    "original_sha": "3192a9706dcaf778f9d706f737d2da71f19e362fbdf19594182ca3196875a0a5",
+    "selected": [
+      "LU.Arithmetic.Width.turn",
+      "LU.Arithmetic.Width.turn_val",
+      "LU.Arithmetic.Width.upper_one_integral",
+      "LU.Arithmetic.Width.turn_integral",
+      "LU.Arithmetic.Width.ambient_generated",
+      "LU.Arithmetic.Width.integral_fg"
+    ],
+    "target": "IVBase.Width"
+  },
+  "Next.GreenbergCuts": {
+    "original_sha": "a632bfd7765ddeaf3a3a9e5db65b5d522c11e1597b20c352286d6c8f4fe2ea37",
+    "selected": [
+      "Certified.Greenberg.integral_eq",
+      "Certified.Greenberg.cut_eq",
+      "Certified.Greenberg.index_cut",
+      "Certified.Greenberg.cut_iff",
+      "Certified.Greenberg.arithmetic_iff",
+      "Certified.Greenberg.interval_cuts",
+      "Certified.Greenberg.den_gt",
+      "Certified.Greenberg.small_entry"
+    ],
+    "target": "IVBase.Width"
+  },
+  "Next.GreenbergDenominator": {
+    "original_sha": "bbcefef274c99cea871eb356a0cd5acae68f624be34890c5b5f860680f8be7b6",
+    "selected": [
+      "LU.Arithmetic.Greenberg.Denominator.clear_rat",
+      "LU.Arithmetic.Greenberg.Denominator.clear_iff",
+      "LU.Arithmetic.Greenberg.Denominator.denominator",
+      "LU.Arithmetic.Greenberg.Denominator.exact_den",
+      "LU.Arithmetic.Greenberg.Denominator.bound_iff",
+      "LU.Arithmetic.Greenberg.Denominator.clears_mul",
+      "LU.Arithmetic.Greenberg.Denominator.clears_inv",
+      "LU.Arithmetic.Greenberg.Denominator.clears_self",
+      "LU.Arithmetic.Greenberg.Denominator.exact_one",
+      "LU.Arithmetic.Greenberg.Denominator.exact_mul",
+      "LU.Arithmetic.Greenberg.Denominator.prime_entry",
+      "LU.Arithmetic.Greenberg.Denominator.entry_unbounded"
+    ],
+    "target": "IVBase.Width"
+  },
+  "Next.StatementsPacking": {
+    "original_sha": "8e88741794ce1a97fc426d49c9d349ac35e6ae4ecaa438ebaff3a3d1306dceed",
+    "selected": [
+      "Claim.Packing.Rigid"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergBound": {
+    "original_sha": "7d1a2f17742179b14063711b7ef14982696a0c26ece3ffa5b736a3054d91b9ac",
+    "selected": [
+      "LU.Arithmetic.Greenberg.of_residue",
+      "LU.Arithmetic.Greenberg.integral_of_close",
+      "LU.Arithmetic.Greenberg.finite_of_bound",
+      "LU.Arithmetic.Greenberg.rel_of_le"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergBasis": {
+    "original_sha": "8ae1a3b6d2e0674fc89c229d158d41e22239bf78acea8c445aaa1c9008cebcf5",
+    "selected": [
+      "LU.Arithmetic.Greenberg.basis",
+      "LU.Arithmetic.Greenberg.basis_val",
+      "LU.Arithmetic.Greenberg.basis_symm_val",
+      "LU.Arithmetic.Greenberg.basis_eq",
+      "LU.Arithmetic.Greenberg.normalize"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergBasisReal": {
+    "original_sha": "e5fea3adaa0384671030f96db6a7bcb679b722d3ef3563fc7cb5c33fd0d4d576",
+    "selected": [
+      "LU.Arithmetic.Greenberg.cast_det",
+      "LU.Arithmetic.Greenberg.embedding_basis",
+      "LU.Arithmetic.Greenberg.continuous_basis",
+      "LU.Arithmetic.Greenberg.continuous_basis_symm",
+      "LU.Arithmetic.Greenberg.dense_image_iff",
+      "LU.Arithmetic.Greenberg.dense_iff",
+      "LU.Arithmetic.Greenberg.commensurable_iff"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.TraceValuesTransfer": {
+    "original_sha": "e7421c471064d020ba3c4086c2615424d1167adf57b9029e3b5bca2fcb595476",
+    "selected": [
+      "LU.Arithmetic.TraceValues.denominators"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergCoordinates": {
+    "original_sha": "ca74c9197195c88d503a0bba61304d78fb15fe812823fb7429a22a9b3df8bb9f",
+    "selected": [
+      "LU.Arithmetic.Greenberg.QMat",
+      "LU.Arithmetic.Greenberg.clears",
+      "LU.Arithmetic.Greenberg.clears_mul",
+      "LU.Arithmetic.Greenberg.clear",
+      "LU.Arithmetic.Greenberg.finite_coord",
+      "LU.Arithmetic.Greenberg.comm_coord",
+      "LU.Arithmetic.Greenberg.comm_basis",
+      "LU.Arithmetic.Greenberg.comm_conj"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergSupportRing": {
+    "original_sha": "e0417d9479b56ade06c94ffdf822b3c1f60fefc5434cef743ee092d25ee9ba23",
+    "selected": [
+      "LU.Arithmetic.Greenberg.loc_of_dvd_pow",
+      "LU.Arithmetic.Greenberg.loc_prime_support",
+      "LU.Arithmetic.Greenberg.loc_of_dvd",
+      "LU.Arithmetic.Greenberg.loc_coprime",
+      "LU.Arithmetic.Greenberg.loc_product"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergSupport": {
+    "original_sha": "80546a7f7f49a472517824d0ed5ab970fdb11c243bdfd53e7a9daba0e108cab0",
+    "selected": [
+      "LU.Arithmetic.Greenberg.bounded_denominators"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergSupportExact": {
+    "original_sha": "a263c3650ae2a096c043f0cafe251a6b64cc22f5bdf2d265f9e4795e640f38f9",
+    "selected": [
+      "LU.Arithmetic.Greenberg.denominator_loss"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergPlaces": {
+    "original_sha": "dcd2db4ce8fdb4e5981c9123304e67aa0bc5f7b69561efc16cdd8cc973d20e14",
+    "selected": [
+      "LU.Arithmetic.Greenberg.bounded_exponent",
+      "LU.Arithmetic.Greenberg.bounded_of_places",
+      "LU.Arithmetic.Greenberg.places_of_bound",
+      "LU.Arithmetic.Greenberg.places"
+    ],
+    "target": "IVBase.Coordinates"
+  },
+  "Next.GreenbergCartanPivot": {
+    "original_sha": "b3aef68a745703715f3b86f9bde57a02974c19e40f9aae4a7c78fc0b574ceae3",
+    "selected": [
+      "LU.Arithmetic.Greenberg.Cartan.integral_iff",
+      "LU.Arithmetic.Greenberg.Cartan.clears_mul",
+      "LU.Arithmetic.Greenberg.Cartan.Same",
+      "LU.Arithmetic.Greenberg.Cartan.Same.refl",
+      "LU.Arithmetic.Greenberg.Cartan.Same.symm",
+      "LU.Arithmetic.Greenberg.Cartan.Same.trans",
+      "LU.Arithmetic.Greenberg.Cartan.Same.left",
+      "LU.Arithmetic.Greenberg.Cartan.Same.right",
+      "LU.Arithmetic.Greenberg.Cartan.Same.clears",
+      "LU.Arithmetic.Greenberg.Cartan.Same.exactDen",
+      "LU.Arithmetic.Greenberg.Cartan.turn",
+      "LU.Arithmetic.Greenberg.Cartan.twist",
+      "LU.Arithmetic.Greenberg.Cartan.sign",
+      "LU.Arithmetic.Greenberg.Cartan.turn_mem",
+      "LU.Arithmetic.Greenberg.Cartan.twist_mem",
+      "LU.Arithmetic.Greenberg.Cartan.sign_mem",
+      "LU.Arithmetic.Greenberg.Cartan.upper_mem",
+      "LU.Arithmetic.Greenberg.Cartan.lower_mem",
+      "LU.Arithmetic.Greenberg.Cartan.positive",
+      "LU.Arithmetic.Greenberg.Cartan.Pivot",
+      "LU.Arithmetic.Greenberg.Cartan.exists_pivot",
+      "LU.Arithmetic.Greenberg.Cartan.Least",
+      "LU.Arithmetic.Greenberg.Cartan.least",
+      "LU.Arithmetic.Greenberg.Cartan.Least.dvd",
+      "LU.Arithmetic.Greenberg.Cartan.Least.column",
+      "LU.Arithmetic.Greenberg.Cartan.Least.row"
+    ],
+    "target": "IVBase.Cartan"
+  },
+  "Next.GreenbergCartan": {
+    "original_sha": "06d970f7dcc450d7467b1c2557fd49523d86b7a47e97eacfb1efa0dd7f3b6f52",
+    "selected": [
+      "LU.Arithmetic.Greenberg.Cartan.Least.diagonal",
+      "LU.Arithmetic.Greenberg.Cartan.Least.other",
+      "LU.Arithmetic.Greenberg.Cartan.det_diagonal",
+      "LU.Arithmetic.Greenberg.Cartan.pivot_dvd",
+      "LU.Arithmetic.Greenberg.Cartan.pivot_one",
+      "LU.Arithmetic.Greenberg.Cartan.normal_form",
+      "LU.Arithmetic.Greenberg.cartan"
+    ],
+    "target": "IVBase.Cartan"
+  },
+  "Next.GreenbergGenerators": {
+    "original_sha": "db8c78562f07364bb2810254d8b34746f5e8a50b4dd675cba6a89ea92ab785a5",
+    "selected": [
+      "LU.Arithmetic.Greenberg.transvection",
+      "LU.Arithmetic.Greenberg.conjugate",
+      "LU.Arithmetic.Greenberg.upper_int",
+      "LU.Arithmetic.Greenberg.three",
+      "LU.Arithmetic.Greenberg.generated",
+      "LU.Arithmetic.Greenberg.generated_of_upper"
+    ],
+    "target": "IVBase.Sections"
+  },
+  "Next.GreenbergReal": {
+    "original_sha": "027ba40218bd45046c3e0f1e9e19d380d7c42dbd334229852b38a15e5f026612",
+    "selected": [
+      "LU.Arithmetic.Greenberg.arbitrarily_small",
+      "LU.Arithmetic.Greenberg.first",
+      "LU.Arithmetic.Greenberg.close_column",
+      "LU.Arithmetic.Greenberg.continuous_transvection",
+      "LU.Arithmetic.Greenberg.dense_of_entry"
+    ],
+    "target": "IVBase.Sections"
+  },
+  "Next.GreenbergDensity": {
+    "original_sha": "cdbd83607b934b2e94231d47837504b0ba36c5c1c443e3e3986682489ec93b97",
+    "selected": [
+      "Certified.Greenberg.entry_real",
+      "Certified.Greenberg.upper_real",
+      "Certified.Greenberg.lower_real",
+      "Certified.Greenberg.dense_small",
+      "Certified.Greenberg.dense_iff_entry",
+      "Certified.Greenberg.dense_pair"
+    ],
+    "target": "IVBase.Sections"
+  },
+  "Next.GreenbergPackingRigid": {
+    "original_sha": "444c95c2d83d82ec4c941d875a9febdd9f97ffa91a7b5cc5595a96d6e6c63fb7",
+    "selected": [
+      "LU.Arithmetic.Greenberg.Packing.rigid"
+    ],
+    "target": "IVBase.Sections"
+  },
+  "Next.GreenbergCommensurator": {
+    "original_sha": "ef56ce19d1a06ade274e3495b93efa2339f778a29a4cff74469b935795ff32bd",
+    "selected": [
+      "LU.Arithmetic.Greenberg.intersect_comm",
+      "LU.Arithmetic.Greenberg.map_comm",
+      "LU.Arithmetic.Greenberg.commensurates",
+      "Certified.Greenberg.comm_cut",
+      "Certified.Greenberg.dense_comm"
+    ],
+    "target": "IVBase.Sections"
+  },
+  "Next.GreenbergZariski": {
+    "original_sha": "2640427aa999eb2ce2825c83c6de6b52b97888689bd594afa604eea3d0db1ba7",
+    "selected": [
+      "LU.Arithmetic.Greenberg.PolynomialDensity.Equation",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.value",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.entry",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.eval_entry",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.eval_line",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.vanishes",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.stabilizer",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.acts",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.interpolate",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.stabilizes",
+      "LU.Arithmetic.Greenberg.PolynomialDensity.of_entry",
+      "Certified.Greenberg.zariski_of_entry",
+      "Certified.Greenberg.zariski"
+    ],
+    "target": "IVBase.Sections"
+  },
+  "Next.GreenbergDiscrete": {
+    "original_sha": "21b3a5eb1a9c9a52da7b079c8058d31222cc1194fcf0e55b7262371385b3100d",
+    "selected": [
+      "Certified.Greenberg.embedding_injective",
+      "Certified.Greenberg.discrete_cut",
+      "Certified.Greenberg.generators_cut",
+      "Certified.Greenberg.zariski_cut"
+    ],
+    "target": "IVBase.Sections"
+  },
+  "Next.GreenbergSection": {
+    "original_sha": "ea9e51da6025650d73718db7f776ec9726ddab9cf9cd93fa5b2b2252c4254f2b",
+    "selected": [
+      "Certified.Greenberg.hypotheses",
+      "Certified.Greenberg.section_iff",
+      "Certified.Greenberg.interval_sections"
+    ],
+    "target": "IVBase.Sections"
+  },
+  "Next.GreenbergSeed": {
+    "original_sha": "bde7cfd08310f381d0a642c10f43f665029a58968c6ad7121dac993aef86a42a",
+    "selected": [
+      "LU.Arithmetic.Greenberg.full_upper",
+      "LU.Arithmetic.Greenberg.conj_data",
+      "LU.Arithmetic.Greenberg.small_square"
+    ],
+    "target": "IVBase.Support"
+  },
+  "Next.GreenbergShrink": {
+    "original_sha": "ec1e619bc9cf6e5b0d972983b38d5bc5264c4a835b137bf48c717afc03fa6aa2",
+    "selected": [
+      "LU.Arithmetic.Greenberg.original_den",
+      "LU.Arithmetic.Greenberg.retained",
+      "LU.Arithmetic.Greenberg.small_retained"
+    ],
+    "target": "IVBase.Support"
+  },
+  "Next.GreenbergLift": {
+    "original_sha": "c0e0f11e495fadcaee434ba90ad307c980a67b7f48f725ffc1ab8907af6e41eb",
+    "selected": [
+      "LU.Arithmetic.Greenberg.scaled_parabolic",
+      "LU.Arithmetic.Greenberg.first_ring",
+      "LU.Arithmetic.Greenberg.all_lower"
+    ],
+    "target": "IVBase.Support"
+  }
+}

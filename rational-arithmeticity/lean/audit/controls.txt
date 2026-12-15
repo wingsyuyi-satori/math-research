@@ -1,0 +1,32 @@
+Negative control 1. Supply the statement export as both Challenge and Solution.
+error: Illegal axiom detected: 'sorryAx'
+Negative control exit 1
+
+Negative control 2. Replace the first basis vector by the second in gammaOne, recompile the changed Challenge, and compare it to the original Solution.
+Tue Dec 15 08:48:04 UTC 2026
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+bubblewrap 0.9.0
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PaperIV.Registry.pair_entrywise",
+    "PaperIV.Registry.pair_stabilizer",
+    "PaperIV.Registry.dense_entrywise",
+    "PaperIV.Registry.dense_congruence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
+78570e0e79f95197e21e06b77ea290550b4399795bae875cd0a9ba92f62f5f72  test-e2.ndjson
+11854aee10a3c155249332bb5cb4e01d493dcb504d3c076041de319dd54f56d8  Solution.ndjson
+lake comparator --challenge-from-export=test-e2.ndjson --solution-from-export=Solution.ndjson
+error: Const does not match between challenge and target 'PaperIV.Statement.gammaOne'
+lake comparator exit 1 after 477 s
+test-e2.ndjson: OK
+Solution.ndjson: OK
+Tue Dec 15 08:56:27 UTC 2026

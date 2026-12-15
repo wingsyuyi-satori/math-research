@@ -1,0 +1,18 @@
+Counting check. The common inductive record is summarized.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+leanexport Init -- Eq > eq-counter.ndjson
+3c0957ccebb5e038d6ed20d34512878cf0f33b547c84afff188909e54bb39c84  eq-counter.ndjson
+Exported declaration records
+1 (Eq)
+lean4lean --import eq-counter.ndjson
+checked 1 declarations
+leanexport Init -- Quot Quot.mk Quot.lift Quot.ind > quot-counter.ndjson
+34f325afef758de761141af185eb69818794d4da4f9d30bcd580a7abca275410  quot-counter.ndjson
+Exported declaration records
+5 (the same Eq record and four quotient records)
+{"quot":{"kind":"type","levelParams":[11],"name":15,"type":43}}
+{"quot":{"kind":"ctor","levelParams":[11],"name":17,"type":49}}
+{"quot":{"kind":"lift","levelParams":[11,19],"name":18,"type":69}}
+{"quot":{"kind":"ind","levelParams":[11],"name":23,"type":86}}
+lean4lean --import quot-counter.ndjson
+checked 2 declarations

@@ -1,5 +1,9 @@
 # Papers, results and research data
 
+**Revised Paper IV** · [Arithmeticity of rational two-parabolic groups](../rational-arithmeticity/paper/04-arithmeticity.pdf) · [Single-file source](../rational-arithmeticity/paper/main.tex) · [Four Lean formulations](../rational-arithmeticity/lean/Challenge.lean#L39-L148) · [Proof guide](../rational-arithmeticity/lean/PROOF.md)
+
+The revised paper proves exact arithmeticity throughout the open rational interval and classifies dense rational subgroups containing a nonidentity unipotent. The entries below describe the collected edition v1.0.0.
+
 **wingsyuyi-satori** is the author of all items. OpenAI Codex substantially assisted with mathematical development, formalization, testing and writing. These preprints share material and have not undergone independent peer review.
 
 The [collected edition](output/pdf/lu-extensions.pdf) has 132 pages, with a [Chinese reading guide](output/pdf/lu-extensions-zh.pdf). The [18-page note](output/pdf/smilga-arithmeticity.pdf) is a focused extract. The four papers below can be read independently. Each has its own introduction, notation, bibliography and verification statement. Papers II–IV recall the same rational input. Paper III adds a treatment of the Riley boundary beyond the collected edition. Section and theorem numbers are local to each document.
@@ -31,9 +35,9 @@ The [closure result](paper/density.tex) treats [Buyalos et al., §1.3](https://a
 
 ### IV. Arithmeticity and the first fractional translation
 
-[Denominator lifting](Statement.lean#L173-L185) handles any nonzero reduced signed numerator once a fractional shift is given. [One integral test](Statement.lean#L159-L166) and [its existence](Statement.lean#L186-L192) apply to the membership question behind [Jang and Yi, question 3.9](https://arxiv.org/abs/2512.20524v3). The [upper-half reduction](paper/bridge.tex) gives [a formal equivalence](Statement.lean#L252-L260) between two universal assertions. Both remain open here. See the [square-family minima](verification/SQUARES.md) and [worked example](output/pdf/04-arithmeticity.pdf#page=60).
+[Denominator lifting](Statement.lean#L173-L185) handles any nonzero reduced signed numerator once a fractional shift is given. [One integral test](Statement.lean#L159-L166) and [its existence](Statement.lean#L186-L192) apply to the membership question behind [Jang and Yi, question 3.9](https://arxiv.org/abs/2512.20524v3). The [upper-half reduction](paper/bridge.tex) gives [a formal equivalence](Statement.lean#L252-L260) between two universal assertions. The revised [translation theorem](../rational-arithmeticity/lean/review/IVSection.lean#L21-L41) gives the first assertion, so the equivalence also gives the second. See the [square-family minima](verification/SQUARES.md) and [worked example](output/pdf/04-arithmeticity.pdf#page=60).
 
-Identification of the whole congruence group uses [a written proof](paper/rational.tex) with the Vaserstein–Liehl theorem. Compare [Hao, Theorem D](https://arxiv.org/pdf/2607.04580v2#page=5). The remaining [Smilga families](paper/smilga.tex), arithmeticity at [algebraic parameters](paper/arithmetic.tex), explicit [quadratic cases](paper/quadratic.tex) and [approximation by a single Galois orbit](paper/orbits.tex) are also written results.
+The identification in the collected edition uses [a written proof](paper/rational.tex) with the Vaserstein–Liehl theorem. Compare [Hao, Theorem D](https://arxiv.org/pdf/2607.04580v2#page=5). The remaining [Smilga families](paper/smilga.tex), arithmeticity at [algebraic parameters](paper/arithmetic.tex), explicit [quadratic cases](paper/quadratic.tex) and [approximation by a single Galois orbit](paper/orbits.tex) are also written results.
 
 ## Build the documents
 

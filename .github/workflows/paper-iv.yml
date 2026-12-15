@@ -1,0 +1,114 @@
+name: Paper IV verification
+run-name: Paper IV at ${{ github.sha }}
+
+on:
+  push:
+    paths:
+      - 'rational-arithmeticity/**'
+      - '.github/workflows/paper-iv.yml'
+  pull_request:
+    paths:
+      - 'rational-arithmeticity/**'
+      - '.github/workflows/paper-iv.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iv-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, audit, compare and replay four targets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+        working-directory: rational-arithmeticity/lean
+    env:
+      LEAN_NUM_THREADS: "2"
+      RAYON_NUM_THREADS: "2"
+      LEAN_ABORT_ON_PANIC: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Elan from a verified release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check the statements and the source manifest
+        run: |
+          set -euo pipefail
+          test ! -e .lake
+          python3 -B -u ../scripts/check_paper.py
+          python3 -B -u verify.py --source-only
+
+      - name: Fetch the pinned toolchain and the imported Mathlib modules
+        run: |
+          set -euo pipefail
+          lean --version
+          lake --version
+          git grep -hE '^(public )?(meta )?import (all )?Mathlib\.' -- '*.lean' |
+            sed -E 's/^(public )?(meta )?import (all )?([^[:space:]]+).*/\4/' |
+            LC_ALL=C sort -u > "$RUNNER_TEMP/modules-iv"
+          mapfile -t modules < "$RUNNER_TEMP/modules-iv"
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          test ! -e .lake/build/lib/lean/Solution.olean
+          df -h .
+
+      - name: Build Solution from source and audit the 38 selected declarations
+        run: |
+          set -euo pipefail
+          python3 -B -u verify.py | tee "$RUNNER_TEMP/verify-iv.log"
+          test ! -e .lake/build/lib/lean/Challenge.olean
+          {
+            echo '### Paper IV'
+            echo '```text'
+            echo "Commit $GITHUB_SHA"
+            lean --version
+            echo "Mathlib $(git -C .lake/packages/mathlib rev-parse HEAD)"
+            grep -E "^(Verified |Solution reaches|Build completed|'PaperIV\.Registry\.|38/38)" "$RUNNER_TEMP/verify-iv.log"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compile the Challenge alone and regenerate both proof streams
+        run: |
+          set -euo pipefail
+          python3 -B -u audit/reexport.py "$RUNNER_TEMP/iv-exports"
+          cd "$RUNNER_TEMP/iv-exports"
+          sha256sum Challenge.ndjson Solution.ndjson > streams.sha256
+          {
+            echo '### Exports'
+            echo '```text'
+            cat streams.sha256
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compare all four statements and replay with six checkers
+        working-directory: ${{ runner.temp }}/iv-exports
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends bubblewrap
+          fi
+          lake comparator --paranoid \
+            --challenge-from-export="$PWD/Challenge.ndjson" \
+            --solution-from-export="$PWD/Solution.ndjson" 2>&1 | tee "$RUNNER_TEMP/comparison-iv.log"
+          sha256sum -c streams.sha256
+          test "$(grep -c 'kernel accepts the solution' "$RUNNER_TEMP/comparison-iv.log")" -eq 6
+          grep -Fq 'Your solution is okay!' "$RUNNER_TEMP/comparison-iv.log"
+          grep -E 'kernel accepts the solution|Your solution is okay!' "$RUNNER_TEMP/comparison-iv.log" >> "$GITHUB_STEP_SUMMARY"

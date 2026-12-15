@@ -1,0 +1,58 @@
+{
+  "basis": "168 module-header files including the standalone Challenge, Solution and Check.",
+  "module_conversions": 86,
+  "file_local_helpers": {
+    "XU018": [
+      "lemma densityTerm_eq"
+    ],
+    "XU063": [
+      "theorem pairedKernelPower_eq_finiteWindow"
+    ],
+    "XU077": [
+      "theorem logPhaseSum_secondDerivative_bound",
+      "theorem logPhaseSum_secondDerivative_power",
+      "theorem logPhaseSum_firstDerivative",
+      "theorem logPhaseSum_lowMedium"
+    ]
+  },
+  "new_imports": {
+    "XU002": [
+      "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+      "Mathlib.MeasureTheory.Integral.Pi"
+    ],
+    "XU005": [
+      "Mathlib.Analysis.Calculus.ContDiff.Convolution"
+    ],
+    "XU006": [
+      "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension"
+    ],
+    "XU009": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Base",
+      "Mathlib.MeasureTheory.Function.Floor",
+      "Mathlib.Analysis.Complex.TaylorSeries"
+    ],
+    "XU038": [
+      "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+    ],
+    "XU074": [
+      "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+    ],
+    "XU075": [
+      "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+    ],
+    "XUPNT": [
+      "Mathlib.Algebra.Order.Floor.Semifield",
+      "Mathlib.MeasureTheory.Function.Floor"
+    ]
+  },
+  "statement_layout": "The original two column tests now occur together in IVStatement.lean. Lean can then share the same generated proof for the index 0 in Fin 2 in each test, as it does in the standalone Challenge. The residue and congruence definitions also share the instance proof for the rational subring. Both quotient-ring theorem statements remain in IVStandard.lean. This reorganization leaves the 23 mathematical definitions unchanged.",
+  "algorithm": [
+    "First preserve headers of files already using the module system.",
+    "For each other file prepend module, promote its imports to public imports and insert an exposed public section.",
+    "For XU sources use push Not in place of push_neg.",
+    "Restore the explicitly listed Mathlib imports.",
+    "Keep six auxiliary facts local to their module because their types mention private definitions.",
+    "Omit redundant rfl steps after dsimp of edgeChoiceContextEquiv and edgeChoiceTargetContextEquiv in XU066.",
+    "Transfer the three Mathlib imports and seven definitions from IVStandard to IVStatement. These are GroupOver, includeSL, residue, reduction, gammaOne, integersAt, and congruentOver. Keep the two quotient-ring propositions in IVStandard. Update module comments including the overview in IVConcrete."
+  ]
+}

@@ -1,0 +1,42 @@
+Tue Dec 15 08:12:31 UTC 2026
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+bubblewrap 0.9.0
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PaperIV.Registry.pair_entrywise",
+    "PaperIV.Registry.pair_stabilizer",
+    "PaperIV.Registry.dense_entrywise",
+    "PaperIV.Registry.dense_congruence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
+0bd65adcb8897d6bab33af25cd7aae25c32f4f8585fc4904c3a861ae9c57a94b  Challenge.ndjson
+11854aee10a3c155249332bb5cb4e01d493dcb504d3c076041de319dd54f56d8  Solution.ndjson
+lake comparator --paranoid --challenge-from-export=Challenge.ndjson --solution-from-export=Solution.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 95211 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 95214 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 95214 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+lake comparator exit 0 after 2082 s
+Challenge.ndjson: OK
+Solution.ndjson: OK
+Tue Dec 15 08:47:38 UTC 2026

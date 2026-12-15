@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PaperIV.Registry.pair_entrywise",
+    "PaperIV.Registry.pair_stabilizer",
+    "PaperIV.Registry.dense_entrywise",
+    "PaperIV.Registry.dense_congruence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

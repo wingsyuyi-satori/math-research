@@ -44,3 +44,19 @@ jobs:
         "comparator_config_path":"two-parabolic-groups/Palomar/${{ matrix.topic }}/comparator.json",
         "formalization_metadata_path":"two-parabolic-groups/Palomar/${{ matrix.topic }}/formalization.yaml",
         "authorization_relationship":${{ toJSON(inputs.relationship) }}}
+
+  revised-arithmeticity:
+    name: Paper IV (exact arithmeticity and classification)
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: lucheck00005
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"rational-arithmeticity/lean",
+        "comparator_config_path":"rational-arithmeticity/lean/comparator.json",
+        "formalization_metadata_path":"rational-arithmeticity/lean/formalization.yaml",
+        "authorization_relationship":${{ toJSON(inputs.relationship) }}}

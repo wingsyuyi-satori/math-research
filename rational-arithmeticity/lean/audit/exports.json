@@ -1,0 +1,96 @@
+{
+  "source_manifest_sha256": "3832cbff9c399e52acdca46b2b77bc142537596b9a28676eaad55bb8d109277a",
+  "comparator_sha256": "02f990ecbedbbe0a9abe1d0cefd0e84ac293de9213bcbd86ab0c631e9e27f5ee",
+  "targets_sha256": "3063949a9f78c88cca3b223c2c84b2cf286839f8232f0fada5a1fd3ba7337d25",
+  "Challenge": {
+    "file": "Challenge.ndjson",
+    "sha256": "0bd65adcb8897d6bab33af25cd7aae25c32f4f8585fc4904c3a861ae9c57a94b",
+    "size": 70151211,
+    "metadata": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "version": "4.35.0"
+      }
+    },
+    "lines": 1317378,
+    "declarations": 15326,
+    "counts": {
+      "axiom": 4,
+      "def": 4529,
+      "inductive": 512,
+      "opaque": 13,
+      "quot": 4,
+      "thm": 10264
+    },
+    "all_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "closed_types": [
+      "PaperIV.Statement.CongruenceTheorem",
+      "PaperIV.Statement.StabilizerTheorem",
+      "PaperIV.Statement.TheoremA",
+      "PaperIV.Statement.TheoremB"
+    ],
+    "compared_theorems": [
+      "PaperIV.Registry.dense_congruence",
+      "PaperIV.Registry.dense_entrywise",
+      "PaperIV.Registry.pair_entrywise",
+      "PaperIV.Registry.pair_stabilizer"
+    ]
+  },
+  "Solution": {
+    "file": "Solution.ndjson",
+    "sha256": "11854aee10a3c155249332bb5cb4e01d493dcb504d3c076041de319dd54f56d8",
+    "size": 1085230170,
+    "metadata": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "version": "4.35.0"
+      }
+    },
+    "lines": 20001987,
+    "declarations": 95214,
+    "counts": {
+      "axiom": 3,
+      "def": 17705,
+      "inductive": 1315,
+      "opaque": 55,
+      "quot": 4,
+      "thm": 76132
+    },
+    "all_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "closed_types": [
+      "PaperIV.Statement.CongruenceTheorem",
+      "PaperIV.Statement.StabilizerTheorem",
+      "PaperIV.Statement.TheoremA",
+      "PaperIV.Statement.TheoremB"
+    ],
+    "compared_theorems": [
+      "PaperIV.Registry.dense_congruence",
+      "PaperIV.Registry.dense_entrywise",
+      "PaperIV.Registry.pair_entrywise",
+      "PaperIV.Registry.pair_stabilizer"
+    ]
+  }
+}

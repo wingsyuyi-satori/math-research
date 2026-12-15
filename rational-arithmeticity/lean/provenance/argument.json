@@ -1,0 +1,390 @@
+{
+  "PlaceWords": [
+    "Place",
+    "PlaceMeet",
+    "PlaceSlope",
+    "PlaceMidpoint",
+    "PlaceWords",
+    "PlacePowers",
+    "PlaceSamples"
+  ],
+  "Collision": [
+    "Collision",
+    "ScaleMass",
+    "PlaceSupport",
+    "PlaceMultiplier"
+  ],
+  "ReturnCount": [
+    "PrimitiveColumn",
+    "ReturnCount"
+  ],
+  "CoreLayers": [
+    "RealHeight",
+    "GrowthInput",
+    "CoreLayers",
+    "CoreProducts"
+  ],
+  "CoreGeometry": [
+    "RealBin",
+    "RealMid",
+    "CoreGeometry",
+    "PlaceDisks",
+    "SpecSamples"
+  ],
+  "CoreMinimal": [
+    "GrowthCount",
+    "RealBall",
+    "GrowthPairs",
+    "GrowthDyad",
+    "GrowthScales",
+    "CoreMinimal"
+  ],
+  "PlaceCode": [
+    "PlaceMove",
+    "PlaceSelect",
+    "PlaceCode",
+    "CoreFibers"
+  ],
+  "SeedBound": [
+    "SeedDigits",
+    "SeedBound",
+    "PlaceStep",
+    "PlaceDirection",
+    "PlaceHeight",
+    "PlaceGlobal"
+  ],
+  "GrowthAlphabet": [
+    "CoreCleared",
+    "SeedLower",
+    "SpecDivisor",
+    "GrowthPeak",
+    "RealTurn",
+    "PlaceGrowth",
+    "GrowthLetters",
+    "GrowthAlphabet"
+  ],
+  "SpecMoves": [
+    "RealOverlap",
+    "RealGrowth",
+    "SpecMoveCover",
+    "SpecMoveScale",
+    "SpecMoves"
+  ],
+  "GrowthCompare": [
+    "GrowthWindow",
+    "SpecPrefix",
+    "GrowthLower",
+    "PlaceProfile",
+    "PlaceMultiplierCount",
+    "GrowthUpper",
+    "GrowthCompare"
+  ],
+  "ScaleIteration": [
+    "RealSupport",
+    "ScaleCrossing",
+    "ScaleBootstrap",
+    "ScaleIteration",
+    "ScaleMatching"
+  ],
+  "PrimeMoments": [
+    "ArithmeticLine",
+    "GridBudget",
+    "GridSpacing",
+    "GramBound",
+    "PrimeMoments"
+  ],
+  "WindowSieve": [
+    "MomentSieve",
+    "MomentScale",
+    "WindowSieve"
+  ],
+  "SmoothTransfer": [
+    "DirectTranslation",
+    "SmoothTransfer",
+    "ArithmeticTransfer"
+  ],
+  "PrimeSpectrum": [
+    "SmoothPool",
+    "SubsetMass",
+    "SubsetCharacters",
+    "CharacterDecay",
+    "PrimeSpectrum"
+  ],
+  "IVBridge": [
+    "PrunePool",
+    "AnalyticSupply",
+    "IVBridge"
+  ],
+  "CoreRates": [
+    "CoreRates",
+    "RealBlocks",
+    "PlaceHyperbola",
+    "PlaceSuperlinear",
+    "PlacePrimeSeed",
+    "PlaceRate",
+    "PlaceExponent"
+  ],
+  "AngleCensus": [
+    "AngleForm",
+    "AngleGrid",
+    "AngleIntegral",
+    "AngleCensus",
+    "Incidence"
+  ],
+  "CoreMoments": [
+    "PowerScale",
+    "FarCross",
+    "CoreMoments",
+    "FarMoments"
+  ],
+  "SpecFactors": [
+    "SpecFactors",
+    "SpecEnergy",
+    "SpecFourth",
+    "SpecOrbit",
+    "SpecMobius",
+    "SpecMobEnergy"
+  ],
+  "SpecRectangle": [
+    "PVPhase",
+    "SpecWeights",
+    "SpecExpansion",
+    "SpecRectangle",
+    "SpecMobMoment"
+  ],
+  "SpecMobBudget": [
+    "SpecMobScale",
+    "SpecLarge",
+    "SpecError",
+    "SpecMobRect",
+    "SpecMobBudget",
+    "SpecMobSlice"
+  ],
+  "AngleEnergy": [
+    "SpecRealSplit",
+    "SpecRealCost",
+    "SpecRealBox",
+    "AngleEnergy"
+  ],
+  "PlaceAction": [
+    "PlaceSphere",
+    "PlaceReduction",
+    "PlaceStabilizer",
+    "PlaceAction",
+    "PlaceLevel"
+  ],
+  "PlaceMoment": [
+    "PlaceTransport",
+    "PlaceMix",
+    "SpecProject",
+    "SpecRegular",
+    "PlaceRegular",
+    "PlaceDistribution",
+    "PlaceMoment"
+  ],
+  "SpecDifference": [
+    "SpecKernel",
+    "SpecDifference",
+    "SpecFiber",
+    "SpecBalanced"
+  ],
+  "SpecLattice": [
+    "SpecLatticePivot",
+    "SpecLattice",
+    "SpecCross",
+    "SpecCrossCount",
+    "SpecShellStep"
+  ],
+  "SpecTrace": [
+    "SpecWords",
+    "SpecLevelSum",
+    "SpecWordResidue",
+    "SpecTrace",
+    "SpecLow"
+  ],
+  "SpecCombine": [
+    "SpecEvolution",
+    "SpecRate",
+    "PlaceKernel",
+    "PlaceOrbit",
+    "SpecHigh",
+    "SpecCombine"
+  ],
+  "PVCorrelation": [
+    "PVPrimitive",
+    "PVSift",
+    "PVInterval",
+    "PVCorrelation"
+  ],
+  "XuSupply": [
+    "XuSupply"
+  ],
+  "CoreClosure": [
+    "CoreClosure"
+  ],
+  "SpecGrowth": [
+    "SpecScaleChoice",
+    "SpecGrowth",
+    "SpecFull"
+  ],
+  "SpecFullPlace": [
+    "PlaceLatticeFibers",
+    "PlaceLattice",
+    "CoreTuple",
+    "CoreSupport",
+    "CoreLarge",
+    "SpecFullPlace"
+  ],
+  "CoreReduce": [
+    "CoreReduce"
+  ],
+  "GrowthFinish": [
+    "GrowthFinish"
+  ],
+  "FlatAction": [
+    "FlatRates",
+    "FlatSets",
+    "FlatAction",
+    "FlatAxes",
+    "FlatMagnitude"
+  ],
+  "FlatFrame": [
+    "FlatDual",
+    "FlatOperator",
+    "FlatFrame",
+    "FlatCoordinates",
+    "FlatDigits"
+  ],
+  "FlatLines": [
+    "FlatCondition",
+    "FlatEvaluation",
+    "FlatRecover",
+    "FlatLines",
+    "FlatBudget"
+  ],
+  "FlatCells": [
+    "FlatCoding",
+    "FlatLinear",
+    "FlatCells"
+  ],
+  "FlatSample": [
+    "PlaceBatch",
+    "PlaceSchur",
+    "PlaceReturn",
+    "PlaceEscape",
+    "FlatSample"
+  ],
+  "FlatNet": [
+    "FlatSuffix",
+    "FlatIncidence",
+    "FlatNet",
+    "FlatOffset",
+    "FlatGap"
+  ],
+  "FlatIteration": [
+    "FlatGrowth",
+    "FlatScales",
+    "FlatIteration",
+    "FlatScalarImage",
+    "FlatExpansion"
+  ],
+  "FlatJoin": [
+    "FlatSignal",
+    "FlatRealize",
+    "FlatBlock",
+    "FlatJoin"
+  ],
+  "FlatCommutator": [
+    "FlatLie",
+    "FlatCommutator",
+    "FlatStop",
+    "FlatCluster"
+  ],
+  "FlatWalk": [
+    "FlatWalk",
+    "FlatCounter",
+    "FlatGeometry",
+    "FlatEnergy",
+    "FlatRepresentatives"
+  ],
+  "PlaceWalk": [
+    "PlaceWalkCount",
+    "PlaceWalk",
+    "PlaceCompression",
+    "PlaceWalkCode"
+  ],
+  "FlatDouble": [
+    "FlatQuotient",
+    "PlaceClipMass",
+    "PlaceClip",
+    "FlatSelection",
+    "FlatDouble"
+  ],
+  "FlatCompress": [
+    "FlatLayer",
+    "FlatPairing",
+    "FlatNear",
+    "FlatCompress",
+    "FlatPowerBound"
+  ],
+  "FlatGate": [
+    "FlatMass",
+    "FlatExtract",
+    "FlatObstruction",
+    "FlatParameters",
+    "FlatGate"
+  ],
+  "FlatSegment": [
+    "FlatMinimum",
+    "FlatRegular",
+    "FlatForbidden",
+    "FlatSegment",
+    "PlaceLayers"
+  ],
+  "SpecSlab": [
+    "PlaceSlabFrame",
+    "PlaceSlab",
+    "SpecSlabCost",
+    "FlatTransfer",
+    "SpecSlab"
+  ],
+  "FlatResult": [
+    "FlatResult"
+  ],
+  "IVGeometry": [
+    "IVGeometry"
+  ],
+  "IVCore": [
+    "IVCore"
+  ],
+  "IVColumn": [
+    "IVColumn"
+  ],
+  "DenseStatement": [
+    "DenseStatement"
+  ],
+  "DenseLattice": [
+    "DenseLattice",
+    "DenseChange"
+  ],
+  "DenseLevel": [
+    "DenseRing",
+    "DenseRoots",
+    "DenseLevel"
+  ],
+  "DensePlaces": [
+    "DensePlacesReal",
+    "DensePlacesCoord",
+    "DensePlaces"
+  ],
+  "DenseFinite": [
+    "DenseFiniteIndex",
+    "DenseFinite"
+  ],
+  "DenseForward": [
+    "DenseForward"
+  ],
+  "IVTheorems": [
+    "IVTheorems"
+  ]
+}

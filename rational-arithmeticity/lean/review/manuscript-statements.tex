@@ -1,0 +1,55 @@
+\section{Statements and proof strategy}\label{sec:main}
+
+For \(x\in\Q\) let
+\[
+ U(x)=\begin{pmatrix}1&x\\0&1\end{pmatrix},\qquad
+ L(x)=\begin{pmatrix}1&0\\x&1\end{pmatrix}.
+\]
+Write \(q=s/t\) in lowest terms with \(t>0\). Our notation is
+\[
+ \Gamma_q=\langle U(1),L(q)\rangle,\qquad
+ R_t=\Z[1/t],\qquad M_t=\SL(R_t),\qquad \La=\SL(\Z).
+\]
+The notation \(\Ga_1(s,R_t)\) means the subgroup of \(M_t\) fixing
+\((1,0)^{\mathsf T}\) modulo \(sR_t\). In particular, both diagonal
+entries are congruent to \(1\) and the lower left entry is congruent
+to zero.
+
+\begin{theorem}\label{thm:main}
+If \(0<|q|<4\), then
+\[
+ \Gamma_q=\Ga_1(s,R_t),\qquad
+ [M_t:\Gamma_q]=s^2\prod_{p\mid s}(1-p^{-2}).
+\]
+\end{theorem}
+
+Here and below the empty product is one. Thus membership of a
+determinant-one rational matrix is decided by checking its denominators
+and its first column modulo \(sR_t\). For \(x,y\in\Q\) with \(0<|xy|<4\),
+conjugation by \(\diag(x^{-1},1)\) sends \(\langle U(x),L(y)\rangle\)
+to \(\Gamma_{xy}\). The index formula applies in the resulting
+coordinates with \(q=xy\).
+
+For a set \(S\) of primes let \(R(S)=\Z[1/p:p\in S]\). Write
+\(\Ga(m,R)\) for the kernel of reduction of \(\SL(R)\) modulo
+\(mR\). We call any subgroup of \(\SL(R)\) containing this kernel
+for some integer \(m>0\) a congruence subgroup.
+
+\begin{theorem}\label{thm:dense}
+For \(G\le\SL(\Q)\) the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \(G\) is dense in \(\SL(\R)\) and contains a nonidentity
+unipotent.
+\item After conjugation by a matrix in \(\mathrm{GL}_2(\Q)\),
+\(G\) is a congruence subgroup of \(\SL(R(S))\) for a nonempty,
+possibly infinite, set \(S\) of primes.
+\end{enumerate}
+In this case \(S\) is exactly the set of primes at which \(G\)
+is unbounded. The group is finitely generated if and only if
+\(S\) is finite. For finite \(S\), it is commensurable with
+\(M_T\) for \(T=\prod_{p\in S}p\).
+\end{theorem}
+
+Two subgroups are commensurable when their intersection has finite
+index in both. We reserve the usual \(S\)-arithmetic terminology
+for finite \(S\).

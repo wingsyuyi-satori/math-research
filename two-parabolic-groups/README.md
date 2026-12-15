@@ -85,13 +85,15 @@ For a list of nonzero signed integers, start at $(1,0)$ and send $(P,Q)$ to $(aX
 
 ### IV. Matrix membership and minima
 
+The [revised Paper IV](../rational-arithmeticity/) proves exact rational arithmeticity and the dense subgroup classification in a separate Lean project. The results below document the earlier collected edition.
+
 * For any integer $n\ne0$, `squareTranslation` puts $U(1/n)$ in $\Gamma((n-1)^2/n^2)$. The shift is integral for $n=\pm1$.
 * Fix a reduced $q=s/t$ with signed $s\ne0$ and $t>1$, without an interval restriction. By `denominatorLifting` the existence of a fractional shift in $\Gamma(q)$ is equivalent to $U(1/t)\in\Gamma(q)$. Given such a shift, `allShifts` yields $U(a/t^k)$ and $L(sa/t^k)$ for all integers $a$ and all $k\ge0$.
 * `integralTarget` takes arbitrary integers $s,t,c,d,a$ with $t\ne0$, $1+sc=td$ and $c-1-d=ta$. Then $U(1/t)$ belongs to $\Gamma(s/t)$ exactly when $\left(\begin{smallmatrix}1+sa&1+d\\s(c-d)&1+sc\end{smallmatrix}\right)$ does. For the reduced inputs of the preceding item, `prescribedTarget` supplies such $c,d,a$ and the equivalence with existence of a fractional shift.
 * For the rational recurrence start at $(1,0)$ and send $(A,B)$ to $(hA+B,A)$, using $h=a$ at odd positions and $h=aq$ at even positions. All digits $a$ are nonzero integers. For rational $q\ne0$ and $x\in\mathbb Q$, `innerSpectrum` gives an odd list of length at least five ending at $(0,1)$ and having inner value $x$ exactly when $|q|<4$ and $U(x)\in\Gamma(q)$. The inner value is the first component obtained by restarting on the list with both end digits deleted.
 * For positive reduced $s/t$ with $t>1$, fix any $k>0$ with $s\mid t^k-1$. By `exactEven` a fractional shift exists exactly when some even list of length at least two has final first component $1/t^k$ in the rational recurrence.
 * `shortestShift`, `shortestZero` and `shortestDegree` give the three minima in the next table. The first allows either starting generator and any fractional shift. The second allows either parity in the rational recurrence. The third uses actual polynomial degree and either square root $u$.
-* `parabolicReduction` compares two universal statements over reduced fractions with $t>1$. Existence of $U(1/t)$ in $\Gamma(q)$ for every signed $0<|q|<4$ is equivalent to membership of $U(1/p)L(q)U(-1/p)$ in $\Gamma(q)$ for every positive $2<q<4$, where $p$ is the least prime divisor of $t$. **Both universal assertions remain open here.**
+* `parabolicReduction` compares two universal statements over reduced fractions with $t>1$. Existence of $U(1/t)$ in $\Gamma(q)$ for every signed $0<|q|<4$ is equivalent to membership of $U(1/p)L(q)U(-1/p)$ in $\Gamma(q)$ for every positive $2<q<4$, where $p$ is the least prime divisor of $t$. The [general shift theorem](../rational-arithmeticity/lean/review/IVSection.lean#L21-L41) now gives the first assertion and hence both.
 
 ## Two exact minima
 
@@ -112,7 +114,7 @@ A fractional translation requires diagonal one. See the [guide to the exclusions
 
 * The [four independent articles](PAPERS.md) share preliminary material. The treatment of the entire Riley boundary in [Paper III](output/pdf/03-short-relations.pdf) is a written extension to the collected edition. It uses geometric input including a preprint of Bowditch. The comparison with Yaari's questions is explained in the [reading guide](PAPERS.md).
 * The six inputs in [Choi, Jo, Kim and Lee, version 1](https://arxiv.org/html/2406.11378v1) have explicit zero lists and identity words. The [bounds](paper/six.tex) keep both minima separate. The [denominator 13 calculation](paper/table13.tex) gives exact minima for 46 reduced numerators up to 49. Its lower bounds use a written completeness argument and an integer search.
-* For $s/t$ in lowest terms, $s\ne0$, $t>1$, a nonintegral upper translation yields $U(1/t)$ and all elementary powers allowed by the localized ring. Turning these powers into the whole congruence subgroup uses a written argument. The [focused note](output/pdf/smilga-arithmeticity.pdf) uses [Hao, Theorem D](https://arxiv.org/pdf/2607.04580v2#page=5) for Smilga's families.
+* For $s/t$ in lowest terms, $s\ne0$, $t>1$, a nonintegral upper translation yields $U(1/t)$ and all elementary powers allowed by the localized ring. The collected edition used a written generation argument. The [revised proof](../rational-arithmeticity/lean/PROOF.md) includes formal generation. The [focused note](output/pdf/smilga-arithmeticity.pdf) uses [Hao, Theorem D](https://arxiv.org/pdf/2607.04580v2#page=5) for Smilga's families.
 * A separate [compressed table](data/atlas100.tsv.gz) and [checker](scripts/atlas.py) give triangular certificates for 12,172 reduced positive inputs with $2\le t\le100$ and $s<4t$. The 599-input Lean theorem uses the smaller denominator range above.
 * The general existence of a nonintegral shift for **every** nonintegral rational $0<|s/t|<4$ remains unresolved here. The equivalence in `Audit.parabolicReduction` compares two global statements. It proves neither one individually. A relation alone can close with an integral exponent.
 

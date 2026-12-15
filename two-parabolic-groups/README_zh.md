@@ -4,6 +4,8 @@
 
 署名 **wingsyuyi-satori**。OpenAI Codex 深度参与推导、形式化、测试和写作。这组预印本尚未经过同行评议。整仓原创材料采用 [Apache-2.0](../LICENSE)。
 
+[第四篇修订稿](../rational-arithmeticity/paper/04-arithmeticity.pdf)与[独立 Lean 工程](../rational-arithmeticity/lean/)补上了一般有理参数的分数平移，给出精确同余群、指数和含非平凡幺幂元的有理稠密子群分类。下文保留合订本的范围与核验方式。
+
 ## 先读哪一份
 
 - [8 页中文导读](output/pdf/lu-extensions-zh.pdf)给出问题、矩阵约定和复核入口。[132 页英文合订本](output/pdf/lu-extensions.pdf)按证明的依赖顺序编排。
@@ -21,14 +23,14 @@ $$d\ne0\quad\text{且}\quad |T+nd|\ge2\quad(n\in\mathbb Z).$$
 
 ## 已证明的归约及待解问题
 
-写 $q=s/t$ 为既约非整数有理数，$t>1$，记 $\Gamma_q=\langle L(q),U(1)\rangle$。任何非整数上平移都能推出 $U(1/t)\in\Gamma_q$，并进而给出两族局部化初等矩阵。将它们识别成完整同余群的步骤见第四篇的书面证明。
+写 $q=s/t$ 为既约非整数有理数，$t>1$，记 $\Gamma_q=\langle L(q),U(1)\rangle$。任何非整数上平移都能推出 $U(1/t)\in\Gamma_q$，并进而给出两族局部化初等矩阵。合订本对此给出了书面证明，修订稿还给出了[对应的形式化步骤](../rational-arithmeticity/lean/PROOF.md)。
 
 [全称归约](Statement.lean#L252-L260)证明了下列两个命题等价。
 
 1. 对每个 $0<|s/t|<4$ 的上述输入都有 $U(1/t)\in\Gamma_q$。
 2. 对每个 $2<s/t<4$ 的上述输入，令 $p$ 为 $t$ 的最小素因子，都有 $U(1/p)L(q)U(-1/p)\in\Gamma_q$。
 
-两侧都是全称命题。**一般存在性仍待解决。** 从一条关系词无法直接读出非整数平移。
+合订本证明了两者等价。修订稿的[一般平移定理](../rational-arithmeticity/lean/review/IVSection.lean#L21-L41)证明了第一条，因而两条全称命题都成立。
 分母至 22 的 599 个正输入有 Lean 证书，其中 596 个非整数输入都得到指定平移。分母从 2 至 100 的 12,172 个非整数正输入另由 Python 精确复核。
 
 ## 从干净目录复核

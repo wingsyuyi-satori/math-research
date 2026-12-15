@@ -1,0 +1,59 @@
+name = "PaperIV"
+version = "1.0.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "SmoothPrimePort"
+srcDir = "src"
+roots = [
+  "XU001", "XU002", "XU003", "XU004", "XU005", "XU006", "XU007", "XU008", "XU009", "XU010",
+  "XU011", "XU012", "XU013", "XU014", "XU015", "XU016", "XU017", "XU018", "XU019", "XU020",
+  "XU021", "XU022", "XU023", "XU024", "XU025", "XU026", "XU027", "XU028", "XU029", "XU030",
+  "XU031", "XU032", "XU033", "XU034", "XU035", "XU036", "XU037", "XU038", "XU039", "XU040",
+  "XU041", "XU042", "XU043", "XU044", "XU045", "XU046", "XU047", "XU048", "XU049", "XU050",
+  "XU051", "XU052", "XU053", "XU054", "XU055", "XU056", "XU057", "XU058", "XU059", "XU060",
+  "XU061", "XU062", "XU063", "XU064", "XU065", "XU066", "XU067", "XU068", "XU069", "XU070",
+  "XU071", "XU072", "XU073", "XU074", "XU075", "XU076", "XU077", "XU078", "XUCommon",
+  "XUPNT"
+]
+leanOptions = { autoImplicit = false, maxHeartbeats = 2000000, linter.all = false }
+
+[[lean_lib]]
+name = "PaperIV"
+srcDir = "src"
+roots = [
+  "AngleCensus", "AngleEnergy", "Collision", "CoreClosure", "CoreGeometry", "CoreLayers",
+  "CoreMinimal", "CoreMoments", "CoreRates", "CoreReduce", "DenseFinite", "DenseForward",
+  "DenseLattice", "DenseLevel", "DensePlaces", "DenseStatement", "FlatAction", "FlatCells",
+  "FlatCommutator", "FlatCompress", "FlatDouble", "FlatFrame", "FlatGate", "FlatIteration",
+  "FlatJoin", "FlatLines", "FlatNet", "FlatResult", "FlatSample", "FlatSegment", "FlatWalk",
+  "GrowthAlphabet", "GrowthCompare", "GrowthFinish", "IVBase.Cartan", "IVBase.Coordinates",
+  "IVBase.Generation", "IVBase.Index", "IVBase.Integral", "IVBase.Language",
+  "IVBase.Overgroups", "IVBase.Reduction", "IVBase.Sections", "IVBase.Shears",
+  "IVBase.Support", "IVBase.Translation", "IVBase.Width", "IVBase.Window", "IVBridge",
+  "IVColumn", "IVCore", "IVGeometry", "IVTheorems", "PVCorrelation", "PlaceAction",
+  "PlaceCode", "PlaceMoment", "PlaceWalk", "PlaceWords", "PrimeMoments", "PrimeSpectrum",
+  "ReturnCount", "ScaleIteration", "SeedBound", "SmoothTransfer", "SpecCombine",
+  "SpecDifference", "SpecFactors", "SpecFullPlace", "SpecGrowth", "SpecLattice",
+  "SpecMobBudget", "SpecMoves", "SpecRectangle", "SpecSlab", "SpecTrace", "WindowSieve",
+  "XuSupply"
+]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PaperIVReview"
+srcDir = "review"
+roots = ["IVStatement", "IVNorm", "IVMatch", "IVCoordinates", "IVSection", "IVStandard", "IVConcrete"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+leanOptions = { warningAsError = true }

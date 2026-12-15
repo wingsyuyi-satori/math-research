@@ -1,0 +1,278 @@
+{
+  "XU001": [
+    [
+      "prepend",
+      "import Mathlib.Analysis.Calculus.Darboux\n"
+    ]
+  ],
+  "XU002": [
+    [
+      "prepend",
+      "import Mathlib.NumberTheory.Chebyshev\nimport Mathlib.Data.Nat.ChineseRemainder\nimport Mathlib.NumberTheory.Primorial\nimport Mathlib.NumberTheory.LSeries.PrimesInAP\nimport Mathlib.NumberTheory.DirichletCharacter.Orthogonality\nimport Mathlib.NumberTheory.DirichletCharacter.GaussSum\n"
+    ]
+  ],
+  "XU012": [
+    [
+      "prepend",
+      "import Mathlib.NumberTheory.LSeries.PrimesInAP\nimport Mathlib.NumberTheory.Harmonic.EulerMascheroni\nimport Mathlib.NumberTheory.DirichletCharacter.Orthogonality\nimport Mathlib.NumberTheory.DirichletCharacter.GaussSum\n"
+    ]
+  ],
+  "XU004": [
+    [
+      "prepend",
+      "import Mathlib.Data.Nat.GCD.Prime\n"
+    ]
+  ],
+  "XU019": [
+    [
+      "prepend",
+      "import Mathlib.Data.Nat.MaxPrimeFac\n"
+    ],
+    [
+      "end P8Np\n\nend\nend",
+      "end Erdos821.P8Np\n\nend\nend"
+    ]
+  ],
+  "XU006": [
+    [
+      "prepend",
+      "import Mathlib.Algebra.Order.Chebyshev\n"
+    ],
+    [
+      "contDiff_apply ℝ ℝ (i.",
+      "contDiff_apply ℝ (fun _ => ℝ) (i."
+    ]
+  ],
+  "XU007": [
+    [
+      "contDiff_apply ℝ ℝ i",
+      "contDiff_apply ℝ (fun _ : Fin n => ℝ) i"
+    ]
+  ],
+  "XU046": [
+    [
+      "prepend",
+      "import Mathlib.GroupTheory.Perm.Cycle.Concrete\n"
+    ]
+  ],
+  "XU008": [
+    [
+      "prepend",
+      "import Mathlib.NumberTheory.Harmonic.Int\n"
+    ]
+  ],
+  "XU064": [
+    [
+      "prepend",
+      "import Mathlib.Analysis.SpecialFunctions.Stirling\n"
+    ]
+  ],
+  "XU009": [
+    [
+      "prepend",
+      "import Mathlib.NumberTheory.LSeries.SumCoeff\n"
+    ]
+  ],
+  "XU010": [
+    [
+      "prepend",
+      "import Mathlib.Analysis.MellinInversion\nimport Mathlib.Analysis.Real.Pi.Bounds\n"
+    ]
+  ],
+  "XU049": [
+    [
+      "open Erdos821.Blueprint.Graph\n",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices\n"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices\n",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target\n"
+    ]
+  ],
+  "XU013": [
+    [
+      "prepend",
+      "import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral\n"
+    ]
+  ],
+  "XU020": [
+    [
+      "Int.ceil_nonneg (by have := (Real.log_pos hx).le; positivity)",
+      "Int.ceil_nonneg (by unfold L; have := (Real.log_pos hx).le; positivity)"
+    ]
+  ],
+  "XU050": [
+    [
+      "open Erdos821.Blueprint.Graph Erdos821.S2Core\n",
+      "open Erdos821.Blueprint.Graph\nopen Erdos821.S2Core\n"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph\n",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target ResiduePath.spanWeight deleteMemoryIndices memoryEntry zeroBirthBatch\n"
+    ],
+    [
+      " ResiduePath.spanWeight deleteMemoryIndices",
+      " deleteMemoryIndices"
+    ]
+  ],
+  "XU023": [
+    [
+      "open Erdos821.Blueprint Erdos821.Blueprint.Analytic Erdos821.Classical\n",
+      "open Erdos821.Blueprint Erdos821.Blueprint.Analytic\nopen Erdos821.Classical hiding L mellin\n"
+    ]
+  ],
+  "XU026": [
+    [
+      "prepend",
+      "import Mathlib.Data.Finset.NatDivisors\n"
+    ]
+  ],
+  "XU032": [
+    [
+      "have hcard := probeChoice_card_le (P := P) m block\n  have hkey : idealFullPair",
+      "have hcard : (Fintype.card (ProbeChoice P m block) : ℝ) ≤\n      (3 : ℝ) ^ (m * Fintype.card P.BigGroup) := by\n    exact_mod_cast (probeChoice_card_le (P := P) m block).trans\n      (Nat.pow_le_pow_left (by decide : 2 ≤ 3) _)\n  have hkey : idealFullPair"
+    ]
+  ],
+  "XU052": [
+    [
+      "prepend",
+      "import Mathlib.Algebra.Order.Field.GeomSum\n"
+    ]
+  ],
+  "XU059": [
+    [
+      "prepend",
+      "import Mathlib.Analysis.InnerProductSpace.Positive\nimport Mathlib.Analysis.InnerProductSpace.Spectrum\n"
+    ],
+    [
+      "prepend",
+      "import Mathlib.Analysis.InnerProductSpace.Trace\n"
+    ]
+  ],
+  "XU038": [
+    [
+      "prepend",
+      "import Mathlib.Analysis.Complex.OperatorNorm\n"
+    ]
+  ],
+  "XU053": [
+    [
+      "open Erdos821.Blueprint.Graph\n",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory\n"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory\n",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues\n"
+    ]
+  ],
+  "XU054": [
+    [
+      "open Erdos821.Blueprint.Graph\n",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues\n TransferChoice freshBigFactor\n"
+    ]
+  ],
+  "XU055": [
+    [
+      "open Erdos821.Blueprint.Graph Erdos821.S2Core Erdos821.P3Edge in",
+      "open Erdos821.S2Core Erdos821.P3Edge in\nopen Erdos821.Blueprint.Graph in"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph Erdos821.S2Core",
+      "open Erdos821.S2Core\nopen Erdos821.Blueprint.Graph"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues\n TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel"
+    ]
+  ],
+  "XU056": [
+    [
+      "open Erdos821.Blueprint.Graph Erdos821.S2Core",
+      "open Erdos821.S2Core\nopen Erdos821.Blueprint.Graph"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues\n TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel"
+    ]
+  ],
+  "XU066": [
+    [
+      "open Erdos821.Blueprint.Graph",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues\n TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel"
+    ]
+  ],
+  "XU057": [
+    [
+      "open Erdos821.Blueprint.Graph Erdos821.S2Core Erdos821.P3Tail in",
+      "open Erdos821.S2Core Erdos821.P3Tail in\nopen Erdos821.Blueprint.Graph in"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph Erdos821.S2Core Erdos821.P3Lowrank in",
+      "open Erdos821.S2Core Erdos821.P3Lowrank in\nopen Erdos821.Blueprint.Graph in"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph Erdos821.S2Core",
+      "open Erdos821.S2Core\nopen Erdos821.Blueprint.Graph"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph Erdos821.P3Clean",
+      "open Erdos821.P3Clean\nopen Erdos821.Blueprint.Graph"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel absoluteScaledMemoryGhostKernel MemoryHistory MemoryHistory.mk.injEq ghostBirthCount ghostChoiceValid GhostChoice MemoryHistory.Weight MemoryHistory.totalGhostBirths memoryGhostKernel MemoryHistory.freshTargetSlots"
+    ]
+  ],
+  "XU067": [
+    [
+      "→ EdgeChoice A s → ℂ",
+      "→ Erdos821.S2Core.EdgeChoice A s → ℂ"
+    ]
+  ],
+  "XU062": [
+    [
+      "open Erdos821.Blueprint.Graph",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel absoluteScaledMemoryGhostKernel MemoryHistory MemoryHistory.mk.injEq ghostBirthCount ghostChoiceValid GhostChoice MemoryHistory.Weight MemoryHistory.totalGhostBirths memoryGhostKernel MemoryHistory.freshTargetSlots"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel absoluteScaledMemoryGhostKernel MemoryHistory MemoryHistory.mk.injEq ghostBirthCount ghostChoiceValid GhostChoice MemoryHistory.Weight MemoryHistory.totalGhostBirths memoryGhostKernel MemoryHistory.freshTargetSlots",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel absoluteScaledMemoryGhostKernel MemoryHistory MemoryHistory.mk.injEq ghostBirthCount ghostChoiceValid GhostChoice MemoryHistory.Weight MemoryHistory.totalGhostBirths memoryGhostKernel MemoryHistory.freshTargetSlots MemoryHistory.initialBirthValues MemoryHistory.ghostBirthValues MemoryHistory.freshBirthValues"
+    ]
+  ],
+  "XU063": [
+    [
+      "open Erdos821.Blueprint.Graph",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel absoluteScaledMemoryGhostKernel MemoryHistory MemoryHistory.mk.injEq ghostBirthCount ghostChoiceValid GhostChoice MemoryHistory.Weight MemoryHistory.totalGhostBirths memoryGhostKernel MemoryHistory.freshTargetSlots ResiduePath.active ResiduePath.offset"
+    ],
+    [
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel absoluteScaledMemoryGhostKernel MemoryHistory MemoryHistory.mk.injEq ghostBirthCount ghostChoiceValid GhostChoice MemoryHistory.Weight MemoryHistory.totalGhostBirths memoryGhostKernel MemoryHistory.freshTargetSlots ResiduePath.active ResiduePath.offset",
+      "open Erdos821.Blueprint.Graph hiding ResiduePath ResiduePath.source ResiduePath.step edgeForward edgeDelta BirthAddress ghostChoiceWeight zeroMemoryIndices MemoryHistory.addressPerformed MemoryHistory.addressValue permuteActive ResiduePath.target deleteMemoryIndices memoryEntry zeroBirthBatch absoluteMemoryEdgeKernel EdgeChoice edgeChoiceCoefficient edgeChoiceValid edgeSymmetryFactor smallDamping smallTargetFactor storedMemory TransferMode TransferMode.all translateMemory rawEdgeValid rawEdgeWeight retrievedIndices smallOmega translateParticle translateSmallResidues TransferChoice freshBigFactor transferModeAccept memoryEdgeKernel absoluteScaledMemoryGhostKernel MemoryHistory MemoryHistory.mk.injEq ghostBirthCount ghostChoiceValid GhostChoice MemoryHistory.Weight MemoryHistory.totalGhostBirths memoryGhostKernel MemoryHistory.freshTargetSlots ResiduePath.active ResiduePath.offset ResiduePath.edgeCoefficient"
+    ],
+    [
+      "\n  hiding MemoryHistory ResiduePath TransferMode absoluteMemoryEdgeKernel\n    absoluteScaledMemoryGhostKernel\n",
+      "\n"
+    ]
+  ],
+  "XU068": [
+    [
+      "[Model.physicalRaw, hp, if_true, Bool.false_eq_true, if_false]",
+      "[Model.physicalRaw, hp, true_and, if_true, Bool.false_eq_true, if_false]"
+    ]
+  ],
+  "XU070": [
+    [
+      "prepend",
+      "import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno\n"
+    ]
+  ],
+  "XU071": [
+    [
+      "[hp, ite_true]\n    apply Finset.sum_eq_zero",
+      "[hp, true_and, ite_true]\n    apply Finset.sum_eq_zero"
+    ],
+    [
+      "[Model.physicalRaw, hp, ite_true, Complex.ofReal_sum]",
+      "[Model.physicalRaw, hp, true_and, ite_true, Complex.ofReal_sum]"
+    ]
+  ]
+}
