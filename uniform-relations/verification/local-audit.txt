@@ -1,0 +1,1587 @@
+Scanned 180 local Lean source files.
+@[expose] def Statement.product : {R : Type} → [Ring R] → R → R → Statement.Letters → R :=
+fun {R} [Ring R] x y w =>
+  (List.map
+      (fun s =>
+        have t := if s.1 = true then y else x;
+        if s.2 = true then 1 + t else 1 - t)
+      w).prod
+@[expose] def Statement.isLaw : Polynomial ℤ → ℕ → Statement.Letters → Prop :=
+fun p m w =>
+  w ≠ [] ∧
+    FreeGroup.IsReduced w ∧
+      ∀ {R : Type} [inst : Ring R] (x y : R),
+        x * x = 0 →
+          y * y = 0 → Polynomial.eval₂ (Int.castRingHom R) (x * y + y * x) p ^ m = 0 → Statement.product x y w = 1
+@[expose] def Statement.splitLaw : Prop :=
+∀ (S : List ℚ),
+  (∃ w,
+      w ≠ [] ∧
+        FreeGroup.IsReduced w ∧
+          ∀ {R : Type} [inst : Ring R] (x y : R),
+            x * x = 0 →
+              y * y = 0 →
+                (List.map (fun q => ↑q.den * (x * y + y * x) - ↑q.num) S).prod = 0 → Statement.product x y w = 1) ↔
+    ∀ q ∈ S, |q| < 4
+@[expose] def Statement.polynomialLaw : Prop :=
+∀ (p : Polynomial ℤ),
+  p ≠ 0 →
+    ((∃ w,
+        w ≠ [] ∧
+          FreeGroup.IsReduced w ∧
+            ∀ {R : Type} [inst : Ring R] (x y : R),
+              x * x = 0 →
+                y * y = 0 → Polynomial.eval₂ (Int.castRingHom R) (x * y + y * x) p = 0 → Statement.product x y w = 1) ↔
+      ∀ (z : ℂ),
+        Polynomial.eval₂ (Int.castRingHom ℂ) z p = 0 →
+          ∃ w, w ≠ [] ∧ FreeGroup.IsReduced w ∧ Statement.product !![0, 0; z, 0] !![0, 1; 0, 0] w = 1)
+@[expose] def Statement.lengthWindow : Prop :=
+∀ (p : Polynomial ℤ),
+  p ≠ 0 →
+    p ≠ 1 →
+      p ≠ -1 →
+        (∃ w, Statement.isLaw p 1 w) →
+          ∃ C₀,
+            ∀ (m : ℕ),
+              0 < m →
+                (∀ (w : Statement.Letters), Statement.isLaw p m w → m < 2 * List.length w) ∧
+                  ∃ w, Statement.isLaw p m w ∧ List.length w ≤ C₀ * m
+@[expose] def PaperII.RootTest : Polynomial ℤ → Prop :=
+fun p =>
+  ∀ (z : ℂ),
+    Polynomial.eval₂ (Int.castRingHom ℂ) z p = 0 →
+      ∃ w, w ≠ [] ∧ FreeGroup.IsReduced w ∧ Statement.product !![0, 0; z, 0] !![0, 1; 0, 0] w = 1
+@[expose] def PaperII.runs : Statement.Letters → ℕ :=
+fun x => List.brecOn x PaperII.runs._f
+@[expose] def LU.Reduced : LU.Word → Prop :=
+fun w => List.IsChain (fun x y => y ≠ x.inv) w
+@[expose] def LU.eval : ℝ → LU.Word → LU.Mat :=
+fun q w => (List.map (LU.mat q) w).prod
+@[expose] def LU.Simultaneous.Admissible : Finset ℚ → Prop :=
+fun S => ∀ q ∈ S, 0 < |q| ∧ |q| < 4
+structure LU.Simultaneous.Framed (i j : LU.Letter) (w : LU.Word) : Prop
+number of parameters: 3
+fields:
+  LU.Simultaneous.Framed.reduced : LU.Reduced w
+  LU.Simultaneous.Framed.head : List.head? w = some i
+  LU.Simultaneous.Framed.last : List.getLast? w = some j
+constructor:
+  LU.Simultaneous.Framed.mk {i j : LU.Letter} {w : LU.Word} (reduced : LU.Reduced w) (head : List.head? w = some i)
+    (last : List.getLast? w = some j) : LU.Simultaneous.Framed i j w
+@[expose] def LU.Simultaneous.Multiple : Polynomial ℚ → LU.Simultaneous.QPMat → Prop :=
+fun f M => ∀ (i j : Fin 2), f ∣ M i j
+@[expose] def LU.Simultaneous.parameterPolynomial : Finset ℚ → Polynomial ℚ :=
+fun S => ∏ q ∈ S, (Polynomial.X - Polynomial.C q)
+@[expose] def LU.Continuant.powers : LU.Word → List ℤ :=
+fun x => List.brecOn x LU.Continuant.powers._f
+@[expose] def LU.Continuant.syllableCount : LU.Word → ℕ :=
+fun w => (LU.Continuant.powers w).length
+inductive PaperII.Trace.Combined : List ℤ → List ℤ → Prop
+number of parameters: 0
+constructors:
+PaperII.Trace.Combined.stop : ∀ {s : List ℤ} {k : ℕ},
+  0 < k → s.length = 2 * k → LU.Continuant.Nonzero s → PaperII.Trace.Combined s s
+PaperII.Trace.Combined.join : ∀ {s : List ℤ} {n z : ℤ},
+  s.length % 2 = 1 → z + n ≠ 0 → LU.Continuant.Nonzero s → PaperII.Trace.Combined (n :: (s ++ [z])) ((z + n) :: s)
+PaperII.Trace.Combined.drop : ∀ {s u : List ℤ} {n z : ℤ},
+  s.length % 2 = 1 → z + n = 0 → PaperII.Trace.Combined s u → PaperII.Trace.Combined (n :: (s ++ [z])) u
+@[expose] def PaperII.Joint.admissibleWord : Finset ℚ → ℕ → LU.Word → Prop :=
+fun S m w =>
+  LU.Reduced w ∧
+    w ≠ [] ∧ LU.Simultaneous.Multiple (LU.Simultaneous.parameterPolynomial S ^ m) (LU.Simultaneous.symbolic w - 1)
+@[expose] def PaperII.Joint.lengths : Finset ℚ → ℕ → Set ℕ :=
+fun S m => List.length '' {w | PaperII.Joint.admissibleWord S m w}
+@[expose] def PaperII.Joint.substitute : Polynomial ℚ → Polynomial ℚ :=
+fun f => f.comp (-Polynomial.X ^ 2)
+@[expose] def PaperII.Joint.certificates : Finset ℚ → ℕ → LU.Word → Prop :=
+fun S m w =>
+  ∃ k,
+    2 ≤ k ∧
+      (LU.Continuant.extract w).length = 2 * k + 1 ∧
+        LU.Continuant.Nonzero (LU.Continuant.extract w) ∧
+          PaperII.Joint.substitute (LU.Simultaneous.parameterPolynomial S) ^ m ∣
+              Polynomial.map (Int.castRingHom ℚ) (LU.Continuant.K (LU.Continuant.extract w)) ∧
+            PaperII.Joint.substitute (LU.Simultaneous.parameterPolynomial S) ^ m ∣
+                Polynomial.map (Int.castRingHom ℚ) (LU.Continuant.prevK (LU.Continuant.extract w)) -
+                  Polynomial.C ((-1) ^ k) ∧
+              ∀ q ∈ S,
+                ∀ (z : ℂ),
+                  z ^ 2 = -↑q →
+                    m ≤
+                        Polynomial.rootMultiplicity z
+                          (LU.Simultaneous.overC (LU.Continuant.K (LU.Continuant.extract w))) ∧
+                      m ≤
+                        Polynomial.rootMultiplicity z
+                          (LU.Simultaneous.overC (LU.Continuant.prevK (LU.Continuant.extract w)) -
+                            Polynomial.C ((-1) ^ k))
+@[expose] def LU.Uniform.DividesCoeffs : Polynomial ℤ → LU.Word → Prop :=
+fun p w =>
+  p ∣ (LU.Uniform.coeffs w).lo ∧
+    p ∣ (LU.Uniform.coeffs w).up ∧ p ∣ (LU.Uniform.coeffs w).lu ∧ p ∣ (LU.Uniform.coeffs w).ul
+@[expose] def LU.Uniform.pairLaw : Polynomial ℤ → LU.Word → Prop :=
+fun p w =>
+  LU.Uniform.value (LU.Uniform.testX (LU.Uniform.TestRing p)) (LU.Uniform.testY ((LU.Uniform.project p) Polynomial.X))
+      w =
+    1
+@[expose] def LU.Uniform.testX : (R : Type) → [CommRing R] → LU.Uniform.Four R :=
+fun R [CommRing R] => !![0, 0, 0, 0; 1, 0, 0, 0; 0, 0, 0, 0; 0, 0, 1, 0]
+@[expose] def LU.Uniform.testY : {R : Type} → [CommRing R] → R → LU.Uniform.Four R :=
+fun {R} [CommRing R] t => !![0, t, 0, 0; 0, 0, 0, 0; 1, 0, 0, t; 0, -1, 0, 0]
+@[expose] def LU.Den : ℕ → ℕ → LU.Mat → Prop :=
+fun t n M => ∀ (i j : Fin 2), ∃ z, ↑t ^ n * M i j = ↑z
+@[expose] def PaperII.Paths.step : {e : ℕ} → ℝ → ℕ → Fin (e + 1) → ℝ :=
+fun {e} f h i => if h < ↑i then 0 else if h = ↑i then 1 else f
+@[expose] def PaperII.Paths.actual : {e : ℕ} → ℝ → ℝ → ℕ → PaperII.Paths.Walk e → ℝ :=
+fun {e} f b x x_1 => List.brecOn (motive := fun x => ℕ → ℝ) x_1 (PaperII.Paths.actual._f f b) x
+@[expose] def PaperII.Paths.W : ℕ → ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun e f b n h => ∑ w ∈ PaperII.Paths.paths e n, PaperII.Paths.actual f b h w
+@[expose] def PaperII.Paths.rate : ℕ → ℕ → ℝ :=
+fun e p =>
+  have a := (↑e + 1) * (1 - (↑p)⁻¹);
+  (a + √(a ^ 2 + 4 * (↑p)⁻¹)) / 2
+structure PaperII.Columns.Block : Type
+number of parameters: 0
+fields:
+  PaperII.Columns.Block.a : ℤ
+  PaperII.Columns.Block.b : ℤ
+  PaperII.Columns.Block.c : ℤ
+  PaperII.Columns.Block.d : ℤ
+constructor:
+  PaperII.Columns.Block.mk (a b c d : ℤ) : PaperII.Columns.Block
+@[expose] def PaperII.Columns.Block.push : PaperII.Columns.Block → ℤ → ℤ → PaperII.Columns.Block :=
+fun g t x => { a := g.a * x + g.b, b := g.a * t, c := g.c * x + g.d, d := g.c * t }
+@[expose] def PaperII.Columns.Exact : ℤ → ℕ → ℤ → Prop :=
+fun p r x => p ^ r ∣ x ∧ ¬p ^ (r + 1) ∣ x
+structure PaperII.Columns.Good (p : ℤ) (h : ℕ) (g : PaperII.Columns.Block) : Prop
+number of parameters: 3
+fields:
+  PaperII.Columns.Good.first : ¬(p ∣ g.a ∧ p ∣ g.c)
+  PaperII.Columns.Good.height : PaperII.Columns.Exact p h g.det
+constructor:
+  PaperII.Columns.Good.mk {p : ℤ} {h : ℕ} {g : PaperII.Columns.Block} (first : ¬(p ∣ g.a ∧ p ∣ g.c))
+    (height : PaperII.Columns.Exact p h g.det) : PaperII.Columns.Good p h g
+@[expose] def PaperII.Columns.Hit : ℤ → ℕ → PaperII.Columns.Block → ℤ → Prop :=
+fun p r g x => p ^ r ∣ g.a * x + g.b ∧ p ^ r ∣ g.c * x + g.d
+@[expose] def PaperII.Columns.prob : ℕ → ℕ → ℤ → ℕ → PaperII.Columns.Block → ℝ :=
+fun N D t x x_1 => Nat.brecOn (motive := fun x => PaperII.Columns.Block → ℝ) x (PaperII.Columns.prob._f N D t) x_1
+@[expose] def PaperII.Columns.gain : ℕ → ℕ → ℤ → ℕ → ℕ → PaperII.Columns.Block → ℝ :=
+fun P N t m n G => ↑P ^ m * PaperII.Columns.prob (P ^ N) (P ^ m) t n G
+@[expose] def PaperII.Columns.localW : ℕ → ℕ → ℕ → ℝ :=
+fun P e M => PaperII.Paths.W e (1 - (↑P)⁻¹) (↑P)⁻¹ (2 * M) 0
+@[expose] def PaperII.Columns.Dval : ℕ → ℕ → ℝ :=
+fun t M => PaperII.Columns.scaled (t ^ M) (↑t) (2 * M)
+@[expose] def PaperII.Columns.Budget : ℕ → ℕ → ℕ → PaperII.Columns.Block → Prop :=
+fun t M n g =>
+  ∀ p ∈ t.primeFactors,
+    ∃ h, PaperII.Columns.Exact (↑p) h g.det ∧ h + t.factorization p * n = 2 * (t.factorization p * M)
+@[expose] def PaperII.Columns.finish : ℕ → ℕ → ℕ → PaperII.Columns.Block → ℝ :=
+fun t M n g => PaperII.Columns.prob (t ^ M) (t ^ M) (↑t) n g
+@[expose] def PaperII.Columns.mass : ℕ →
+  ℕ → ℕ → PaperII.Columns.Law → PaperII.Columns.Law → ℕ → PaperII.Columns.Block → ℝ :=
+fun t M s B A x x_1 =>
+  Nat.brecOn (motive := fun x => PaperII.Columns.Block → ℝ) x (PaperII.Columns.mass._f t M s B A) x_1
+@[expose] def PaperII.Blocks.wordA : ℤ → LU.Word :=
+fun i => List.replicate i.natAbs (if 0 ≤ i then LU.Letter.a else LU.Letter.ai)
+@[expose] def PaperII.Blocks.wordB : ℤ → LU.Word :=
+fun j => List.replicate j.natAbs (if 0 ≤ j then LU.Letter.b else LU.Letter.bi)
+@[expose] def PaperII.Blocks.word : PaperII.Blocks.Pairs → LU.Word :=
+fun x => List.brecOn x PaperII.Blocks.word._f
+@[expose] def PaperII.Blocks.ordered : Bool → PaperII.Blocks.Pairs → LU.Word :=
+fun forward ps => if forward = true then PaperII.Blocks.word ps else List.reverse (PaperII.Blocks.word ps)
+@[expose] def PaperII.Blocks.tuples : PaperII.Columns.Law → PaperII.Columns.Law → ℕ → Finset PaperII.Blocks.Pairs :=
+fun B A x => Nat.brecOn x (PaperII.Blocks.tuples._f B A)
+@[expose] def PaperII.Blocks.integral : ℕ →
+  ℕ → Bool → PaperII.Columns.Law → PaperII.Columns.Law → ℕ → Finset PaperII.Blocks.Pairs :=
+fun s t o B A M => {ps ∈ PaperII.Blocks.tuples B A M | LU.Den t 0 (LU.eval (↑s / ↑t) (PaperII.Blocks.ordered o ps))}
+@[expose] def PaperII.Blocks.count : ℕ → ℕ → ℕ → Bool → ℕ :=
+fun s t M o =>
+  (PaperII.Blocks.integral s t o (PaperII.Columns.uniform (t ^ M)) (PaperII.Columns.uniform (t ^ M)) M).card
+@[expose] def PaperII.Blocks.probability : ℕ → ℕ → ℕ → Bool → ℝ :=
+fun s t M o => ↑(PaperII.Blocks.count s t M o) / (↑t ^ M) ^ (2 * M)
+@[expose] def PaperII.Blocks.family : ℕ → ℕ → ℕ → ℕ → Bool → Finset PaperII.Blocks.Pairs :=
+fun s t M R o => PaperII.Blocks.integral s t o (PaperII.Residues.law 1 0 R) (PaperII.Residues.law (↑s / ↑t) 0 R) M
+@[expose] def PaperII.Blocks.size : ℝ → PaperII.Blocks.Pairs → ℝ :=
+fun q x => List.brecOn x (PaperII.Blocks.size._f q)
+@[expose] def PaperII.Blocks.Small : ℝ → LU.Mat → Prop :=
+fun r X => ∀ (j : Fin 2), |X 0 j| + |X 1 j| ≤ r
+@[expose] def PaperII.Runs.σ : LU.Word → ℕ :=
+fun w => (LU.Continuant.powers w).length
+@[expose] def PaperII.Runs.Separate : LU.Word → LU.Word → Prop :=
+fun u v => ∀ x ∈ List.getLast? u, ∀ y ∈ List.head? v, LU.Continuant.upper x ≠ LU.Continuant.upper y
+inductive PaperII.Cost.Raw : ℕ → ℕ → ℕ → ℕ → LU.Word → Prop
+number of parameters: 3
+constructors:
+PaperII.Cost.Raw.small : ∀ {s t M : ℕ} {w : LU.Word},
+  LU.Reduced w → PaperII.Runs.σ w ≤ 2 * M → LU.Den t 0 (LU.eval (↑s / ↑t) w) → PaperII.Cost.Raw s t M 0 w
+PaperII.Cost.Raw.lower : ∀ {s t M : ℕ} (x : LU.Letter),
+  LU.Continuant.upper x = false → ∀ (n : ℕ), PaperII.Cost.Raw s t M 1 (List.replicate n x)
+PaperII.Cost.Raw.append : ∀ {s t M n m : ℕ} {u v : LU.Word},
+  PaperII.Cost.Raw s t M n u → PaperII.Cost.Raw s t M m v → PaperII.Cost.Raw s t M (n + m) (u ++ v)
+@[expose] def PaperII.Cost.Paid : ℕ → ℕ → ℕ → LU.Word → ℕ → Prop :=
+fun s t M w d => ∃ u, PaperII.Cost.Raw s t M d u ∧ LU.freeWord u = LU.freeWord w
+@[expose] def PaperII.Cost.cost : ℕ → ℕ → ℕ → LU.Word → ℕ :=
+fun s t M w => if h : ∃ n, PaperII.Cost.Paid s t M w n then Nat.find h else 0
+@[expose] def PaperII.Suffix.Shape : Bool → LU.Word → Prop :=
+fun o w => LU.Reduced w ∧ PaperII.Runs.starts o w ∧ PaperII.Runs.ends (!o) w
+@[expose] def PaperII.Suffix.Decode : Finset LU.Word → Prop :=
+fun D =>
+  ∀ a ∈ D,
+    ∀ b ∈ D, ∀ (u v : LU.Word), PaperII.Runs.Separate u a → PaperII.Runs.Separate v b → u ++ a = v ++ b → u = v ∧ a = b
+@[expose] def PaperII.Suffix.Parameters : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun s t M R z =>
+  0 < t ∧
+    0 < s ∧
+      s < 4 * t ∧
+        t.Coprime s ∧
+          2 ≤ M ∧
+            0 < z ∧
+              ∃ u b y,
+                t ≤ 2 ^ u ∧
+                  y < 1 ∧
+                    b + 4 * ↑u + 6 ≤ ↑z * y ∧
+                      1 ≤ 4 ^ R * (1 - y) ^ z ∧ 0 ≤ b ∧ ↑s ^ M ≤ b ^ (2 * M) * PaperII.Columns.Dval t M
+@[expose] def PaperII.Suffix.chains : ℕ → ℕ → ℕ → ℕ → ℕ → Bool → Finset (List PaperII.Blocks.Pairs) :=
+fun s t M R W o => PaperII.Stop.leaves (PaperII.Blocks.family s t M R o) (PaperII.Blocks.size (↑s / ↑t)) W (2 ^ W)
+@[expose] def PaperII.Suffix.tails : ℕ → ℕ → ℕ → ℕ → ℕ → Bool → Finset LU.Word :=
+fun s t M R W o => Finset.image (PaperII.Blocks.encode o) (PaperII.Suffix.chains s t M R W o)
+structure PaperII.Suffix.Second (s t M R z W : ℕ) (o : Bool) (D : Finset LU.Word) : Prop
+number of parameters: 8
+fields:
+  PaperII.Suffix.Second.cardinal : (2 ^ W) ^ (1 + 2 / ↑z) ≤ ↑D.card
+  PaperII.Suffix.Second.decode : PaperII.Suffix.Decode D
+  PaperII.Suffix.Second.good : ∀ w ∈ D,
+      PaperII.Suffix.Shape o w ∧
+        (∃ P, PaperII.Runs.σ w = 2 * P ∧ 2 * P < W + 2 * M ∧ List.length w ≤ P * ((t + 1) * 2 ^ R)) ∧
+          PaperII.Cost.cost s t M w = 0 ∧
+            LU.Den t 0 (LU.eval (↑s / ↑t) w) ∧ PaperII.Blocks.Small (2 ^ (W + M * (2 * R + 2))) (LU.eval (↑s / ↑t) w)
+constructor:
+  PaperII.Suffix.Second.mk {s t M R z W : ℕ} {o : Bool} {D : Finset LU.Word}
+    (cardinal : (2 ^ W) ^ (1 + 2 / ↑z) ≤ ↑D.card) (decode : PaperII.Suffix.Decode D)
+    (good :
+      ∀ w ∈ D,
+        PaperII.Suffix.Shape o w ∧
+          (∃ P, PaperII.Runs.σ w = 2 * P ∧ 2 * P < W + 2 * M ∧ List.length w ≤ P * ((t + 1) * 2 ^ R)) ∧
+            PaperII.Cost.cost s t M w = 0 ∧
+              LU.Den t 0 (LU.eval (↑s / ↑t) w) ∧
+                PaperII.Blocks.Small (2 ^ (W + M * (2 * R + 2))) (LU.eval (↑s / ↑t) w)) :
+    PaperII.Suffix.Second s t M R z W o D
+@[expose] def PaperII.Budgets.Branch : PaperII.Budgets.States → PaperII.Budgets.States → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun P Q A B η L => ∀ (x y : ℝ), P x y → ∃ a b c d, Q a b ∧ Q c d ∧ (a + c) / 2 ≤ x + η + B * y ∧ A * y - L ≤ (b + d) / 2
+@[expose] def LU.Bound : ℕ → LU.Mat → Prop :=
+fun D M => ∀ (i j : Fin 2), 2 * |M i j| ≤ ↑D
+@[expose] def PaperII.Runs.diff : LU.Word → LU.Word → LU.Word :=
+fun u v => LU.invWord (List.drop (LU.commonLen u v) v) ++ List.drop (LU.commonLen u v) u
+@[expose] def PaperII.Quota.bits : ℕ → ℕ :=
+fun n => ⌈PaperII.Quota.L ↑n⌉₊
+@[expose] def PaperII.Quota.tau₀ : ℕ → ℕ :=
+fun t => t.divisors.card
+@[expose] def PaperII.Quota.Δ : ℕ → ℝ :=
+fun t => ∏ p ∈ t.primeFactors, PaperII.Paths.rate (t.factorization p) p
+@[expose] def PaperII.Quota.seed : ℕ → ℕ → ℕ → ℕ :=
+fun s t M => if h : 0 < t ∧ 2 ≤ M then Nat.find ⋯ else 0
+@[expose] def PaperII.Quota.ScaleOK : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun s t M b => 0 < b ∧ ↑s ^ M ≤ ↑b ^ (2 * M) * PaperII.Columns.Dval t M
+@[expose] def PaperII.Quota.gain : ℕ → ℕ → ℕ → ℕ :=
+fun u v T => max ((u + 1) / 2) (u - 2 * PaperII.Quota.bits ((1 + v) * T))
+@[expose] def PaperII.Quota.height : ℕ → ℕ → ℕ :=
+fun s t => ⌈80 / √(4 - ↑s / ↑t)⌉₊
+@[expose] def PaperII.Quota.level : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun s t v b => 4 * max ⌈√√(↑s ^ 2 / ↑t)⌉₊ ⌈↑b / (1 + ↑v)⌉₊
+@[expose] def PaperII.Quota.window : ℕ → ℕ → ℝ → ℕ :=
+fun b u y => ⌈(↑b + 4 * ↑u + 6) / y⌉₊
+@[expose] def PaperII.Quota.radius : ℕ → ℕ → ℝ → ℕ :=
+fun R₀ z y => max R₀ ⌈↑z / 2 * PaperII.Quota.stretch y⌉₊
+@[expose] def PaperII.Quota.stretch : ℝ → ℝ :=
+fun y => PaperII.Quota.L (1 / (1 - y))
+@[expose] def PaperII.Quota.rounds : ℝ → ℝ → ℕ :=
+fun a x => ⌈Real.log x / Real.log a⌉₊
+@[expose] def PaperII.Quota.setup : ℕ → ℕ → ℕ → ℝ → PaperII.Quota.Data :=
+fun s t M y =>
+  have u := PaperII.Quota.bits (t + 1);
+  have v := PaperII.Quota.bits s;
+  have b := PaperII.Quota.seed s t M;
+  have R₀ := PaperII.Quota.level s t v b;
+  have z := PaperII.Quota.window b u y;
+  have g := PaperII.Quota.gain u v (PaperII.Quota.tau₀ t);
+  have p :=
+    { s := s, t := t, M := M, u := u, h := PaperII.Quota.height s t, g := g, R₀ := R₀, z := z,
+      R := PaperII.Quota.radius R₀ z y, I := 0, J := 0 };
+  { s := p.s, t := p.t, M := p.M, u := p.u, h := p.h, g := p.g, R₀ := p.R₀, z := p.z, R := p.R,
+    I := PaperII.Quota.rounds p.factor p.target, J := PaperII.Quota.rounds p.α p.τ }
+structure PaperII.Quota.Short (d f : ℕ) (x : LU.Word) : Prop
+number of parameters: 3
+fields:
+  PaperII.Quota.Short.red : LU.Reduced x
+  PaperII.Quota.Short.len : List.length x ≤ d
+  PaperII.Quota.Short.syl : PaperII.Runs.σ x ≤ f
+constructor:
+  PaperII.Quota.Short.mk {d f : ℕ} {x : LU.Word} (red : LU.Reduced x) (len : List.length x ≤ d)
+    (syl : PaperII.Runs.σ x ≤ f) : PaperII.Quota.Short d f x
+structure PaperII.Quota.Pool (s t M d f n : ℕ) (A : Finset LU.Word) : Prop
+number of parameters: 7
+fields:
+  PaperII.Quota.Pool.ne : A.Nonempty
+  PaperII.Quota.Pool.mem : ∀ x ∈ A, PaperII.Quota.Member s t M d f n x
+constructor:
+  PaperII.Quota.Pool.mk {s t M d f n : ℕ} {A : Finset LU.Word} (ne : A.Nonempty)
+    (mem : ∀ x ∈ A, PaperII.Quota.Member s t M d f n x) : PaperII.Quota.Pool s t M d f n A
+structure PaperII.Quota.Tails (s t M a c w b : ℕ) (o : Bool) (D : Finset LU.Word) : Prop
+number of parameters: 9
+fields:
+  PaperII.Quota.Tails.ne : D.Nonempty
+  PaperII.Quota.Tails.decode : PaperII.Suffix.Decode D
+  PaperII.Quota.Tails.mem : ∀ x ∈ D,
+      PaperII.Quota.Short a c x ∧
+        PaperII.Runs.starts o x ∧
+          PaperII.Cost.cost s t M x ≤ b ∧ PaperII.Blocks.Small (2 ^ w / 16) (LU.eval (↑s / ↑t) x)
+constructor:
+  PaperII.Quota.Tails.mk {s t M a c w b : ℕ} {o : Bool} {D : Finset LU.Word} (ne : D.Nonempty)
+    (decode : PaperII.Suffix.Decode D)
+    (mem :
+      ∀ x ∈ D,
+        PaperII.Quota.Short a c x ∧
+          PaperII.Runs.starts o x ∧
+            PaperII.Cost.cost s t M x ≤ b ∧ PaperII.Blocks.Small (2 ^ w / 16) (LU.eval (↑s / ↑t) x)) :
+    PaperII.Quota.Tails s t M a c w b o D
+@[expose] def PaperII.Quota.State : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → PaperII.Budgets.States :=
+fun s t M d f N x y =>
+  ∃ n, n + 2 * (M + 1) ≤ N ∧ ∃ A, PaperII.Quota.Pool s t M d f n A ∧ x = ↑n ∧ y = PaperII.Quota.L ↑A.card
+@[expose] def PaperII.Quota.Cert : ℝ → ℕ → ℕ → Prop :=
+fun q d f => ∃ x, x ≠ [] ∧ PaperII.Quota.Short (2 * d) (2 * f) x ∧ LU.eval q x = 1
+@[expose] def PaperII.Quota.Data.E : PaperII.Quota.Data → ℕ :=
+fun p => 8 * (2 * p.R₀ + p.u)
+@[expose] def PaperII.Quota.Data.C : PaperII.Quota.Data → ℕ :=
+fun p => p.M * (2 * p.R + 2)
+@[expose] def PaperII.Quota.Data.V : PaperII.Quota.Data → ℕ :=
+fun p => p.C + p.u
+@[expose] def PaperII.Quota.Data.B : PaperII.Quota.Data → ℕ :=
+fun p => (p.t + 1) * 2 ^ p.R
+@[expose] def PaperII.Quota.Data.r : PaperII.Quota.Data → ℕ :=
+fun p => 2 ^ 23 * p.V ^ 2
+@[expose] def PaperII.Quota.Data.n₀ : PaperII.Quota.Data → ℕ :=
+fun p => 4 * p.h * p.r
+@[expose] def PaperII.Quota.Data.η : PaperII.Quota.Data → ℕ :=
+fun p => p.M + 1
+@[expose] def PaperII.Quota.Data.N : PaperII.Quota.Data → ℕ :=
+fun p => p.I + p.J
+@[expose] def PaperII.Quota.Data.χ : PaperII.Quota.Data → ℕ → ℕ :=
+fun p i => 3 ^ min i p.I * 2 ^ (i - p.I)
+@[expose] def PaperII.Quota.Data.budget : PaperII.Quota.Data → ℕ → ℕ :=
+fun p i => p.χ i * (p.n₀ + 2 * p.η)
+@[expose] def PaperII.Quota.Data.d : PaperII.Quota.Data → ℕ → ℕ :=
+fun p i => p.χ i * (p.n₀ + 4 * i * p.u * (p.n₀ + 2 * p.η) * p.B)
+@[expose] def PaperII.Quota.Data.f : PaperII.Quota.Data → ℕ → ℕ :=
+fun p i => p.χ i * (p.n₀ + 8 * i * p.u * (p.n₀ + 2 * p.η))
+@[expose] def PaperII.Quota.Data.β : PaperII.Quota.Data → ℝ :=
+fun p => 2 / ↑p.z
+@[expose] def PaperII.Quota.Data.α : PaperII.Quota.Data → ℝ :=
+fun p => (1 - p.β)⁻¹
+@[expose] def PaperII.Quota.Data.τ : PaperII.Quota.Data → ℝ :=
+fun p => (2 * ↑p.u + 1) / ↑p.g + 1 / ↑p.u
+@[expose] def PaperII.Quota.Data.q : PaperII.Quota.Data → ℝ :=
+fun p => ↑p.s / ↑p.t
+@[expose] def PaperII.Quota.Data.loss : PaperII.Quota.Data → ℕ → ℝ :=
+fun p i => 4 * ↑p.V + 50 + 5 * PaperII.Quota.L ↑(p.d i)
+@[expose] def PaperII.Quota.Relation : ℚ → LU.Word → Prop :=
+fun q w => w ≠ [] ∧ LU.Reduced w ∧ LU.eval (↑q) w = 1
+structure PaperII.Quota.Inputs (s t M : ℕ) (y : ℝ) : Prop
+number of parameters: 4
+fields:
+  PaperII.Quota.Inputs.numerator : 0 < s
+  PaperII.Quota.Inputs.denominator : 0 < t
+  PaperII.Quota.Inputs.coprime : s.Coprime t
+  PaperII.Quota.Inputs.range : s < 4 * t
+  PaperII.Quota.Inputs.order : 2 ≤ M
+  PaperII.Quota.Inputs.lower : 1 / 2 ≤ y
+  PaperII.Quota.Inputs.upper : y < 1
+constructor:
+  PaperII.Quota.Inputs.mk {s t M : ℕ} {y : ℝ} (numerator : 0 < s) (denominator : 0 < t) (coprime : s.Coprime t)
+    (range : s < 4 * t) (order : 2 ≤ M) (lower : 1 / 2 ≤ y) (upper : y < 1) : PaperII.Quota.Inputs s t M y
+@[expose] def PaperII.Quota.scaleX : ℕ → ℕ → ℝ :=
+fun s t => √↑s / PaperII.Quota.Δ t
+@[expose] def PaperII.Quota.order : ℕ → ℕ :=
+fun u => u ^ 2 + 2
+@[expose] def PaperII.Quota.U : ℕ → ℕ :=
+fun t => PaperII.Quota.bits (t + 1)
+@[expose] def PaperII.Quota.overhead : ℕ → ℝ :=
+fun u => 32 * (↑u + 1) ^ 9
+@[expose] def PaperII.Quota.dilation : ℕ → ℝ :=
+fun u => PaperII.Quota.overhead u ^ (1 / ↑u)
+@[expose] def PaperII.Quota.levelRate : ℕ → ℝ :=
+fun t =>
+  4 *
+    (PaperII.Quota.Δ t / √√↑t + PaperII.Quota.dilation (PaperII.Quota.U t) / (1 + PaperII.Quota.L ↑(PaperII.Quota.U t)))
+@[expose] def PaperII.Quota.relative : ℕ → ℝ :=
+fun t =>
+  1 -
+    2 * (PaperII.Quota.L (↑(PaperII.Quota.U t) + 3) + PaperII.Quota.L ↑(PaperII.Quota.tau₀ t) + 1) /
+      ↑(PaperII.Quota.U t)
+@[expose] def PaperII.Quota.cap : ℕ → ℝ :=
+fun t => (2 + 1 / ↑(PaperII.Quota.U t)) / PaperII.Quota.relative t + 1 / ↑(PaperII.Quota.U t)
+@[expose] def PaperII.Quota.moving : ℕ → ℝ :=
+fun t => 1 - 1 / (↑(PaperII.Quota.U t) + 1)
+@[expose] def PaperII.Quota.constant : ℝ → ℝ :=
+fun y => (PaperII.Quota.stretch y + Real.log 2) / (2 * y)
+@[expose] def PaperII.Quota.lettersRate : ℕ → ℝ → ℝ :=
+fun t y =>
+  869 * PaperII.Quota.levelRate t +
+    PaperII.Quota.dilation (PaperII.Quota.U t) / y / 2 * (Real.log (PaperII.Quota.cap t) + PaperII.Quota.stretch y)
+@[expose] def PaperII.Quota.runsRate : ℕ → ℝ → ℝ :=
+fun t y =>
+  868 * PaperII.Quota.levelRate t + PaperII.Quota.dilation (PaperII.Quota.U t) / y / 2 * Real.log (PaperII.Quota.cap t)
+@[expose] def PaperII.Quota.cStar : ℝ :=
+7 / 8 * (PaperII.Quota.L (7 / 3) + Real.log 2)
+@[expose] def PaperII.Digits.Zero : ℂ → List ℤ → Prop :=
+fun ξ l => Polynomial.eval₂ (Int.castRingHom ℂ) ξ (LU.Continuant.K l) = 0
+@[expose] def PaperII.Digits.Minimal : ℂ → List ℤ → Prop :=
+fun ξ l =>
+  LU.Continuant.Nonzero l ∧
+    PaperII.Digits.Zero ξ l ∧ ∀ (a : List ℤ), LU.Continuant.Nonzero a → a.length < l.length → ¬PaperII.Digits.Zero ξ a
+@[expose] def PaperII.Digits.degrees : ℂ → Set ℕ :=
+fun ξ => {k | ∃ l, LU.Continuant.Nonzero l ∧ PaperII.Digits.Zero ξ l ∧ l.length = k}
+@[expose] def PaperII.Digits.H : ℕ → ℕ → ℕ :=
+fun m k => 2 ^ (k - 1) * m ^ (k / 2)
+@[expose] def PaperII.Digits.recur : ℚ → (ℤ → Prop) → List ℤ → ℚ :=
+fun q P x => List.brecOn x (PaperII.Digits.recur._f q P)
+@[expose] def PaperII.Digits.small : ℕ → ℤ → Prop :=
+fun r x => x.natAbs < r
+@[expose] def PaperII.Digits.cleared : ℤ → ℤ → (ℤ → Prop) → List ℤ → ℤ :=
+fun s t P x => List.brecOn x (PaperII.Digits.cleared._f s t P)
+structure PaperII.Quota.Member (s t M d f n : ℕ) (x : LU.Word) : Prop
+number of parameters: 7
+parents:
+  PaperII.Quota.Member.toShort : PaperII.Quota.Short d f x
+fields:
+  PaperII.Quota.Short.red : LU.Reduced x
+  PaperII.Quota.Short.len : List.length x ≤ d
+  PaperII.Quota.Short.syl : PaperII.Runs.σ x ≤ f
+  PaperII.Quota.Member.paid : PaperII.Cost.cost s t M x ≤ n
+  PaperII.Quota.Member.height : LU.Bound 10 (LU.eval (↑s / ↑t) x)
+constructor:
+  PaperII.Quota.Member.mk {s t M d f n : ℕ} {x : LU.Word} (toShort : PaperII.Quota.Short d f x)
+    (paid : PaperII.Cost.cost s t M x ≤ n) (height : LU.Bound 10 (LU.eval (↑s / ↑t) x)) :
+    PaperII.Quota.Member s t M d f n x
+field notation resolution order:
+  PaperII.Quota.Member, PaperII.Quota.Short
+@[expose] def PaperII.Quota.costsOf : ℚ → (LU.Word → ℕ) → Set ℕ :=
+fun q f => {n | ∃ w, PaperII.Quota.Relation q w ∧ f w = n}
+@[expose] def PaperII.Quota.minimumOf : ℚ → (LU.Word → ℕ) → ℕ :=
+fun q f => sInf (PaperII.Quota.costsOf q f)
+structure PaperII.Levels.First (s t M R L k g d : ℕ) (o : Bool) (D : Finset LU.Word) : Prop
+number of parameters: 10
+fields:
+  PaperII.Levels.First.bound : 1 ≤ d ∧ d ≤ 2 * R * k
+  PaperII.Levels.First.cardinal : 2 ^ (d + (2 + g) * k) ≤ 2 * ↑R * ↑k * ↑D.card
+  PaperII.Levels.First.decode : PaperII.Suffix.Decode D
+  PaperII.Levels.First.good : ∀ w ∈ D,
+      PaperII.Suffix.Shape o w ∧
+        PaperII.Runs.σ w = 2 * k ∧
+          List.length w ≤ k * ((t + 1) * 2 ^ L) ∧
+            PaperII.Cost.cost s t M w ≤ k ∧ PaperII.Blocks.Small (2 ^ (d + 2 * k)) (LU.eval (↑s / ↑t) w)
+constructor:
+  PaperII.Levels.First.mk {s t M R L k g d : ℕ} {o : Bool} {D : Finset LU.Word} (bound : 1 ≤ d ∧ d ≤ 2 * R * k)
+    (cardinal : 2 ^ (d + (2 + g) * k) ≤ 2 * ↑R * ↑k * ↑D.card) (decode : PaperII.Suffix.Decode D)
+    (good :
+      ∀ w ∈ D,
+        PaperII.Suffix.Shape o w ∧
+          PaperII.Runs.σ w = 2 * k ∧
+            List.length w ≤ k * ((t + 1) * 2 ^ L) ∧
+              PaperII.Cost.cost s t M w ≤ k ∧ PaperII.Blocks.Small (2 ^ (d + 2 * k)) (LU.eval (↑s / ↑t) w)) :
+    PaperII.Levels.First s t M R L k g d o D
+@[expose] def PaperII.Quota.Data.family : PaperII.Quota.Data → ℕ → ℕ → Finset LU.Word :=
+fun p i n => {x ∈ PaperII.Quota.shortWords (p.d i) | PaperII.Quota.Member p.s p.t p.M (p.d i) (p.f i) n x}
+@[expose] def PaperII.Quota.Data.k : PaperII.Quota.Data → ℕ → ℕ → ℝ :=
+fun p i n => PaperII.Quota.L ↑(p.family i n).card
+@[expose] def PaperII.Quota.Data.state : PaperII.Quota.Data → ℕ → PaperII.Budgets.States :=
+fun p i => PaperII.Quota.State p.s p.t p.M (p.d i) (p.f i) (p.budget i)
+@[expose] def PaperII.Quota.Data.found : PaperII.Quota.Data → ℕ → Prop :=
+fun p i => PaperII.Quota.Cert p.q (p.d i) (p.f i)
+@[expose] def PaperII.Quota.Data.factor : PaperII.Quota.Data → ℝ :=
+fun p => 1 + ↑p.g * (1 / ↑p.E)
+@[expose] def PaperII.Packed.profile : ℕ → ℕ → ℕ → (ℕ → ℕ) × (ℕ → ℕ) :=
+fun p e x => Nat.brecOn x (PaperII.Packed.profile._f p e)
+@[expose] def PaperII.Packed.weight : ℕ → ℕ → ℕ → ℕ :=
+fun p h r => if h < r then 0 else if h = r then p else p - 1
+@[expose] def PaperII.Packed.action : ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ :=
+fun p e X Y h => ∑ i, PaperII.Packed.weight p h ↑i * X (h + e - 2 * ↑i) + if e < h then p * Y h else 0
+@[expose] def PaperII.Packed.atHeight : ℕ → ℕ → ℕ → ℕ :=
+fun B a h => a / B ^ h % B
+@[expose] def PaperII.Packed.size : ℕ → ℕ → ℕ :=
+fun p e => p * (e + 2)
+@[expose] def PaperII.Packed.terms : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun d p e a x => Nat.brecOn x (PaperII.Packed.terms._f d p e a)
+@[expose] def PaperII.Packed.step : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun d p e a b => PaperII.Packed.terms d p e a (e + 1) + p * b >>> (d * (e + 1)) <<< (d * (e + 1))
+@[expose] def PaperII.Packed.run : ℕ → ℕ → ℕ → ℕ → ℕ × ℕ :=
+fun d p e x => Nat.brecOn x (PaperII.Packed.run._f d p e)
+@[expose] def PaperII.Packed.value : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun d p e n => (PaperII.Packed.run d p e n).1 % 2 ^ d
+@[expose] def PaperII.Packed.firstData : PaperII.Quota.Data :=
+{ s := 399999999, t := 100000000, M := 64, u := 27, h := 800000, g := 14, R₀ := 800, z := 1442, R := 882, I := 23289,
+  J := 993 }
+@[expose] def PaperII.Packed.secondData : PaperII.Quota.Data :=
+{ s := 997, t := 1000000000, M := 64, u := 30, h := 41, g := 15, R₀ := 4, z := 223, R := 137, I := 320, J := 157 }
+@[expose] def PaperII.Packed.report : ℕ → ℕ → ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ :=
+fun s t =>
+  have X := PaperII.Quota.setup s t 64 (4 / 7);
+  (X.u, PaperII.Quota.bits s, PaperII.Quota.seed s t 64, X.g, X.R₀, X.z, X.R, X.V, X.h, X.I, X.J,
+    PaperII.Quota.bits (2 * X.d X.N), PaperII.Quota.bits (2 * X.f X.N))
+@[expose] def PaperII.Choices.shortOrder : ℕ → ℕ :=
+fun t => 2 + PaperII.Choices.omegaCount t * PaperII.Quota.U (PaperII.Quota.U t) ^ 2
+@[expose] def PaperII.Choices.omegaCount : ℕ → ℕ :=
+fun t => t.primeFactors.card
+@[expose] def PaperII.Choices.plan : ℕ → ℕ → ℕ → ℝ → PaperII.Quota.Data :=
+fun s t m y => PaperII.Quota.setup s t m y
+@[expose] def PaperII.Choices.Range : ℕ → ℕ → Prop :=
+fun t m => PaperII.Choices.shortOrder t ≤ m ∧ m ≤ PaperII.Quota.order (PaperII.Quota.U t)
+@[expose] def PaperII.Choices.factor : ℕ → ℝ :=
+fun t => 2 ^ (7 / ↑(PaperII.Quota.U (PaperII.Quota.U t)))
+@[expose] def PaperII.Choices.lettersRate : ℕ → ℝ → ℝ :=
+fun t y =>
+  869 * PaperII.Choices.levelRate t +
+    PaperII.Choices.factor t / y / 2 * (Real.log (PaperII.Quota.cap t) + PaperII.Quota.stretch y)
+@[expose] def PaperII.Choices.runsRate : ℕ → ℝ → ℝ :=
+fun t y => 868 * PaperII.Choices.levelRate t + PaperII.Choices.factor t / y / 2 * Real.log (PaperII.Quota.cap t)
+@[expose] def PaperII.Choices.signTerm : ℝ → ℝ :=
+fun y => y / (1 - y) + Real.log (1 - y) - Real.log 2 ^ 2
+@[expose] def PaperII.Choices.partialSum : ℝ → ℕ → ℝ :=
+fun x n => ∑ i ∈ Finset.range n, x ^ (2 * i + 1) / (2 * ↑i + 1)
+@[expose] def PaperII.CatalanLimit.walks : ℕ → ℕ → ℝ :=
+fun n h => PaperII.Paths.W 1 1 0 n h
+Audit.splitLaw : Statement.splitLaw
+'Audit.splitLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.polynomialLaw : Statement.polynomialLaw
+'Audit.polynomialLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.lengthWindow : Statement.lengthWindow
+'Audit.lengthWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.powerTest (p : Polynomial ℤ) (hp : p ≠ 0) (m : ℕ) (hm : 0 < m) :
+  (∃ w, Statement.isLaw p m w) ↔ PaperII.RootTest p
+'PaperII.powerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.linearGrowth (p : Polynomial ℤ) (hp : p ≠ 0) (h₁ : p ≠ 1) (h₂ : p ≠ -1) (h : PaperII.RootTest p) :
+  ∃ C₀,
+    ∀ (m : ℕ),
+      0 < m →
+        (∀ (w : Statement.Letters), Statement.isLaw p m w → m < 2 * List.length w) ∧
+          ∃ w, Statement.isLaw p m w ∧ List.length w ≤ C₀ * m
+'PaperII.linearGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.singleTest (p : Polynomial ℤ) (hp : p ≠ 0) (m : ℕ) (w : Statement.Letters) :
+  Statement.product (LU.Uniform.testX (LU.Uniform.TestRing (p ^ m)))
+        (LU.Uniform.testY ((LU.Uniform.project (p ^ m)) Polynomial.X)) w =
+      1 ↔
+    ∀ {R : Type} [inst : Ring R] (x y : R),
+      x * x = 0 →
+        y * y = 0 → Polynomial.eval₂ (Int.castRingHom R) (x * y + y * x) p ^ m = 0 → Statement.product x y w = 1
+'PaperII.singleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.degreeBound (p : Polynomial ℤ) (hd : 0 < p.natDegree) (m : ℕ) (hm : 0 < m) (w : Statement.Letters)
+  (h : Statement.isLaw p m w) : 4 * (m * p.natDegree) + 2 ≤ PaperII.runs w
+'PaperII.degreeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.endpointBound (p : Polynomial ℤ) (hp : p ≠ 0) (m : ℕ) (w : Statement.Letters) (h : Statement.isLaw p m w)
+  (t : ℤ) (ht : |t| = 4) : 2 * |Polynomial.eval₂ (Int.castRingHom ℤ) t p| ^ m + 1 ≤ 3 ^ List.length w
+'PaperII.endpointBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.shortestLength (p : Polynomial ℤ) (hp : p ≠ 0) (h₁ : p ≠ 1) (h₂ : p ≠ -1) (h : PaperII.RootTest p) :
+  ∃ K, ∀ (m : ℕ), 0 < m → ∃ l, IsLeast (List.length '' {w | Statement.isLaw p m w}) l ∧ m < 2 * l ∧ l ≤ K * m
+'PaperII.shortestLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.constantMinimum (a : ℤ) (ha : a ≠ 0) (m : ℕ) :
+  IsLeast (PaperII.runs '' {w | Statement.isLaw (Polynomial.C a) m w}) 1 ∧
+    ∃ w, Statement.isLaw (Polynomial.C a) m w ∧ PaperII.runs w = 1 ∧ List.length w = a.natAbs ^ m
+'PaperII.constantMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Trace.rational (q : ℚ) : (∃ w, LU.Reduced w ∧ w ≠ [] ∧ LU.eval (↑q) w = 1) ↔ |q| < 4
+'PaperII.Trace.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Trace.combine {ns : List ℤ} (b : Bool) (hz : LU.Continuant.Nonzero ns)
+  (he : LU.Trace.gap (LU.Trace.altP b ns) ≠ 0) : ∃ cs, PaperII.Trace.Combined ns cs
+'PaperII.Trace.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Trace.full_degree {cs : List ℤ} {w : LU.Word} {P : Polynomial ℚ} (hr : LU.Reduced w) (hn : w ≠ [])
+  (hc : PaperII.Trace.Combined (LU.Continuant.powers w) cs) (hp : Polynomial.eval 0 P ≠ 0)
+  (hm : LU.Simultaneous.Multiple P (LU.Simultaneous.symbolic w - 1)) :
+  4 * P.natDegree + 2 ≤ LU.Continuant.syllableCount w
+'PaperII.Trace.full_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Trace.denominator {q : ℚ} {f : Polynomial ℤ}
+  (h : (Polynomial.X - Polynomial.C q) ^ 2 ∣ Polynomial.map (Int.castRingHom ℚ) f) : ↑q.den ^ 2 ∣ f.leadingCoeff
+'PaperII.Trace.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Trace.cyclic_product {q : ℚ} {w : LU.Word} {k : ℕ} (hr : LU.Reduced w) (hn : w ≠ [])
+  (hk : LU.Continuant.syllableCount w = 2 * k) (hv : LU.eval (↑q) w = 1) : ↑q.den ^ 2 ∣ (LU.Continuant.powers w).prod
+'PaperII.Trace.cyclic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Trace.combined_product {cs : List ℤ} {w : LU.Word} {q : ℚ} (hr : LU.Reduced w) (hn : w ≠ [])
+  (hv : LU.eval (↑q) w = 1) (hc : PaperII.Trace.Combined (LU.Continuant.powers w) cs) : ↑q.den ^ 2 ∣ cs.prod
+'PaperII.Trace.combined_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Trace.rational_product {w : LU.Word} {q : ℚ} (hq : q ≠ 0) (hr : LU.Reduced w) (hn : w ≠ [])
+  (hv : LU.eval (↑q) w = 1) : ∃ cs, PaperII.Trace.Combined (LU.Continuant.powers w) cs ∧ ↑q.den ^ 2 ∣ cs.prod
+'PaperII.Trace.rational_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Trace.gap_square {P : Polynomial ℚ} {w : LU.Word}
+  (hm : LU.Simultaneous.Multiple P (LU.Simultaneous.symbolic w - 1)) : P ^ 2 ∣ LU.Trace.gap (LU.Simultaneous.symbolic w)
+'LU.Trace.gap_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Trace.degree_bound {P : Polynomial ℚ} {w : LU.Word} (hw : LU.Reduced w) (hne : w ≠ []) (hp : Polynomial.eval 0 P ≠ 0)
+  (hd : 0 < P.natDegree) (hm : LU.Simultaneous.Multiple P (LU.Simultaneous.symbolic w - 1)) :
+  4 * P.natDegree + 2 ≤ LU.Continuant.syllableCount w
+'LU.Trace.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Trace.algebraic_degree_bound {z : ℂ} {w : LU.Word} (hz : z ≠ 0) (hw : LU.Reduced w) (hne : w ≠ [])
+  (he : LU.Uniform.value (LU.Uniform.cLow z) LU.Uniform.cHigh w = 1) :
+  4 * (minpoly ℚ z).natDegree + 2 ≤ LU.Continuant.syllableCount w
+'LU.Trace.algebraic_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Trace.all_conjugates {z : ℂ} (h : LU.Uniform.Related z) :
+  IsAlgebraic ℚ z ∧ ∀ (z' : ℂ), (Polynomial.aeval z') (minpoly ℚ z) = 0 → LU.Uniform.Related z' ∧ ‖z'‖ < 4
+'LU.Trace.all_conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Trace.simultaneous_lower {w : LU.Word} {S : Finset ℚ} (hs : ∀ q ∈ S, q ≠ 0) (hS : S.Nonempty) {m : ℕ} (hm : 0 < m)
+  (hw : LU.Reduced w) (hne : w ≠ [])
+  (hc : LU.Simultaneous.Multiple (LU.Simultaneous.parameterPolynomial S ^ m) (LU.Simultaneous.symbolic w - 1)) :
+  4 * (m * S.card) + 2 ≤ LU.Continuant.syllableCount w
+'LU.Trace.simultaneous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Simultaneous.frame {w : LU.Word} (i : LU.Letter) (hw : LU.Reduced w) (hne : w ≠ []) :
+  ∃ t, List.length t = 2 ∧ LU.Simultaneous.Framed i i.inv (LU.Simultaneous.conjugate t w)
+'LU.Simultaneous.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Simultaneous.comm_frame {u v : LU.Word} (hu : LU.Simultaneous.Framed LU.Letter.a LU.Letter.ai u)
+  (hv : LU.Simultaneous.Framed LU.Letter.b LU.Letter.bi v) :
+  LU.Simultaneous.Framed LU.Letter.a LU.Letter.bi (LU.Simultaneous.comm u v)
+'LU.Simultaneous.comm_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Simultaneous.joint_certificate (S : Finset ℚ) (hS : LU.Simultaneous.Admissible S) (m : ℕ) :
+  ∃ w k,
+    LU.Reduced w ∧
+      w ≠ [] ∧
+        LU.Continuant.Nonzero (LU.Continuant.extract w) ∧
+          2 ≤ k ∧
+            (LU.Continuant.extract w).length = 2 * k + 1 ∧
+              (LU.Continuant.K (LU.Continuant.extract w)).natDegree = 2 * k + 1 ∧
+                LU.Continuant.weight (LU.Continuant.extract w) < List.length w ∧
+                  (∀ (i j : Fin 2), LU.Simultaneous.parameterPolynomial S ^ m ∣ (LU.Simultaneous.symbolic w - 1) i j) ∧
+                    LU.Simultaneous.pull (LU.Simultaneous.parameterPolynomial S) ^ m ∣
+                        LU.Simultaneous.overC (LU.Continuant.K (LU.Continuant.extract w)) ∧
+                      LU.Simultaneous.pull (LU.Simultaneous.parameterPolynomial S) ^ m ∣
+                          LU.Simultaneous.overC (LU.Continuant.prevK (LU.Continuant.extract w)) -
+                            Polynomial.C ((-1) ^ k) ∧
+                        ∀ q ∈ S,
+                          LU.eval (↑q) w = 1 ∧
+                            LU.Continuant.D q (LU.Continuant.extract w) = 0 ∧
+                              LU.Continuant.prevD q (LU.Continuant.extract w) = 1 ∧
+                                ∀ (u : ℂ),
+                                  u ^ 2 = -↑q →
+                                    Polynomial.eval₂ (Int.castRingHom ℂ) u (LU.Continuant.K (LU.Continuant.extract w)) =
+                                        0 ∧
+                                      Polynomial.eval₂ (Int.castRingHom ℂ) u
+                                            (LU.Continuant.prevK (LU.Continuant.extract w)) =
+                                          (-1) ^ k ∧
+                                        m ≤
+                                            Polynomial.rootMultiplicity u
+                                              (LU.Simultaneous.overC (LU.Continuant.K (LU.Continuant.extract w))) ∧
+                                          m ≤
+                                            Polynomial.rootMultiplicity u
+                                              (LU.Simultaneous.overC (LU.Continuant.prevK (LU.Continuant.extract w)) -
+                                                Polynomial.C ((-1) ^ k))
+'LU.Simultaneous.joint_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Joint.descend {P : Polynomial ℚ} {m k : ℕ} {w : LU.Word}
+  (h1 : LU.Simultaneous.pull P ^ m ∣ LU.Simultaneous.overC (LU.Continuant.K (LU.Continuant.extract w)))
+  (h2 :
+    LU.Simultaneous.pull P ^ m ∣
+      LU.Simultaneous.overC (LU.Continuant.prevK (LU.Continuant.extract w)) - Polynomial.C ((-1) ^ k)) :
+  PaperII.Joint.substitute P ^ m ∣ Polynomial.map (Int.castRingHom ℚ) (LU.Continuant.K (LU.Continuant.extract w)) ∧
+    PaperII.Joint.substitute P ^ m ∣
+      Polynomial.map (Int.castRingHom ℚ) (LU.Continuant.prevK (LU.Continuant.extract w)) - Polynomial.C ((-1) ^ k)
+'PaperII.Joint.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Joint.same_word (S : Finset ℚ) (hS : LU.Simultaneous.Admissible S) (m : ℕ) :
+  ∃ w, PaperII.Joint.admissibleWord S m w ∧ PaperII.Joint.certificates S m w
+'PaperII.Joint.same_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Joint.sharp_window {S : Finset ℚ} (hs : ∀ q ∈ S, q ≠ 0) (hS : S.Nonempty) {u : LU.Word} (hu : LU.Reduced u)
+  (hne : u ≠ [])
+  (hc : LU.Simultaneous.Multiple (LU.Simultaneous.parameterPolynomial S) (LU.Simultaneous.symbolic u - 1)) (m : ℕ)
+  (hm : 0 < m) :
+  (∃ l, IsLeast (PaperII.Joint.lengths S m) l ∧ 4 * m * S.card + 2 ≤ l ∧ l < 8 * m * (List.length u + 5)) ∧
+    ∃ w,
+      PaperII.Joint.admissibleWord S m w ∧
+        List.length w < 8 * m * (List.length u + 5) ∧ PaperII.Joint.certificates S m w
+'PaperII.Joint.sharp_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Uniform.universal_iff_coeffs (p : Polynomial ℤ) (hp : p ≠ 0) (w : LU.Word) :
+  (∀ {T : Type} [inst : Ring T] (x y : T),
+      x * x = 0 → y * y = 0 → (LU.Uniform.atZ (x * y + y * x)) p = 0 → LU.Uniform.value x y w = 1) ↔
+    LU.Uniform.DividesCoeffs p w
+'LU.Uniform.universal_iff_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+LU.Uniform.pair_iff_universal (p : Polynomial ℤ) (hp : p ≠ 0) (w : LU.Word) :
+  LU.Uniform.pairLaw p w ↔
+    ∀ {T : Type} [inst : Ring T] (x y : T),
+      x * x = 0 → y * y = 0 → (LU.Uniform.atZ (x * y + y * x)) p = 0 → LU.Uniform.value x y w = 1
+'LU.Uniform.pair_iff_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.ordinary {p t x : ℤ} {e h r : ℕ} {g : PaperII.Columns.Block} (hp : Prime p)
+  (ht : PaperII.Columns.Exact p e t) (hg : PaperII.Columns.Good p h g) (hr : r ≤ e) (hx : PaperII.Columns.Hit p r g x)
+  (hn : ¬PaperII.Columns.Hit p (r + 1) g x) :
+  ∃ w, g.push t x = w.scale (p ^ r) ∧ PaperII.Columns.Good p (h + e - 2 * r) w
+'PaperII.Columns.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.exceptional {p t x : ℤ} {e h : ℕ} {g : PaperII.Columns.Block} (hp : Prime p)
+  (ht : PaperII.Columns.Exact p e t) (hg : PaperII.Columns.Good p h g) (hx : PaperII.Columns.Hit p (e + 1) g x)
+  (y : ℤ) : ∃ w, (g.push t x).push t y = w.scale (p ^ e) ∧ PaperII.Columns.Good p h w
+'PaperII.Columns.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.unfinished {p t x : ℤ} {e h m : ℕ} {g : PaperII.Columns.Block} (hp : Prime p)
+  (ht : PaperII.Columns.Exact p e t) (hg : PaperII.Columns.Good p h g) (hx : PaperII.Columns.Hit p (e + 1) g x)
+  (he : h + e = 2 * m) : ¬PaperII.Columns.Divides (p ^ m) (g.push t x)
+'PaperII.Columns.unfinished' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.residue {p : ℤ} {r h : ℕ} {g : PaperII.Columns.Block} (hp : Prime p) (hg : PaperII.Columns.Good p h g)
+  (hr : r ≤ h) : ∃ v, ∀ (x : ℤ), PaperII.Columns.Hit p r g x ↔ p ^ r ∣ x - v
+'PaperII.Columns.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.layer_weight {h e N P : ℕ} {g : PaperII.Columns.Block} (hp : Nat.Prime P)
+  (hg : PaperII.Columns.Good (↑P) h g) (hN : e < N) (i : Fin (e + 1)) :
+  ↑(PaperII.Columns.layer P N g ↑i).card * ↑P ^ ↑i = ↑P ^ N * PaperII.Paths.step (1 - (↑P)⁻¹) h i
+'PaperII.Columns.layer_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.tail_weight {h e N P : ℕ} {g : PaperII.Columns.Block} (hp : Nat.Prime P)
+  (hg : PaperII.Columns.Good (↑P) h g) (hN : e < N) :
+  ↑(PaperII.Columns.hits P N g (e + 1)).card * ↑P ^ e = if e < h then ↑P ^ N * (↑P)⁻¹ else 0
+'PaperII.Columns.tail_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.corresponds {P N e : ℕ} {t : ℤ} (hp : Nat.Prime P) (hN : e < N) (ht : PaperII.Columns.Exact (↑P) e t)
+  (n : ℕ) : PaperII.Columns.corresponding P N e t n
+'PaperII.Columns.corresponds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.local_identity {P e : ℕ} {t : ℤ} (hp : Nat.Prime P) (he : 0 < e) (ht : PaperII.Columns.Exact (↑P) e t)
+  {M : ℕ} (hM : 2 ≤ M) :
+  ↑P ^ (e * M) * PaperII.Columns.prob (P ^ (e * M)) (P ^ (e * M)) t (2 * M) PaperII.Columns.idBlock =
+    PaperII.Paths.W e (1 - (↑P)⁻¹) (↑P)⁻¹ (2 * M) 0
+'PaperII.Columns.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.prob_crt {D E : ℕ} (hd : 0 < D) (he : 0 < E) (hc : D.Coprime E) (t : ℤ) (n : ℕ)
+  (G : PaperII.Columns.Block) :
+  PaperII.Columns.prob (D * E) (D * E) t n G = PaperII.Columns.prob D D t n G * PaperII.Columns.prob E E t n G
+'PaperII.Columns.prob_crt' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.exact_gain {M t : ℕ} (ht : 0 < t) (hM : 2 ≤ M) :
+  PaperII.Columns.Dval t M = ∏ p ∈ t.primeFactors, PaperII.Columns.localW p (t.factorization p) M ∧
+    1 ≤ PaperII.Columns.Dval t M
+'PaperII.Columns.exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.local_period {P N n m e h : ℕ} {t x y : ℤ} {g : PaperII.Columns.Block} (hp : Nat.Prime P) (hN : e < N)
+  (ht : PaperII.Columns.Exact (↑P) e t) (hg : PaperII.Columns.Exact (↑P) h g.det) (hm : h + e * (n + 1) = 2 * m)
+  (hxy : x ≡ y [ZMOD ↑P ^ (e + 1)]) :
+  PaperII.Columns.prob (P ^ N) (P ^ m) t n (g.push t x) = PaperII.Columns.prob (P ^ N) (P ^ m) t n (g.push t y)
+'PaperII.Columns.local_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.completion_period {n t M : ℕ} {x y : ℤ} {g : PaperII.Columns.Block} (ht : 0 < t) (hM : 2 ≤ M)
+  (hg : PaperII.Columns.Budget t M (n + 1) g) (hxy : x ≡ y [ZMOD ↑t ^ 2]) :
+  PaperII.Columns.prob (t ^ M) (t ^ M) (↑t) n (g.push (↑t) x) =
+    PaperII.Columns.prob (t ^ M) (t ^ M) (↑t) n (g.push (↑t) y)
+'PaperII.Columns.completion_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.mass_initial {s t M : ℕ} {a b : ℝ} {B A : PaperII.Columns.Law} (ht : 0 < t) (hM : 2 ≤ M)
+  (hs : t.Coprime s) (hB : B.Dominates (t ^ 2) b) (hA : A.Dominates (t ^ 2) a) :
+  PaperII.Columns.Dval t M * (b * a / ↑t) ^ M ≤ PaperII.Columns.mass t M s B A M PaperII.Columns.idBlock
+'PaperII.Columns.mass_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.mass_uniform {s t : ℕ} (ht : 0 < t) (hs : t.Coprime s) (M k : ℕ) :
+  PaperII.Columns.mass t M s (PaperII.Columns.uniform (t ^ M)) (PaperII.Columns.uniform (t ^ M)) k =
+    PaperII.Columns.finish t M (2 * k)
+'PaperII.Columns.mass_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Paths.prime_rate (e p : ℕ) (he : 0 < e) (hp : 2 ≤ p) :
+  PaperII.Paths.Rates e (1 - (↑p)⁻¹) (↑p)⁻¹ (PaperII.Paths.rate e p)
+'PaperII.Paths.prime_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Paths.upper_return {e : ℕ} {f b ρ : ℝ} (r : PaperII.Paths.Rates e f b ρ) (n : ℕ) :
+  PaperII.Paths.W e f b n 0 ≤ ρ ^ n
+'PaperII.Paths.upper_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Paths.growth (p e M : ℕ) (hp : 2 ≤ p) (he : 0 < e) (hM : 3 ≤ M) :
+  have f := 1 - (↑p)⁻¹;
+  have n := 2 * M - 4;
+  have totalReturn := PaperII.Paths.W e f (↑p)⁻¹ (2 * M) 0;
+  f ^ 2 * PaperII.Paths.rate e p ^ n / (2 * ↑n * (↑n * ↑e + 1)) ≤ totalReturn ∧
+    totalReturn ≤ PaperII.Paths.rate e p ^ (2 * M)
+'PaperII.Paths.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Residues.residue_bound {T R : ℕ} {ρ β b : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 4) (hb : 0 < β) (hT : 0 < T)
+  (h : b * β ≤ 2 * PaperII.Residues.tail T R β) :
+  PaperII.Columns.Lower (PaperII.Residues.choices ρ R) (PaperII.Residues.weight ρ β) T (b / ρ)
+'PaperII.Residues.residue_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Residues.tail_bound {t u R z : ℕ} {y b : ℝ} (ht : 0 < t) (hu : t ≤ 2 ^ u) (hz : 0 < z) (hy : y < 1)
+  (hz' : b + 4 * ↑u + 6 ≤ ↑z * y) (hR : 1 ≤ 4 ^ R * (1 - y) ^ z) :
+  b * (2 / ↑z) ≤ 2 * PaperII.Residues.tail (t ^ 2) R (2 / ↑z)
+'PaperII.Residues.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Residues.block_bound {R : ℕ} {β b : ℝ} {t s M : ℕ} (ht : 0 < t) (hs : 0 < s) (hst : s < 4 * t)
+  (hc : t.Coprime s) (hM : 2 ≤ M) (hb : 0 < β) (hbp : 0 ≤ b) (h : b * β ≤ 2 * PaperII.Residues.tail (t ^ 2) R β) :
+  PaperII.Columns.Dval t M * (b ^ 2 / ↑s) ^ M ≤
+    PaperII.Columns.mass t M s (PaperII.Residues.law 1 β R) (PaperII.Residues.law (↑s / ↑t) β R) M
+      PaperII.Columns.idBlock
+'PaperII.Residues.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Blocks.F_pair (s t : ℕ) (ht : 0 < t) (j i : ℤ) :
+  PaperII.Blocks.F (↑t) j * PaperII.Blocks.F (↑t) (↑s * i) = ↑t • (PaperII.Blocks.upper ↑j * LU.A (↑i * (↑s / ↑t)))
+'PaperII.Blocks.F_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Blocks.integral_iff (s t : ℕ) (ht : 0 < t) (ps : PaperII.Blocks.Pairs) :
+  PaperII.Columns.Divides (↑(t ^ List.length ps)) (PaperII.Blocks.pushPairs s t PaperII.Columns.idBlock ps) ↔
+    LU.Den t 0 (LU.eval (↑s / ↑t) (PaperII.Blocks.word ps))
+'PaperII.Blocks.integral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Blocks.probability_eq {s t : ℕ} (ht : 0 < t) (hc : t.Coprime s) (M : ℕ) (o : Bool) :
+  PaperII.Blocks.probability s t M o = PaperII.Columns.prob (t ^ M) (t ^ M) (↑t) (2 * M) PaperII.Columns.idBlock
+'PaperII.Blocks.probability_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Blocks.exact_return {s t M : ℕ} (ht : 0 < t) (hc : t.Coprime s) (hM : 2 ≤ M) (o : Bool) :
+  ↑t ^ M * PaperII.Blocks.probability s t M o = ∏ p ∈ t.primeFactors, PaperII.Columns.localW p (t.factorization p) M ∧
+    1 ≤ ↑t ^ M * PaperII.Blocks.probability s t M o
+'PaperII.Blocks.exact_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Blocks.block_mass {s t M u R z : ℕ} {b y : ℝ} (ht : 0 < t) (hs : 0 < s) (hst : s < 4 * t) (hc : t.Coprime s)
+  (hM : 2 ≤ M) (hu : t ≤ 2 ^ u) (hz : 0 < z) (hy : y < 1) (hz' : b + 4 * ↑u + 6 ≤ ↑z * y) (hR : 1 ≤ 4 ^ R * (1 - y) ^ z)
+  (hbp : 0 ≤ b) (hbmin : ↑s ^ M ≤ b ^ (2 * M) * PaperII.Columns.Dval t M) (o : Bool) :
+  1 ≤ ∑ ps ∈ PaperII.Blocks.family s t M R o, PaperII.Blocks.size (↑s / ↑t) ps ^ (-1 - 2 / ↑z)
+'PaperII.Blocks.block_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Blocks.family_size {s t M R : ℕ} {ps : PaperII.Blocks.Pairs} {o : Bool} (hs : 0 < s) (ht : 0 < t)
+  (hst : s < 4 * t) (h : ps ∈ PaperII.Blocks.family s t M R o) :
+  2 ^ (2 * M) ≤ PaperII.Blocks.size (↑s / ↑t) ps ∧ PaperII.Blocks.size (↑s / ↑t) ps ≤ 2 ^ (M * (2 * R + 2))
+'PaperII.Blocks.family_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Blocks.ordered_small {q : ℝ} (hq : 0 ≤ q) (o : Bool) (ps : PaperII.Blocks.Pairs) :
+  PaperII.Blocks.Small (PaperII.Blocks.size q ps) (LU.eval q (PaperII.Blocks.ordered o ps))
+'PaperII.Blocks.ordered_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Blocks.suffix_injective {s t M R : ℕ} {o : Bool} {l k : PaperII.Blocks.Chain} {u v : LU.Word} (ht : 0 < t)
+  (hs : 0 < s) (hM : 0 < M) {c : PaperII.Blocks.Pairs → ℝ} {n : ℕ} {x : ℝ}
+  (hl : l ∈ PaperII.Stop.leaves (PaperII.Blocks.family s t M R o) c n x)
+  (hk : k ∈ PaperII.Stop.leaves (PaperII.Blocks.family s t M R o) c n x)
+  (hu : PaperII.Runs.Separate u (PaperII.Blocks.encode o l)) (hv : PaperII.Runs.Separate v (PaperII.Blocks.encode o k))
+  (he : u ++ PaperII.Blocks.encode o l = v ++ PaperII.Blocks.encode o k) : l = k ∧ u = v
+'PaperII.Blocks.suffix_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Runs.σ_subadd (u v : LU.Word) : PaperII.Runs.σ (u ++ v) ≤ PaperII.Runs.σ u + PaperII.Runs.σ v
+'PaperII.Runs.σ_subadd' depends on axioms: [propext, Quot.sound]
+PaperII.Runs.visit {u v w : LU.Word} (hr : LU.Reduced (u ++ v)) (hw : LU.freeWord w = LU.freeWord (u ++ v)) :
+  ∃ x y, w = x ++ y ∧ LU.freeWord x = LU.freeWord u ∧ LU.freeWord y = LU.freeWord v
+'PaperII.Runs.visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Cost.subadd {M : ℕ} (s t : ℕ) (hM : 0 < M) (u v : LU.Word) :
+  PaperII.Cost.cost s t M (u ++ v) ≤ PaperII.Cost.cost s t M u + PaperII.Cost.cost s t M v
+'PaperII.Cost.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Cost.inverted {M : ℕ} (s t : ℕ) (hM : 0 < M) (w : LU.Word) :
+  PaperII.Cost.cost s t M (LU.invWord w) = PaperII.Cost.cost s t M w
+'PaperII.Cost.inverted' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Cost.length_bound {M : ℕ} (s t : ℕ) (hM : 0 < M) (w : LU.Word) : PaperII.Cost.cost s t M w ≤ List.length w
+'PaperII.Cost.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Cost.denominator {t M : ℕ} (s : ℕ) (ht : 0 < t) (hM : 0 < M) (w : LU.Word) :
+  LU.Den t (PaperII.Cost.cost s t M w) (LU.eval (↑s / ↑t) w)
+'PaperII.Cost.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Cost.cut {M : ℕ} {u v : LU.Word} (s t : ℕ) (hM : 0 < M) (hr : LU.Reduced (u ++ v)) :
+  PaperII.Cost.cost s t M u + PaperII.Cost.cost s t M v ≤ PaperII.Cost.cost s t M (u ++ v) + (M + 1)
+'PaperII.Cost.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Cost.free_chain {s t M R : ℕ} (ht : 0 < t) (hs : 0 < s) (hM : 0 < M) {o : Bool} {l : PaperII.Blocks.Chain}
+  (ha : ∀ p ∈ l, p ∈ PaperII.Blocks.family s t M R o) : PaperII.Cost.cost s t M (PaperII.Blocks.encode o l) = 0
+'PaperII.Cost.free_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Stop.prefix_free {α : Type} [DecidableEq α] {S : Finset α} {c : α → ℝ} {n : ℕ} {x : ℝ} {u v : List α}
+  (hu : u ∈ PaperII.Stop.leaves S c n x) (hv : u ++ v ∈ PaperII.Stop.leaves S c n x) : v = []
+'PaperII.Stop.prefix_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Stop.leaf_cost {α : Type} [DecidableEq α] {S : Finset α} {c : α → ℝ} {W C M : ℕ} {l : List α} (hW : 0 < W)
+  (hM : 0 < M) (hlo : ∀ a ∈ S, 2 ^ (2 * M) ≤ c a) (hhi : ∀ a ∈ S, c a ≤ 2 ^ C)
+  (hl : l ∈ PaperII.Stop.leaves S c W (2 ^ W)) :
+  2 ^ W ≤ PaperII.Stop.value c l ∧ PaperII.Stop.value c l < 2 ^ (W + C) ∧ 2 * M * l.length < W + 2 * M
+'PaperII.Stop.leaf_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Stop.leaf_number {α : Type} [DecidableEq α] {S : Finset α} {c : α → ℝ} {β : ℝ} (hβ : 0 ≤ β)
+  (hc : ∀ a ∈ S, 2 ≤ c a) (hs : 1 ≤ ∑ a ∈ S, c a ^ (-1 - β)) (W : ℕ) :
+  (2 ^ W) ^ (1 + β) ≤ ↑(PaperII.Stop.leaves S c W (2 ^ W)).card
+'PaperII.Stop.leaf_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Suffix.second {s t M R z W : ℕ} (hp : PaperII.Suffix.Parameters s t M R z) (hW : 0 < W) (o : Bool) :
+  PaperII.Suffix.Second s t M R z W o (PaperII.Suffix.tails s t M R W o)
+'PaperII.Suffix.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Budgets.impossible {P : ℕ → PaperII.Budgets.States} {I J : ℕ} {u g h r β A η L y₀ : ℝ} (hu : 1 ≤ u) (hg : 0 < g)
+  (hh : 0 ≤ h) (hr : 4 ≤ r) (hb : 0 ≤ β) (hA : 1 ≤ A) (hL : 0 ≤ L) (hs : 7 * r / 16 ≤ y₀) (h₀ : P 0 (4 * h * r) y₀)
+  (hI : 128 * u ^ 2 * (h + 1) ≤ (1 + g * β) ^ I) (hJ : (2 * u + 1) / g + 1 / u ≤ A ^ J)
+  (ht : (2 * u + 1) / g + 1 / u ≤ 7) (loss : ↑(I + J) * L ≤ r / 8) (cost : ↑(I + J) * η ≤ r)
+  (br₁ : ∀ i < I, PaperII.Budgets.Branch (P i) (P (i + 1)) (1 + g * β) β η L)
+  (br₂ : ∀ j < J, PaperII.Budgets.Branch (P (I + j)) (P (I + (j + 1))) A 0 η L)
+  (grid : ∀ (x y : ℝ), P (I + J) x y → y ≤ (2 * u + 1) * x + (11 + u)) : False
+'PaperII.Budgets.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.finite (s t M : ℕ) (y : ℝ) (hs : 0 < s) (ht : 0 < t) (hc : s.Coprime t) (hst : s < 4 * t) (hM : 2 ≤ M)
+  (hy : 1 / 2 ≤ y) (hy' : y < 1) :
+  have p := PaperII.Quota.setup s t M y;
+  ∃ x, x ≠ [] ∧ LU.Reduced x ∧ LU.eval (↑s / ↑t) x = 1 ∧ List.length x ≤ 2 * p.d p.N ∧ PaperII.Runs.σ x ≤ 2 * p.f p.N
+'PaperII.Quota.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.tune {s t M : ℕ} {y : ℝ} (h : PaperII.Quota.Inputs s t M y) : (PaperII.Quota.setup s t M y).Tuned
+'PaperII.Quota.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.seed_least {t M : ℕ} (s : ℕ) (ht : 0 < t) (hM : 2 ≤ M) :
+  IsLeast {b | PaperII.Quota.ScaleOK s t M b} (PaperII.Quota.seed s t M)
+'PaperII.Quota.seed_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.bits_iff {n : ℕ} (hn : 0 < n) (u : ℕ) : PaperII.Quota.bits n ≤ u ↔ n ≤ 2 ^ u
+'PaperII.Quota.bits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.tuned_gain {s t m u v b T R : ℕ} (hs : 0 < s) (hu : 2 ^ u ≤ 2 * t) (hm : t ≤ 2 * m * s) (hT : 0 < T)
+  (hb : s ≤ b ^ 2 * T ^ 2) (hr : 256 * s ^ 2 ≤ R ^ 4 * t) (hr' : 4 * b ≤ R * (1 + v)) :
+  2 ^ (2 + PaperII.Quota.gain u v T) ≤ m * R ^ 2
+'PaperII.Quota.tuned_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.height_bounds {s t u : ℕ} (ht : 0 < t) (hs : s < 4 * t) (hu : t ≤ 2 ^ u) :
+  80 ≤ ↑(PaperII.Quota.height s t) * √(4 - ↑s / ↑t) ∧ PaperII.Quota.height s t + 1 ≤ 2 ^ (7 + u)
+'PaperII.Quota.height_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.radius_iff {y : ℝ} {R₀ z R : ℕ} (hy' : y < 1) :
+  PaperII.Quota.radius R₀ z y ≤ R ↔ R₀ ≤ R ∧ 1 ≤ 4 ^ R * (1 - y) ^ z
+'PaperII.Quota.radius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.rounds_iff {a x : ℝ} (ha : 1 < a) (hx : 0 < x) (j : ℕ) : PaperII.Quota.rounds a x ≤ j ↔ x ≤ a ^ j
+'PaperII.Quota.rounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.gain_lower {t : ℕ} (ht : 0 < t) :
+  ↑(PaperII.Quota.tau₀ t) * ∏ p ∈ t.primeFactors, (1 - (↑p)⁻¹) ≤ PaperII.Quota.Δ t
+'PaperII.Quota.gain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.gain_le {t : ℕ} (ht : 0 < t) : PaperII.Quota.Δ t ≤ ↑(PaperII.Quota.tau₀ t)
+'PaperII.Quota.gain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.product_le {t M : ℕ} (ht : 0 < t) (hM : 2 ≤ M) : PaperII.Columns.Dval t M ≤ PaperII.Quota.Δ t ^ (2 * M)
+'PaperII.Quota.product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.log_Z {w : ℕ} (hw : 0 < w) : PaperII.Quota.L ↑(PaperII.Quota.Z w) = PaperII.Quota.L ↑w + 2 * ↑w + 3
+'PaperII.Quota.log_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.energy {α : Type} {n : ℕ} (A : Finset α) (f : α → Fin n) : A.card ^ 2 ≤ n * (PaperII.Quota.same A f).card
+'PaperII.Quota.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.off_count {α β : Type} [DecidableEq α] {n b : ℕ} [DecidableEq β] (U : Finset α) (D : Finset β)
+  (f : α × β → Fin n) (h : ∀ u ∈ U, ∀ v ∈ D, {w ∈ D | f (u, w) = f (u, v)}.card ≤ b)
+  (hb : 2 * n * b ≤ U.card * D.card) : (U.card * D.card) ^ 2 ≤ 2 * n * (PaperII.Quota.off U D f).card
+'PaperII.Quota.off_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.integral_choices {t z : ℕ} {U D : Finset LU.Word} {q : ℝ} (ht : 0 < t)
+  (hd : ∀ v ∈ D, LU.Den t 0 (LU.eval q v)) (hi : Set.InjOn (LU.eval q) ↑D) {lab : PaperII.Quota.Ext → Fin z}
+  (h : PaperII.Quota.Labelled U D q lab) (x : LU.Word) (hx : x ∈ U) (v : LU.Word) (hv : v ∈ D) :
+  {y ∈ D | lab (x, y) = lab (x, v)}.card ≤ 2 ^ 14
+'PaperII.Quota.integral_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.recovered {s t M a c w b d f n z r l d' f' : ℕ} {U D : Finset LU.Word} {lab : PaperII.Quota.Ext → Fin z}
+  {o : Bool} {S : Finset PaperII.Quota.Pair} (hM : 0 < M) (hu : PaperII.Quota.Pool s t M d f n U)
+  (hU : PaperII.Quota.Fixed U l o) (ht : PaperII.Quota.Tails s t M a c w b o D) (hd : 2 * d ≤ d') (hf : 2 * f ≤ f')
+  (hs : S.Nonempty) (hm : S ⊆ PaperII.Quota.off U D lab)
+  (hr : ∀ p ∈ S, PaperII.Cost.cost s t M (PaperII.Quota.pre p) = r) :
+  ∃ A, PaperII.Quota.Pool s t M d' f' (2 * r) A ∧ S.card ≤ (Finset.image PaperII.Quota.Y S).card * (2 ^ 13 * A.card)
+'PaperII.Quota.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.raw_gain {s t M a c w b d f n l d' f' : ℕ} {U D : Finset LU.Word} {o : Bool} (hM : 0 < M)
+  (hu : PaperII.Quota.Pool s t M d f n U) (hU : PaperII.Quota.Fixed U l o) (ht : PaperII.Quota.Tails s t M a c w b o D)
+  (hd : 2 * (d + a) ≤ d') (hf : 2 * (f + c) ≤ f') (hw : 0 < w) {F : PaperII.Quota.Ext → Fin (PaperII.Quota.Z w)}
+  (hb : PaperII.Quota.Labelled U D (↑s / ↑t) F)
+  (hc : (U.card * D.card) ^ 2 ≤ 2 * PaperII.Quota.Z w * (PaperII.Quota.off U D F).card) :
+  ∃ r ≤ n + (M + 1),
+    ∃ A B,
+      PaperII.Quota.Pool s t M d' f' (2 * r) A ∧
+        PaperII.Quota.Pool s t M d' f' (2 * (n + (M + 1) - r) + 2 * b) B ∧
+          2 * PaperII.Quota.L ↑U.card + 2 * PaperII.Quota.L ↑D.card - 2 * ↑w - 17 - PaperII.Quota.L ↑w -
+              PaperII.Quota.L ↑d ≤
+            PaperII.Quota.L ↑A.card + PaperII.Quota.L ↑B.card
+'PaperII.Quota.raw_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.trade {s t M a c w b d f n l d' f' : ℕ} {U D : Finset LU.Word} {o : Bool} (hM : 0 < M)
+  (hu : PaperII.Quota.Pool s t M d f n U) (hU : PaperII.Quota.Fixed U l o) (ht : PaperII.Quota.Tails s t M a c w b o D)
+  (hd : 2 * (d + a) ≤ d') (hf : 2 * (f + c) ≤ f') (hw : 0 < w)
+  (h :
+    PaperII.Quota.L ↑(PaperII.Quota.Z w) + 1 ≤ PaperII.Quota.L ↑U.card ∨
+      PaperII.Quota.L ↑(PaperII.Quota.Z w) + 15 ≤ PaperII.Quota.L ↑U.card + PaperII.Quota.L ↑D.card ∧
+        (∀ v ∈ D, LU.Den t 0 (LU.eval (↑s / ↑t) v)) ∧ 0 < t ∧ ¬PaperII.Quota.Cert (↑s / ↑t) d' f') :
+  PaperII.Quota.Trade s t M d' f' n b
+    (2 * PaperII.Quota.L ↑U.card + 2 * PaperII.Quota.L ↑D.card - 2 * ↑w - 17 - PaperII.Quota.L ↑w - PaperII.Quota.L ↑d)
+'PaperII.Quota.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.first_step {s t M d f n d' f' R₀ R u E N N' V g : ℕ} {A : Finset LU.Word}
+  (h : PaperII.Quota.FirstInput s t M R₀ R g u V E) (ha : PaperII.Quota.Pool s t M d f n A) (htu : t ≤ 2 ^ u)
+  (hn : n + 2 * (M + 1) ≤ N) (hn' : 3 * N ≤ N') (room : PaperII.Quota.Room d f d' f' u N ((t + 1) * 2 ^ R))
+  (hc : ¬PaperII.Quota.Cert (↑s / ↑t) d f) :
+  PaperII.Quota.Step s t M d' f' N' n (1 / ↑E * PaperII.Quota.L ↑A.card)
+    ((1 + ↑g * (1 / ↑E)) * PaperII.Quota.L ↑A.card - (4 * ↑V + 50 + 5 * PaperII.Quota.L ↑d))
+'PaperII.Quota.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.second_step {s t M d f n d' f' R u N N' V z C : ℕ} {A : Finset LU.Word} {β : ℝ}
+  (hp : PaperII.Suffix.Parameters s t M R z) (hb : β = 2 / ↑z) (hb' : β ≤ 1 / 2) (hC : C = M * (2 * R + 2)) (hV : C ≤ V)
+  (hu : 1 ≤ u) (ha : PaperII.Quota.Pool s t M d f n A) (htu : t ≤ 2 ^ u) (hn : n + 2 * (M + 1) ≤ N) (hn' : 2 * N ≤ N')
+  (room : PaperII.Quota.Room d f d' f' u N ((t + 1) * 2 ^ R)) (hc : ¬PaperII.Quota.Cert (↑s / ↑t) d f)
+  (hc' : ¬PaperII.Quota.Cert (↑s / ↑t) d' f') :
+  PaperII.Quota.Step s t M d' f' N' n 0 ((1 - β)⁻¹ * PaperII.Quota.L ↑A.card - (4 * ↑V + 50 + 5 * PaperII.Quota.L ↑d))
+'PaperII.Quota.second_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.Tuned.round_bounds {p : PaperII.Quota.Data} (h : p.Tuned) :
+  p.I ≤ 217 * p.V₀ ∧ ↑p.J ≤ ↑p.z / 2 * Real.log p.τ + 1 ∧ p.J ≤ 2 * p.z ∧ p.N ≤ 220 * p.V
+'PaperII.Quota.Data.Tuned.round_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.Tuned.explicit_logs {p : PaperII.Quota.Data} (h : p.Tuned) :
+  have b := 2 * 217 * ↑p.V₀ + ↑p.z / 2 * Real.log p.τ + 3 * ↑p.u + 3 * PaperII.Quota.L ↑p.V + 45;
+  PaperII.Quota.L ↑(2 * p.d p.N) ≤ b + ↑p.R ∧ PaperII.Quota.L ↑(2 * p.f p.N) ≤ b
+'PaperII.Quota.Data.Tuned.explicit_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.Tuned.certificate {p : PaperII.Quota.Data} (h : p.Tuned) :
+  ∃ x, x ≠ [] ∧ LU.Reduced x ∧ LU.eval p.q x = 1 ∧ List.length x ≤ 2 * p.d p.N ∧ PaperII.Runs.σ x ≤ 2 * p.f p.N
+'PaperII.Quota.Data.Tuned.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.Basic.branch₁ {p : PaperII.Quota.Data} (h : p.Basic) (hn : ¬p.found p.N) (i : ℕ) (hi : i < p.I) :
+  PaperII.Budgets.Branch (p.state i) (p.state (i + 1)) p.factor (1 / ↑p.E) (↑p.η) (p.loss i)
+'PaperII.Quota.Data.Basic.branch₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.Basic.branch₂ {p : PaperII.Quota.Data} (h : p.Basic) (hn : ¬p.found p.N) (i : ℕ) (hi : p.I ≤ i)
+  (hi' : i < p.N) : PaperII.Budgets.Branch (p.state i) (p.state (i + 1)) p.α 0 (↑p.η) (p.loss i)
+'PaperII.Quota.Data.Basic.branch₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.Basic.bounded_loss {p : PaperII.Quota.Data} (h : p.Basic) (hh : p.h + 1 ≤ 2 ^ (7 + p.u))
+  (hn : p.N ≤ 220 * p.V) (i : ℕ) (hi : i < p.N) : p.loss i ≤ 3400 * ↑p.V
+'PaperII.Quota.Data.Basic.bounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.Basic.global {p : PaperII.Quota.Data} (h : p.Basic) {L₀ : ℝ} (hl : 0 ≤ L₀)
+  (hsmall : ∀ i < p.N, p.loss i ≤ L₀) (hL : ↑p.N * L₀ ≤ ↑p.r / 8) (heta : p.N * p.η ≤ p.r) : p.found p.N
+'PaperII.Quota.Data.Basic.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Start.near (x : ℝ) {h : ℕ} (hh : 0 < h) : ∃ m, 0 < m ∧ m ≤ h ∧ |Real.sin (↑m * x)| * ↑h ≤ 10 / 3
+'PaperII.Start.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Start.elliptic {q : ℝ} (hq : 0 < q) (hq' : q < 4) {h : ℕ} (hh : 80 ≤ ↑h * √(4 - q)) :
+  ∃ m,
+    0 < m ∧
+      m ≤ h ∧
+        PaperII.Blocks.Small (7 / 6) (PaperII.Start.scale (√q) (LU.P q ^ m)) ∧
+          PaperII.Blocks.Small (7 / 6) (PaperII.Start.scale (√q) (LU.Q q ^ m))
+'PaperII.Start.elliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Start.starting {s t M u V h r : ℕ} (hs : 0 < s) (ht : 0 < t) (hM : 0 < M) (hu : t ≤ 2 ^ u) (hq : ↑s / ↑t < 4)
+  (hh : 80 ≤ ↑h * √(4 - ↑s / ↑t)) (hV : 1 ≤ V) (hu' : u ≤ V) (hr : r = 2 ^ 23 * V ^ 2) :
+  ∃ D,
+    7 * ↑r / 16 ≤ PaperII.Quota.L ↑D.card ∧
+      ∀ x ∈ D,
+        LU.Reduced x ∧
+          LU.Bound 10 (LU.eval (↑s / ↑t) x) ∧
+            List.length x ≤ 4 * h * r ∧ PaperII.Runs.σ x ≤ 4 * h * r ∧ PaperII.Cost.cost s t M x ≤ 4 * h * r
+'PaperII.Start.starting' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Grid.grid {s t M n u : ℕ} {A : Finset LU.Word} (ht : 0 < t) (hu : 1 ≤ u) (htu : t ≤ 2 ^ u) (hM : 0 < M)
+  (hb : ∀ w ∈ A, LU.Bound 10 (LU.eval (↑s / ↑t) w)) (hc : ∀ w ∈ A, PaperII.Cost.cost s t M w ≤ n)
+  (hi : Set.InjOn (LU.eval (↑s / ↑t)) ↑A) :
+  A.card ≤ 2 ^ (4 * u * (n + 4)) ∧ ↑A.card ≤ 2 ^ ((2 * u + 1) * n + 11) * (1 + ↑u)
+'PaperII.Grid.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.RealBoxes.boxes (w : ℕ) (hw : 0 < w) :
+  ∃ f,
+    ∀ (X Y : LU.Mat),
+      Matrix.det X = 1 →
+        Matrix.det Y = 1 → LU.Bound (2 ^ w) X → LU.Bound (2 ^ w) Y → f X = f Y → LU.Bound 10 (LU.adj Y * X)
+'PaperII.RealBoxes.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.RealBoxes.boxes_right (w : ℕ) (hw : 0 < w) :
+  ∃ f,
+    ∀ (X Y : LU.Mat),
+      Matrix.det X = 1 →
+        Matrix.det Y = 1 → LU.Bound (2 ^ w) X → LU.Bound (2 ^ w) Y → f X = f Y → LU.Bound 10 (X * LU.adj Y)
+'PaperII.RealBoxes.boxes_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Levels.first {s t M m R L k g : ℕ} (ht : 0 < t) (hs : 0 < s) (hst : s < 4 * t) (hM : 0 < M) (hm : 0 < m)
+  (hmt : m ≤ t) (hc : m = 1 ∨ ↑s / ↑t * ↑m ≤ 1) (hR : 0 < R) (hL : R ≤ L) (hg : 2 ^ (2 + g) ≤ m * R ^ 2) (hk : 0 < k)
+  (o : Bool) : ∃ d D, PaperII.Levels.First s t M R L k g d o D
+'PaperII.Levels.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.uniform {y : ℝ} (hy : 1 / 2 ≤ y) (hy' : y < 1) :
+  Filter.Tendsto (fun t => PaperII.Quota.lettersRate t y) Filter.atTop (nhds (PaperII.Quota.constant y)) ∧
+    Filter.Tendsto (fun t => PaperII.Quota.runsRate t (PaperII.Quota.moving t)) Filter.atTop (nhds (Real.log 2 / 2)) ∧
+      ∀ᶠ (t : ℕ) in Filter.atTop,
+        ∀ (s : ℕ),
+          0 < s →
+            s.Coprime t →
+              s < 4 * t →
+                ∀ (q : ℚ),
+                  |q| = ↑s / ↑t →
+                    (∃ w,
+                        PaperII.Quota.Relation q w ∧
+                          PaperII.Quota.L ↑(List.length w) ≤
+                            PaperII.Quota.lettersRate t y * PaperII.Quota.scaleX s t +
+                              (7610 + 12 * PaperII.Quota.stretch y) * PaperII.Quota.L (2 * ↑t)) ∧
+                      ∃ w,
+                        PaperII.Quota.Relation q w ∧
+                          PaperII.Quota.L ↑(PaperII.Runs.σ w) ≤
+                            PaperII.Quota.runsRate t (PaperII.Quota.moving t) * PaperII.Quota.scaleX s t +
+                              7600 * PaperII.Quota.L (2 * ↑t)
+'PaperII.Quota.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.worst_case {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (t : ℕ) in Filter.atTop,
+    ∀ (s : ℕ),
+      0 < s →
+        s.Coprime t →
+          s < 4 * t →
+            ∀ (q : ℚ),
+              |q| = ↑s / ↑t →
+                (∃ w, PaperII.Quota.Relation q w ∧ ↑(List.length w) ≤ 2 ^ ((PaperII.Quota.cStar + ε) * √↑t)) ∧
+                  ∃ w, PaperII.Quota.Relation q w ∧ ↑(PaperII.Runs.σ w) ≤ 2 ^ ((Real.log 2 / 2 + ε) * √↑t)
+'PaperII.Quota.worst_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.choice_four_sevenths : PaperII.Quota.constant (4 / 7) = PaperII.Quota.cStar
+'PaperII.Quota.choice_four_sevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.odd_list {s t M : ℕ} {y : ℝ} (h : PaperII.Quota.Inputs s t M y) (q : ℚ) (he : |q| = ↑s / ↑t) :
+  have p := PaperII.Quota.setup s t M y;
+  ∃ ns,
+    LU.Continuant.Nonzero ns ∧
+      ns.length % 2 = 1 ∧
+        5 ≤ ns.length ∧
+          ns.length ≤ 2 * p.f p.N - 1 ∧
+            LU.Continuant.weight ns ≤ 2 * p.d p.N - 1 ∧
+              ∀ (ξ : ℂ), ξ ^ 2 = -↑q → Polynomial.eval₂ (Int.castRingHom ℂ) ξ (LU.Continuant.K ns) = 0
+'PaperII.Quota.odd_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.signed_finite {s t M : ℕ} {y : ℝ} (h : PaperII.Quota.Inputs s t M y) (q : ℚ) (he : |q| = ↑s / ↑t) :
+  have p := PaperII.Quota.setup s t M y;
+  ∃ x, x ≠ [] ∧ LU.Reduced x ∧ LU.eval (↑q) x = 1 ∧ List.length x ≤ 2 * p.d p.N ∧ PaperII.Runs.σ x ≤ 2 * p.f p.N
+'PaperII.Quota.signed_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Stable.word {s t : ℕ} {y : ℝ} (h : PaperII.Quota.Stable t y) (hs : 0 < s) (hc : s.Coprime t)
+  (hst : s < 4 * t) (q : ℚ) (he : |q| = ↑s / ↑t) :
+  ∃ w,
+    PaperII.Quota.Relation q w ∧
+      PaperII.Quota.L ↑(List.length w) ≤
+          PaperII.Quota.lettersRate t y * PaperII.Quota.scaleX s t +
+            (7610 + 12 * PaperII.Quota.stretch y) * PaperII.Quota.L (2 * ↑t) ∧
+        PaperII.Quota.L ↑(PaperII.Runs.σ w) ≤
+          PaperII.Quota.runsRate t y * PaperII.Quota.scaleX s t + 7600 * PaperII.Quota.L (2 * ↑t)
+'PaperII.Quota.Stable.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Stable.budget {s t : ℕ} {y : ℝ} (h : PaperII.Quota.Stable t y) (hs : 0 < s) (hc : s.Coprime t)
+  (hst : s < 4 * t) :
+  have p := PaperII.Quota.plan s t y;
+  PaperII.Quota.L ↑(2 * p.d p.N) ≤
+      PaperII.Quota.lettersRate t y * PaperII.Quota.scaleX s t +
+        (7610 + 12 * PaperII.Quota.stretch y) * ↑(PaperII.Quota.U t) ∧
+    PaperII.Quota.L ↑(2 * p.f p.N) ≤ PaperII.Quota.runsRate t y * PaperII.Quota.scaleX s t + 7600 * ↑(PaperII.Quota.U t)
+'PaperII.Quota.Stable.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Stable.volume {s t : ℕ} {y : ℝ} (h : PaperII.Quota.Stable t y) (hs : 0 < s) (hc : s.Coprime t)
+  (hst : s < 4 * t) : PaperII.Quota.L ↑(PaperII.Quota.plan s t y).V ≤ 14 * ↑(PaperII.Quota.U t)
+'PaperII.Quota.Stable.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.tau_cap {s t : ℕ} {y : ℝ} {M : ℕ} (h : PaperII.Quota.Inputs s t M y) (hr : 0 < PaperII.Quota.relative t) :
+  (PaperII.Quota.setup s t M y).τ ≤ PaperII.Quota.cap t
+'PaperII.Quota.tau_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.relative_le {s t : ℕ} (hs : 0 < s) (ht : 0 < t) (hst : s < 4 * t) :
+  PaperII.Quota.relative t * ↑(PaperII.Quota.U t) ≤
+    ↑(PaperII.Quota.gain (PaperII.Quota.U t) (PaperII.Quota.bits s) (PaperII.Quota.tau₀ t))
+'PaperII.Quota.relative_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.level_upper {s t : ℕ} (hs : 0 < s) (ht : 0 < t) :
+  ↑(PaperII.Quota.level s t (PaperII.Quota.bits s) (PaperII.Quota.seed s t (PaperII.Quota.order (PaperII.Quota.U t)))) ≤
+    PaperII.Quota.levelRate t * PaperII.Quota.scaleX s t + 8 * ↑(PaperII.Quota.U t)
+'PaperII.Quota.level_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.window_upper {s t : ℕ} {y : ℝ} (hs : 0 < s) (ht : 0 < t) (hy : 1 / 2 ≤ y) :
+  ↑(PaperII.Quota.window (PaperII.Quota.seed s t (PaperII.Quota.order (PaperII.Quota.U t))) (PaperII.Quota.U t) y) ≤
+    PaperII.Quota.dilation (PaperII.Quota.U t) / y * PaperII.Quota.scaleX s t + 23 * ↑(PaperII.Quota.U t)
+'PaperII.Quota.window_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.radius_upper {y : ℝ} (hy : 1 / 2 ≤ y) (hy' : y < 1) (a b : ℕ) :
+  ↑(PaperII.Quota.radius a b y) ≤ ↑a + ↑b / 2 * PaperII.Quota.stretch y + 1
+'PaperII.Quota.radius_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.small_ratio {s t : ℕ} (hs : 0 < s) (ht : 0 < t) :
+  ↑(PaperII.Quota.seed s t (PaperII.Quota.order (PaperII.Quota.U t))) / (1 + ↑(PaperII.Quota.bits s)) ≤
+    PaperII.Quota.dilation (PaperII.Quota.U t) / (1 + PaperII.Quota.L ↑(PaperII.Quota.U t)) * PaperII.Quota.scaleX s t +
+      ↑(PaperII.Quota.U t)
+'PaperII.Quota.small_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.close_seed {s t u : ℕ} (hs : 0 < s) (ht : 0 < t) (hu : t ≤ 2 ^ u) (hu' : 1 ≤ u) :
+  ↑(PaperII.Quota.seed s t (PaperII.Quota.order u)) ≤ PaperII.Quota.dilation u * PaperII.Quota.scaleX s t + 1
+'PaperII.Quota.close_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.lower_seed {t : ℕ} (s : ℕ) (ht : 0 < t) {M : ℕ} (hM : 2 ≤ M) :
+  PaperII.Quota.scaleX s t ≤ ↑(PaperII.Quota.seed s t M)
+'PaperII.Quota.lower_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.dilated {t u : ℕ} (ht : 0 < t) (hu : t ≤ 2 ^ u) (hu' : 1 ≤ u) :
+  PaperII.Quota.Δ t ^ (2 * PaperII.Quota.order u) ≤
+    PaperII.Columns.Dval t (PaperII.Quota.order u) * PaperII.Quota.dilation u ^ (2 * PaperII.Quota.order u)
+'PaperII.Quota.dilated' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.gain_product {u t : ℕ} (ht : 0 < t) (hu : t ≤ 2 ^ u) :
+  PaperII.Quota.Δ t ^ (2 * PaperII.Quota.order u) ≤
+    PaperII.Columns.Dval t (PaperII.Quota.order u) * PaperII.Quota.overhead u ^ u
+'PaperII.Quota.gain_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.local_error {p e u : ℕ} (hp : 2 ≤ p) (he : 0 < e) (hu : e ≤ u) :
+  PaperII.Paths.rate e p ^ (2 * PaperII.Quota.order u) ≤
+    PaperII.Columns.localW p e (PaperII.Quota.order u) * PaperII.Quota.overhead u
+'PaperII.Quota.local_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.exponent_limit {t u p : ℕ} (hu : t ≤ 2 ^ u) (hp : p ∈ t.primeFactors) : t.factorization p ≤ u
+'PaperII.Quota.exponent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.prime_limit {t u : ℕ} (ht : 0 < t) (hu : t ≤ 2 ^ u) : t.primeFactors.card ≤ u
+'PaperII.Quota.prime_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.divisor_split {t u : ℕ} (ht : 0 < t) (hu : t ≤ 2 ^ u) (a : ℕ) :
+  PaperII.Quota.tau₀ t ^ a ≤ (u + 1) ^ (a * 2 ^ a) * t
+'PaperII.Quota.divisor_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.divisor_log {t u : ℕ} (ht : 0 < t) (hu : t ≤ 2 ^ u) (a : ℕ) :
+  ↑a * PaperII.Quota.L ↑(PaperII.Quota.tau₀ t) ≤ ↑a * ↑(2 ^ a) * PaperII.Quota.L (↑u + 1) + ↑u
+'PaperII.Quota.divisor_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.little_tau :
+  Filter.Tendsto (fun t => PaperII.Quota.L ↑(PaperII.Quota.tau₀ t) / ↑(PaperII.Quota.U t)) Filter.atTop (nhds 0)
+'PaperII.Quota.little_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.level_error : Filter.Tendsto (fun t => PaperII.Quota.Δ t / √√↑t) Filter.atTop (nhds 0)
+'PaperII.Quota.level_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.dilation_limit :
+  Filter.Tendsto (fun t => PaperII.Quota.dilation (PaperII.Quota.U t)) Filter.atTop (nhds 1)
+'PaperII.Quota.dilation_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.levelRate_limit : Filter.Tendsto PaperII.Quota.levelRate Filter.atTop (nhds 0)
+'PaperII.Quota.levelRate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.cap_limit : Filter.Tendsto PaperII.Quota.cap Filter.atTop (nhds 2)
+'PaperII.Quota.cap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.moving_limit : Filter.Tendsto PaperII.Quota.moving Filter.atTop (nhds 1)
+'PaperII.Quota.moving_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.letters_limit {y : ℝ} (hy : 1 / 2 ≤ y) :
+  Filter.Tendsto (fun t => PaperII.Quota.lettersRate t y) Filter.atTop (nhds (PaperII.Quota.constant y))
+'PaperII.Quota.letters_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.runs_limit :
+  Filter.Tendsto (fun t => PaperII.Quota.runsRate t (PaperII.Quota.moving t)) Filter.atTop (nhds (Real.log 2 / 2))
+'PaperII.Quota.runs_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.gain_liminf {ε : ℝ} (he : 0 < ε) : ∀ᶠ (t : ℕ) in Filter.atTop, 2 - ε ≤ PaperII.Quota.Δ t
+'PaperII.Quota.gain_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.X_upper {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (t : ℕ) in Filter.atTop, ∀ s < 4 * t, PaperII.Quota.scaleX s t ≤ (1 + ε) * √↑t
+'PaperII.Quota.X_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.small_log : Filter.Tendsto (fun t => PaperII.Quota.L (2 * ↑t) / √↑t) Filter.atTop (nhds 0)
+'PaperII.Quota.small_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.compress {f : ℕ → ℝ} {c ε : ℝ} (hc : 0 < c) (hf : Filter.Tendsto f Filter.atTop (nhds c)) (he : 0 < ε)
+  (b : ℝ) :
+  ∀ᶠ (t : ℕ) in Filter.atTop, ∀ s < 4 * t, f t * PaperII.Quota.scaleX s t + b * PaperII.Quota.L (2 * ↑t) ≤ (c + ε) * √↑t
+'PaperII.Quota.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Digits.least {q : ℚ} {ξ : ℂ} {s t M : ℕ} {y : ℝ} (h : PaperII.Quota.Inputs s t M y) (hq : |q| = ↑s / ↑t)
+  (hξ : ξ ^ 2 = -↑q) :
+  have p := PaperII.Quota.setup s t M y;
+  ∃ k,
+    IsLeast (PaperII.Digits.degrees ξ) k ∧
+      k ≤ 2 * p.f p.N - 1 ∧
+        ∀ (l : List ℤ),
+          LU.Continuant.Nonzero l →
+            PaperII.Digits.Zero ξ l → l.length = k → ∀ x ∈ l, x.natAbs ≤ (2 ^ (k - 1) * max s t ^ (k / 2)) ^ 2 ^ (k - 1)
+'PaperII.Digits.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Digits.coefficient {q : ℚ} {ξ : ℂ} {l : List ℤ} {s t : ℕ} (hs : 0 < s) (ht : 0 < t) (hq : |q| = ↑s / ↑t)
+  (hξ : ξ ^ 2 = -↑q) (h : PaperII.Digits.Minimal ξ l) (x : ℤ) :
+  x ∈ l → x.natAbs ≤ (2 ^ (l.length - 1) * max s t ^ (l.length / 2)) ^ 2 ^ (l.length - 1)
+'PaperII.Digits.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Digits.mandatory_ne {q : ℚ} {l : List ℤ} {P : ℤ → Prop} {n : ℕ} (h : PaperII.Digits.Gap q n)
+  (hz : LU.Continuant.Nonzero l) (he : l.length ≤ n) (hp : ¬∀ x ∈ l, P x) : PaperII.Digits.recur q P l ≠ 0
+'PaperII.Digits.mandatory_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Digits.formula (s t : ℤ) (hs : s ≠ 0) (_ht : t ≠ 0) (P : ℤ → Prop) (l : List ℤ) :
+  ↑(PaperII.Digits.cleared s t P l) = ↑s ^ (l.length / 2) * PaperII.Digits.recur (↑s / ↑t) P l
+'PaperII.Digits.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Digits.remainder {s t : ℤ} {m : ℕ} {l : List ℤ} (hs : s.natAbs ≤ m) (ht : t.natAbs ≤ m)
+  (hn : LU.Continuant.Nonzero l) (r : ℕ) :
+  (PaperII.Digits.err s t r l).natAbs * r ≤ PaperII.Digits.H m l.length * PaperII.Digits.mass l
+'PaperII.Digits.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Digits.ranked_of_clear {l : List ℤ} {s t : ℤ} {m : ℕ} (hs : s.natAbs ≤ m) (ht : t.natAbs ≤ m)
+  (hn : LU.Continuant.Nonzero l) (he : PaperII.Digits.cleared s t PaperII.Digits.anyDigit l = 0)
+  (hz : ∀ r ∈ List.map Int.natAbs l, PaperII.Digits.cleared s t (PaperII.Digits.small r) l ≠ 0) :
+  PaperII.Digits.Ranked (PaperII.Digits.H m l.length) (List.map Int.natAbs l)
+'PaperII.Digits.ranked_of_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Digits.ranked_bound {u : List ℕ} {A : ℕ} (hu : ∀ x ∈ u, 0 < x) (h : PaperII.Digits.Ranked A u) :
+  u.prod ≤ A ^ (2 ^ u.length - 1) ∧ ∀ x ∈ u, x ≤ A ^ 2 ^ (u.length - 1)
+'PaperII.Digits.ranked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.uniform_minima {y : ℝ} (hy : 1 / 2 ≤ y) (hy' : y < 1) :
+  Filter.Tendsto (fun t => PaperII.Quota.lettersRate t y) Filter.atTop (nhds (PaperII.Quota.constant y)) ∧
+    Filter.Tendsto (fun t => PaperII.Quota.runsRate t (PaperII.Quota.moving t)) Filter.atTop (nhds (Real.log 2 / 2)) ∧
+      ∀ᶠ (t : ℕ) in Filter.atTop,
+        ∀ (s : ℕ),
+          0 < s →
+            s.Coprime t →
+              s < 4 * t →
+                ∀ (q : ℚ),
+                  |q| = ↑s / ↑t →
+                    IsLeast (PaperII.Quota.costsOf q List.length) (PaperII.Quota.minimumOf q List.length) ∧
+                      IsLeast (PaperII.Quota.costsOf q PaperII.Runs.σ) (PaperII.Quota.minimumOf q PaperII.Runs.σ) ∧
+                        PaperII.Quota.L ↑(PaperII.Quota.minimumOf q List.length) ≤
+                            PaperII.Quota.lettersRate t y * PaperII.Quota.scaleX s t +
+                              (7610 + 12 * PaperII.Quota.stretch y) * PaperII.Quota.L (2 * ↑t) ∧
+                          PaperII.Quota.L ↑(PaperII.Quota.minimumOf q PaperII.Runs.σ) ≤
+                            PaperII.Quota.runsRate t (PaperII.Quota.moving t) * PaperII.Quota.scaleX s t +
+                              7600 * PaperII.Quota.L (2 * ↑t)
+'PaperII.Quota.uniform_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.measure_min {q : ℚ} {f : LU.Word → ℕ} (hf : ∀ (w : LU.Word), w ≠ [] → 0 < f w) {w : LU.Word}
+  (hw : PaperII.Quota.Relation q w) :
+  IsLeast (PaperII.Quota.costsOf q f) (PaperII.Quota.minimumOf q f) ∧
+    PaperII.Quota.L ↑(PaperII.Quota.minimumOf q f) ≤ PaperII.Quota.L ↑(f w)
+'PaperII.Quota.measure_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.full_grid {p : PaperII.Quota.Data} {i : ℕ} (h : p.Basic) (hf : ¬p.found p.N) (hi : i ≤ p.N) (n : ℕ) :
+  p.k i n ≤ 4 * ↑p.u * (↑n + 4) ∧ p.k i n ≤ (2 * ↑p.u + 1) * ↑n + 11 + PaperII.Quota.L (1 + ↑p.u)
+'PaperII.Quota.Data.full_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.full_branch {p : PaperII.Quota.Data} {i n : ℕ} (h : p.Basic) (hf : ¬p.found p.N) (hi : i < p.N)
+  (hn : n + 2 * p.η ≤ p.budget i) :
+  ∃ n₁ n₂,
+    n₁ + 2 * p.η ≤ p.budget (i + 1) ∧
+      n₂ + 2 * p.η ≤ p.budget (i + 1) ∧
+        have n' := (↑n₁ + ↑n₂) / 2;
+        have k' := (p.k (i + 1) n₁ + p.k (i + 1) n₂) / 2;
+        (i < p.I → p.factor * p.k i n - p.loss i ≤ k' ∧ n' ≤ ↑n + ↑p.η + p.k i n / ↑p.E) ∧
+          (p.I ≤ i → p.α * p.k i n - p.loss i ≤ k' ∧ n' ≤ ↑n + ↑p.η)
+'PaperII.Quota.Data.full_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.family_iff (p : PaperII.Quota.Data) (i n : ℕ) (w : LU.Word) :
+  w ∈ p.family i n ↔ PaperII.Quota.Member p.s p.t p.M (p.d i) (p.f i) n w
+'PaperII.Quota.Data.family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.enlarge {p : PaperII.Quota.Data} {i : ℕ} {x y : ℝ} (h : p.state i x y) :
+  ∃ n, n + 2 * p.η ≤ p.budget i ∧ x = ↑n ∧ y ≤ p.k i n
+'PaperII.Quota.Data.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Quota.Data.Basic.pool {p : PaperII.Quota.Data} (_h : p.Basic) (i n : ℕ) :
+  PaperII.Quota.Pool p.s p.t p.M (p.d i) (p.f i) n (p.family i n)
+'PaperII.Quota.Data.Basic.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Levels.explicit_pairs {s t M m R L k g : ℕ} (ht : 0 < t) (hs : 0 < s) (hst : s < 4 * t) (hM : 0 < M)
+  (hm : 0 < m) (hmt : m ≤ t) (hc : m = 1 ∨ ↑s / ↑t * ↑m ≤ 1) (hR : 0 < R) (hL : R ≤ L) (hg : 2 ^ (2 + g) ≤ m * R ^ 2)
+  (hk : 0 < k) (o : Bool) :
+  ∃ d D,
+    PaperII.Levels.First s t M R L k g d o D ∧
+      ∀ w ∈ D,
+        ∃ ps,
+          List.length ps = k ∧
+            w = PaperII.Blocks.ordered o ps ∧
+              ∀ p ∈ ps,
+                p.1 ≠ 0 ∧
+                  p.2 ≠ 0 ∧
+                    List.length (PaperII.Blocks.ordered o [p]) ≤ (t + 1) * 2 ^ L ∧
+                      PaperII.Cost.cost s t M (PaperII.Blocks.ordered o [p]) ≤ 1
+'PaperII.Levels.explicit_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Levels.pair_bounds {m R L t : ℕ} {p : PaperII.Levels.Pick} (hm : 0 < m) (ht : m ≤ t) (hR : R ≤ L)
+  (h : p ∈ PaperII.Levels.menu m R) :
+  (PaperII.Levels.pair p).1 ≠ 0 ∧
+    (PaperII.Levels.pair p).2 ≠ 0 ∧
+      (PaperII.Levels.pair p).1.natAbs + (PaperII.Levels.pair p).2.natAbs ≤ (t + 1) * 2 ^ L
+'PaperII.Levels.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Levels.cost_word {M : ℕ} (s t : ℕ) (hM : 0 < M) (o : Bool) (ps : PaperII.Blocks.Pairs) :
+  PaperII.Cost.cost s t M (PaperII.Blocks.ordered o ps) ≤ List.length ps
+'PaperII.Levels.cost_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.first_example :
+  PaperII.Packed.report 399999999 100000000 =
+    (27, 29, 710, 14, 800, 1442, 882, 113051, 800000, 23289, 993, 38915, 38007)
+'PaperII.Packed.first_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.second_example :
+  PaperII.Packed.report 997 1000000000 = (30, 10, 1, 15, 4, 223, 137, 17694, 41, 320, 157, 907, 741)
+'PaperII.Packed.second_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.first_word :
+  ∃ w,
+    w ≠ [] ∧
+      LU.Reduced w ∧ LU.eval (399999999 / 100000000) w = 1 ∧ List.length w ≤ 2 ^ 38915 ∧ PaperII.Runs.σ w ≤ 2 ^ 38007
+'PaperII.Packed.first_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.second_word :
+  ∃ w, w ≠ [] ∧ LU.Reduced w ∧ LU.eval (997 / 1000000000) w = 1 ∧ List.length w ≤ 2 ^ 907 ∧ PaperII.Runs.σ w ≤ 2 ^ 741
+'PaperII.Packed.second_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.first_lengths :
+  PaperII.Quota.bits (2 * PaperII.Packed.firstData.d PaperII.Packed.firstData.N) = 38915 ∧
+    PaperII.Quota.bits (2 * PaperII.Packed.firstData.f PaperII.Packed.firstData.N) = 38007
+'PaperII.Packed.first_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.second_lengths :
+  PaperII.Quota.bits (2 * PaperII.Packed.secondData.d PaperII.Packed.secondData.N) = 907 ∧
+    PaperII.Quota.bits (2 * PaperII.Packed.secondData.f PaperII.Packed.secondData.N) = 741
+'PaperII.Packed.second_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.first_setup : PaperII.Quota.setup 399999999 100000000 64 (4 / 7) = PaperII.Packed.firstData
+'PaperII.Packed.first_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.second_setup : PaperII.Quota.setup 997 1000000000 64 (4 / 7) = PaperII.Packed.secondData
+'PaperII.Packed.second_setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.assemble {s t u v b h g R₀ z R I J : ℕ} (hu : PaperII.Quota.bits (t + 1) = u)
+  (hv : PaperII.Quota.bits s = v) (hb : PaperII.Quota.seed s t 64 = b) (hh : PaperII.Quota.height s t = h)
+  (hg : PaperII.Quota.gain u v (PaperII.Quota.tau₀ t) = g) (hl : PaperII.Quota.level s t v b = R₀)
+  (hz : PaperII.Quota.window b u (4 / 7) = z) (hr : PaperII.Quota.radius R₀ z (4 / 7) = R)
+  (hi : PaperII.Quota.rounds (1 + ↑g * (1 / ↑(8 * (2 * R₀ + u)))) (128 * ↑u ^ 2 * (↑h + 1)) = I)
+  (hj : PaperII.Quota.rounds (1 - 2 / ↑z)⁻¹ ((2 * ↑u + 1) / ↑g + 1 / ↑u) = J) :
+  PaperII.Quota.setup s t 64 (4 / 7) =
+    { s := s, t := t, M := 64, u := u, h := h, g := g, R₀ := R₀, z := z, R := R, I := I, J := J }
+'PaperII.Packed.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.seed_first : PaperII.Quota.seed 399999999 100000000 64 = 710
+'PaperII.Packed.seed_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.seed_second : PaperII.Quota.seed 997 1000000000 64 = 1
+'PaperII.Packed.seed_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.gain_first : PaperII.Quota.gain 27 29 (PaperII.Quota.tau₀ 100000000) = 14
+'PaperII.Packed.gain_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.gain_second : PaperII.Quota.gain 30 10 (PaperII.Quota.tau₀ 1000000000) = 15
+'PaperII.Packed.gain_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.level_first : PaperII.Quota.level 399999999 100000000 29 710 = 800
+'PaperII.Packed.level_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.level_second : PaperII.Quota.level 997 1000000000 10 1 = 4
+'PaperII.Packed.level_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.seed_exact {s t M b A B : ℕ} (ht : 0 < t) (hm : 2 ≤ M) (hb : 0 < b) (hd : 0 < B)
+  (h : PaperII.Columns.Dval t M = ↑A / ↑B) (hl : (b - 1) ^ (2 * M) * A < s ^ M * B) (hu : s ^ M * B ≤ b ^ (2 * M) * A) :
+  PaperII.Quota.seed s t M = b
+'PaperII.Packed.seed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.exact_ten {e : ℕ} (he : 0 < e) (h₁ : PaperII.Packed.size 2 e ^ 128 < 2 ^ 768)
+  (h₂ : PaperII.Packed.size 5 e ^ 128 < 2 ^ 768) :
+  PaperII.Columns.Dval (10 ^ e) 64 =
+    ↑(PaperII.Packed.value 768 2 e 128 * PaperII.Packed.value 768 5 e 128) / ↑(10 ^ 128)
+'PaperII.Packed.exact_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.primes_ten {e : ℕ} (he : 0 < e) : (10 ^ e).primeFactors = {2, 5}
+'PaperII.Packed.primes_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.exponents (e : ℕ) : (10 ^ e).factorization 2 = e ∧ (10 ^ e).factorization 5 = e
+'PaperII.Packed.exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.tau_ten {e : ℕ} (he : 0 < e) : PaperII.Quota.tau₀ (10 ^ e) = (e + 1) ^ 2
+'PaperII.Packed.tau_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.exact_bits {n k : ℕ} (hn : 0 < n) (hk : 0 < k) (hl : 2 ^ (k - 1) < n) (hu : n ≤ 2 ^ k) :
+  PaperII.Quota.bits n = k
+'PaperII.Packed.exact_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.exact_rounds {a b x y k : ℕ} {c t : ℝ} (ha : 0 < b) (hb : b < a) (hx : 0 < x) (hy : 0 < y)
+  (hc : c = ↑a / ↑b) (ht : t = ↑x / ↑y) (hk : 0 < k) (hl : a ^ (k - 1) * y < x * b ^ (k - 1))
+  (hu : x * b ^ k ≤ a ^ k * y) : PaperII.Quota.rounds c t = k
+'PaperII.Packed.exact_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.exact_radius {z R₀ R : ℕ} (hk : 0 < R) (hr : R₀ ≤ R) (hl : 4 ^ (R - 1) * 3 ^ z < 7 ^ z)
+  (hu : 7 ^ z ≤ 4 ^ R * 3 ^ z) : PaperII.Quota.radius R₀ z (4 / 7) = R
+'PaperII.Packed.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.exact_height {s t H : ℕ} (ht : 0 < t) (hs : s < 4 * t) (hh : 0 < H)
+  (hl : (H - 1) ^ 2 * (4 * t - s) < 6400 * t) (hu : 6400 * t ≤ H ^ 2 * (4 * t - s)) : PaperII.Quota.height s t = H
+'PaperII.Packed.exact_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.exact_root {s t k : ℕ} (ht : 0 < t) (hk : 0 < k) (hl : (k - 1) ^ 4 * t < s ^ 2)
+  (hu : s ^ 2 ≤ k ^ 4 * t) : ⌈√√(↑s ^ 2 / ↑t)⌉₊ = k
+'PaperII.Packed.exact_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.sample28 :
+  PaperII.Packed.value 768 2 8 128 =
+    119068889837333707013377412483517533590058141798015906060396097246306038994192386211635647628121347742303658178576062932
+'PaperII.Packed.sample28' does not depend on any axioms
+PaperII.Packed.sample58 :
+  PaperII.Packed.value 768 5 8 128 =
+    347111069846313037412684994996451351481171332605401200352836849829052178346153287512062194020707706273565186390371512186852863507026966313580503302813481172608307924393725031568540582194492993025
+'PaperII.Packed.sample58' does not depend on any axioms
+PaperII.Packed.sample29 :
+  PaperII.Packed.value 768 2 9 128 =
+    34523388794561023909472534269438134811451168228334791565389500396056304549895994302372934129997437728421243556002898395553356
+'PaperII.Packed.sample29' does not depend on any axioms
+PaperII.Packed.sample59 :
+  PaperII.Packed.value 768 5 9 128 =
+    164236750998900201546982143807273069668818941130224718471255406931062583124158972444766136027023897269066639915572080962990489630862037546389361958613450758124593563013883591517323135161865682369690625
+'PaperII.Packed.sample59' does not depend on any axioms
+PaperII.Packed.local_eq {p e d M : ℕ} (hp : 0 < p) (ht : PaperII.Packed.size p e ^ (2 * M) < 2 ^ d) :
+  PaperII.Columns.localW p e M = ↑(PaperII.Packed.value d p e (2 * M)) / ↑p ^ (2 * M)
+'PaperII.Packed.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.profile_eq {p : ℕ} (hp : 0 < p) (e n h : ℕ) :
+  ↑((PaperII.Packed.profile p e n).1 h) = ↑p ^ n * PaperII.Paths.W e (1 - (↑p)⁻¹) (↑p)⁻¹ n h
+'PaperII.Packed.profile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.profile_recurrence (p e n h : ℕ) :
+  (PaperII.Packed.profile p e (n + 1)).1 h =
+    ∑ i, PaperII.Packed.weight p h ↑i * (PaperII.Packed.profile p e n).1 (h + e - 2 * ↑i) +
+      if n = 0 then 0 else if e < h then p * (PaperII.Packed.profile p e (n - 1)).1 h else 0
+'PaperII.Packed.profile_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.unreachable (p e n h : ℕ) (hh : e * n < h) : (PaperII.Packed.profile p e n).1 h = 0
+'PaperII.Packed.unreachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.value_profile {d p e n : ℕ} (hp : 0 < p) (ht : PaperII.Packed.size p e ^ n < 2 ^ d) :
+  PaperII.Packed.value d p e n = (PaperII.Packed.profile p e n).1 0
+'PaperII.Packed.value_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.simulate {d p e n : ℕ} (hp : 0 < p) (ht : PaperII.Packed.size p e ^ n < 2 ^ d) :
+  PaperII.Packed.atHeight (2 ^ d) (PaperII.Packed.run d p e n).1 = (PaperII.Packed.profile p e n).1 ∧
+    PaperII.Packed.atHeight (2 ^ d) (PaperII.Packed.run d p e n).2 = (PaperII.Packed.profile p e n).2
+'PaperII.Packed.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.profile_bound {p : ℕ} (hp : 0 < p) (e n : ℕ) :
+  (∀ (i : ℕ), (PaperII.Packed.profile p e n).1 i ≤ PaperII.Packed.size p e ^ n) ∧
+    ∀ (i : ℕ), (PaperII.Packed.profile p e n).2 i ≤ PaperII.Packed.size p e ^ n
+'PaperII.Packed.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.digit_step {a b d p e C : ℕ} (hp : 0 < p) (ha : ∀ (i : ℕ), PaperII.Packed.atHeight (2 ^ d) a i ≤ C)
+  (hb : ∀ (i : ℕ), PaperII.Packed.atHeight (2 ^ d) b i ≤ C) (ht : PaperII.Packed.size p e * C < 2 ^ d) (h : ℕ) :
+  PaperII.Packed.atHeight (2 ^ d) (PaperII.Packed.step d p e a b) h =
+    PaperII.Packed.action p e (PaperII.Packed.atHeight (2 ^ d) a) (PaperII.Packed.atHeight (2 ^ d) b) h
+'PaperII.Packed.digit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.action_le {p e C : ℕ} {X Y : ℕ → ℕ} (hx : ∀ (i : ℕ), X i ≤ C) (hy : ∀ (i : ℕ), Y i ≤ C) (h : ℕ) :
+  PaperII.Packed.action p e X Y h ≤ PaperII.Packed.size p e * C
+'PaperII.Packed.action_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.digit_long {b d p e : ℕ} (ha : ∀ (i : ℕ), p * PaperII.Packed.atHeight (2 ^ d) b i < 2 ^ d) (h : ℕ) :
+  PaperII.Packed.atHeight (2 ^ d) (PaperII.Packed.longTerm d p e b) h =
+    if e < h then p * PaperII.Packed.atHeight (2 ^ d) b h else 0
+'PaperII.Packed.digit_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.digit_term {a d p e r : ℕ} (hp : 0 < p) (hr : r ≤ e)
+  (ha : ∀ (i : ℕ), p * PaperII.Packed.atHeight (2 ^ d) a i < 2 ^ d) (h : ℕ) :
+  PaperII.Packed.atHeight (2 ^ d) (PaperII.Packed.term d p e a r) h =
+    PaperII.Packed.weight p h r * PaperII.Packed.atHeight (2 ^ d) a (h + e - 2 * r)
+'PaperII.Packed.digit_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.correct {B a p : ℕ} (hb : 0 < B) (hp : 0 < p) (ha : ∀ (i : ℕ), p * PaperII.Packed.atHeight B a i < B)
+  (j : ℕ) :
+  PaperII.Packed.atHeight B ((p - 1) * a + a % B) j = PaperII.Packed.weight p j 0 * PaperII.Packed.atHeight B a j
+'PaperII.Packed.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.digit_sum {B : ℕ} {ι : Type} {S : Finset ι} {f : ι → ℕ} (hb : 0 < B)
+  (ha : ∀ (i : ℕ), ∑ j ∈ S, PaperII.Packed.atHeight B (f j) i < B) (h : ℕ) :
+  PaperII.Packed.atHeight B (∑ j ∈ S, f j) h = ∑ j ∈ S, PaperII.Packed.atHeight B (f j) h
+'PaperII.Packed.digit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.digit_add {B a b : ℕ} (hb : 0 < B)
+  (ha : ∀ (i : ℕ), PaperII.Packed.atHeight B a i + PaperII.Packed.atHeight B b i < B) (h : ℕ) :
+  PaperII.Packed.atHeight B (a + b) h = PaperII.Packed.atHeight B a h + PaperII.Packed.atHeight B b h
+'PaperII.Packed.digit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Packed.digit_mul {B a p : ℕ} (hb : 0 < B) (ha : ∀ (i : ℕ), p * PaperII.Packed.atHeight B a i < B) (h : ℕ) :
+  PaperII.Packed.atHeight B (p * a) h = p * PaperII.Packed.atHeight B a h
+'PaperII.Packed.digit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Columns.product_formula {M t : ℕ} (ht : 0 < t) (hM : 2 ≤ M) :
+  PaperII.Columns.Dval t M = ∏ p ∈ t.primeFactors, PaperII.Columns.localW p (t.factorization p) M
+'PaperII.Columns.product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Paths.recurrence (e : ℕ) (f b : ℝ) (n h : ℕ) :
+  PaperII.Paths.W e f b (n + 1) h =
+    ∑ i, PaperII.Paths.step f h i * PaperII.Paths.W e f b n (h + e - 2 * ↑i) +
+      if n = 0 then 0 else if e < h then b * PaperII.Paths.W e f b (n - 1) h else 0
+'PaperII.Paths.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.interval {y : ℝ} (hy : 1 / 2 ≤ y) (hy' : y < 1) :
+  Filter.Tendsto (fun t => PaperII.Choices.lettersRate t y) Filter.atTop (nhds (PaperII.Quota.constant y)) ∧
+    Filter.Tendsto (fun t => PaperII.Choices.runsRate t (PaperII.Quota.moving t)) Filter.atTop (nhds (Real.log 2 / 2)) ∧
+      ∀ᶠ (t : ℕ) in Filter.atTop,
+        PaperII.Choices.shortOrder t ≤ PaperII.Quota.order (PaperII.Quota.U t) ∧
+          ∀ (m : ℕ),
+            PaperII.Choices.shortOrder t ≤ m →
+              m ≤ PaperII.Quota.order (PaperII.Quota.U t) →
+                ∀ (s : ℕ),
+                  0 < s →
+                    s.Coprime t →
+                      s < 4 * t →
+                        PaperII.Quota.L ↑(2 * (PaperII.Choices.plan s t m y).d (PaperII.Choices.plan s t m y).N) ≤
+                            PaperII.Choices.lettersRate t y * PaperII.Quota.scaleX s t +
+                              (7610 + 12 * PaperII.Quota.stretch y) * ↑(PaperII.Quota.U t) ∧
+                          PaperII.Quota.L
+                                ↑(2 *
+                                    (PaperII.Choices.plan s t m (PaperII.Quota.moving t)).f
+                                      (PaperII.Choices.plan s t m (PaperII.Quota.moving t)).N) ≤
+                              PaperII.Choices.runsRate t (PaperII.Quota.moving t) * PaperII.Quota.scaleX s t +
+                                7600 * ↑(PaperII.Quota.U t) ∧
+                            ∀ (q : ℚ),
+                              |q| = ↑s / ↑t →
+                                (∃ w,
+                                    PaperII.Quota.Relation q w ∧
+                                      PaperII.Quota.L ↑(List.length w) ≤
+                                        PaperII.Choices.lettersRate t y * PaperII.Quota.scaleX s t +
+                                          (7610 + 12 * PaperII.Quota.stretch y) * PaperII.Quota.L (2 * ↑t)) ∧
+                                  ∃ w,
+                                    PaperII.Quota.Relation q w ∧
+                                      PaperII.Quota.L ↑(PaperII.Runs.σ w) ≤
+                                        PaperII.Choices.runsRate t (PaperII.Quota.moving t) * PaperII.Quota.scaleX s t +
+                                          7600 * PaperII.Quota.L (2 * ↑t)
+'PaperII.Choices.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.available : ∀ᶠ (t : ℕ) in Filter.atTop, PaperII.Choices.Range t (PaperII.Choices.shortOrder t)
+'PaperII.Choices.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.min_order {t : ℕ} (ht : 2 ≤ t) : 3 ≤ PaperII.Choices.shortOrder t
+'PaperII.Choices.min_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.order_log {t m : ℕ} (ht : 2 ≤ t) (hr : PaperII.Choices.Range t m) :
+  PaperII.Quota.L ↑m ≤ 2 * PaperII.Quota.L (2 * ↑(PaperII.Quota.U t))
+'PaperII.Choices.order_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.square_le {u : ℕ} (hu : 6 < PaperII.Quota.U u) : PaperII.Quota.U u ^ 2 ≤ u
+'PaperII.Choices.square_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.factor_limit : Filter.Tendsto PaperII.Choices.factor Filter.atTop (nhds 1)
+'PaperII.Choices.factor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.overhead_bound {t : ℕ} (ht : 0 < t) :
+  PaperII.Quota.overhead (PaperII.Quota.U t) ≤ PaperII.Choices.factor t ^ (2 * PaperII.Quota.U (PaperII.Quota.U t) ^ 2)
+'PaperII.Choices.overhead_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.product {t m : ℕ} (ht : 2 ≤ t) (hr : PaperII.Choices.Range t m) :
+  PaperII.Quota.Δ t ^ (2 * m) ≤ PaperII.Columns.Dval t m * PaperII.Choices.factor t ^ (2 * m)
+'PaperII.Choices.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.estimate {u p e m : ℕ} (hm : 3 ≤ m) (hx : m ≤ PaperII.Quota.order u) (hp : 2 ≤ p) (he : 0 < e)
+  (hu : e ≤ u) : PaperII.Paths.rate e p ^ (2 * m) ≤ PaperII.Columns.localW p e m * PaperII.Quota.overhead u
+'PaperII.Choices.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.close_seed {t s m : ℕ} (hs : 0 < s) (ht : 2 ≤ t) (hr : PaperII.Choices.Range t m) :
+  ↑(PaperII.Quota.seed s t m) ≤ PaperII.Choices.factor t * PaperII.Quota.scaleX s t + 1
+'PaperII.Choices.close_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.small_ratio {t s m : ℕ} (hs : 0 < s) (ht₀ : 2 ≤ t) (hr : PaperII.Choices.Range t m) :
+  ↑(PaperII.Quota.seed s t m) / (1 + ↑(PaperII.Quota.bits s)) ≤
+    PaperII.Choices.factor t / (1 + PaperII.Quota.L ↑(PaperII.Quota.U t)) * PaperII.Quota.scaleX s t +
+      ↑(PaperII.Quota.U t)
+'PaperII.Choices.small_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.level_upper {t s m : ℕ} (hs : 0 < s) (ht₀ : 2 ≤ t) (hr : PaperII.Choices.Range t m) :
+  ↑(PaperII.Quota.level s t (PaperII.Quota.bits s) (PaperII.Quota.seed s t m)) ≤
+    PaperII.Choices.levelRate t * PaperII.Quota.scaleX s t + 8 * ↑(PaperII.Quota.U t)
+'PaperII.Choices.level_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.window_upper {t s m : ℕ} {y : ℝ} (hs : 0 < s) (ht₀ : 2 ≤ t) (hr : PaperII.Choices.Range t m)
+  (hy : 1 / 2 ≤ y) :
+  ↑(PaperII.Quota.window (PaperII.Quota.seed s t m) (PaperII.Quota.U t) y) ≤
+    PaperII.Choices.factor t / y * PaperII.Quota.scaleX s t + 23 * ↑(PaperII.Quota.U t)
+'PaperII.Choices.window_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.Ready.volume {t s m : ℕ} {y : ℝ} (h : PaperII.Choices.Ready t y) (hm : PaperII.Choices.Range t m)
+  (hs : 0 < s) (hc : s.Coprime t) (hst : s < 4 * t) :
+  PaperII.Quota.L ↑(PaperII.Choices.plan s t m y).V ≤ 14 * ↑(PaperII.Quota.U t)
+'PaperII.Choices.Ready.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.Ready.budget {t s m : ℕ} {y : ℝ} (h : PaperII.Choices.Ready t y) (hm : PaperII.Choices.Range t m)
+  (hs : 0 < s) (hc : s.Coprime t) (hst : s < 4 * t) :
+  have p := PaperII.Choices.plan s t m y;
+  PaperII.Quota.L ↑(2 * p.d p.N) ≤
+      PaperII.Choices.lettersRate t y * PaperII.Quota.scaleX s t +
+        (7610 + 12 * PaperII.Quota.stretch y) * ↑(PaperII.Quota.U t) ∧
+    PaperII.Quota.L ↑(2 * p.f p.N) ≤
+      PaperII.Choices.runsRate t y * PaperII.Quota.scaleX s t + 7600 * ↑(PaperII.Quota.U t)
+'PaperII.Choices.Ready.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.Ready.word {t s m : ℕ} {y : ℝ} (h : PaperII.Choices.Ready t y) (hm : PaperII.Choices.Range t m)
+  (hs : 0 < s) (hc : s.Coprime t) (hst : s < 4 * t) (q : ℚ) (he : |q| = ↑s / ↑t) :
+  ∃ w,
+    PaperII.Quota.Relation q w ∧
+      PaperII.Quota.L ↑(List.length w) ≤
+          PaperII.Choices.lettersRate t y * PaperII.Quota.scaleX s t +
+            (7610 + 12 * PaperII.Quota.stretch y) * PaperII.Quota.L (2 * ↑t) ∧
+        PaperII.Quota.L ↑(PaperII.Runs.σ w) ≤
+          PaperII.Choices.runsRate t y * PaperII.Quota.scaleX s t + 7600 * PaperII.Quota.L (2 * ↑t)
+'PaperII.Choices.Ready.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.letters_limit {y : ℝ} (hy : 1 / 2 ≤ y) :
+  Filter.Tendsto (fun t => PaperII.Choices.lettersRate t y) Filter.atTop (nhds (PaperII.Quota.constant y))
+'PaperII.Choices.letters_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.runs_limit :
+  Filter.Tendsto (fun t => PaperII.Choices.runsRate t (PaperII.Quota.moving t)) Filter.atTop (nhds (Real.log 2 / 2))
+'PaperII.Choices.runs_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.constant_deriv {y : ℝ} (hy : 0 < y) (hu : y < 1) :
+  HasDerivAt PaperII.Quota.constant (PaperII.Choices.signTerm y / (2 * y ^ 2 * Real.log 2)) y
+'PaperII.Choices.constant_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.increasing : StrictMonoOn PaperII.Choices.signTerm (Set.Ioo 0 1)
+'PaperII.Choices.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.sign_rule {y : ℝ} (hy : 0 < y) (hu : y < 1) :
+  (deriv PaperII.Quota.constant y < 0 ↔ PaperII.Choices.signTerm y < 0) ∧
+    (deriv PaperII.Quota.constant y = 0 ↔ PaperII.Choices.signTerm y = 0) ∧
+      (0 < deriv PaperII.Quota.constant y ↔ 0 < PaperII.Choices.signTerm y)
+'PaperII.Choices.sign_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.log_error {x : ℝ} (hx : 1 < x) (n : ℕ) :
+  have v := (x - 1) / (x + 1);
+  0 ≤ Real.log x - 2 * PaperII.Choices.partialSum v n ∧
+    Real.log x - 2 * PaperII.Choices.partialSum v n ≤ 2 * v ^ (2 * n + 1) / ((2 * ↑n + 1) * (1 - v ^ 2))
+'PaperII.Choices.log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.sharp_log {x : ℝ} (hx : 0 ≤ x) (hu : x < 1) (n : ℕ) :
+  0 ≤ Real.log ((1 + x) / (1 - x)) - 2 * PaperII.Choices.partialSum x n ∧
+    Real.log ((1 + x) / (1 - x)) - 2 * PaperII.Choices.partialSum x n ≤
+      2 * x ^ (2 * n + 1) / ((2 * ↑n + 1) * (1 - x ^ 2))
+'PaperII.Choices.sharp_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.log_two_bounds : 69314718 / 100000000 ≤ Real.log 2 ∧ Real.log 2 ≤ 69314719 / 100000000
+'PaperII.Choices.log_two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.log_ratio_bounds :
+  84397007 / 100000000 ≤ Real.log (100 / 43) ∧ Real.log (100 / 43) ≤ 84397008 / 100000000
+'PaperII.Choices.log_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.Choices.decimal : PaperII.Quota.constant (57 / 100) < 1676087 / 1000000
+'PaperII.Choices.decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.fixed_order {m : ℕ} (hm : 2 ≤ m) :
+  Filter.Tendsto (fun p => PaperII.Columns.Dval p m) (Filter.atTop ⊓ Filter.principal {p | Nat.Prime p})
+      (nhds (↑((2 * m).choose m) / (↑m + 1))) ∧
+    Filter.Tendsto (fun p => PaperII.Columns.Dval p m ^ (1 / ↑(2 * m)))
+        (Filter.atTop ⊓ Filter.principal {p | Nat.Prime p}) (nhds (↑(catalan m) ^ (1 / ↑(2 * m)))) ∧
+      ↑(catalan m) ^ (1 / ↑(2 * m)) < 2
+'PaperII.CatalanLimit.fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.arbitrarily_large (N : ℕ) : ∃ p, N ≤ p ∧ Nat.Prime p
+'PaperII.CatalanLimit.arbitrarily_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.at_primes {m : ℕ} (hm : 2 ≤ m) :
+  Filter.Tendsto (fun p => PaperII.Columns.Dval p m) (Filter.atTop ⊓ Filter.principal {p | Nat.Prime p})
+    (nhds (PaperII.CatalanLimit.walks (2 * m) 0))
+'PaperII.CatalanLimit.at_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.sequence (m : ℕ) :
+  Filter.Tendsto (fun p => PaperII.Columns.localW p 1 m) Filter.atTop (nhds (PaperII.CatalanLimit.walks (2 * m) 0))
+'PaperII.CatalanLimit.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.walk_continuous {e : ℕ} (h : ℕ) (w : PaperII.Paths.Walk e) :
+  Continuous fun x => PaperII.Paths.actual (1 - x) x h w
+'PaperII.CatalanLimit.walk_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.continuous (e n h : ℕ) : Continuous fun x => PaperII.Paths.W e (1 - x) x n h
+'PaperII.CatalanLimit.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.ballot (n h k : ℕ) (hn : n = h + 2 * k) :
+  PaperII.CatalanLimit.walks n h = ↑(n.choose (h + k)) - ↑(n.choose (h + k + 1))
+'PaperII.CatalanLimit.ballot' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.above (n h : ℕ) (hh : n < h) : PaperII.CatalanLimit.walks n h = 0
+'PaperII.CatalanLimit.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.closed (m : ℕ) : PaperII.CatalanLimit.walks (2 * m) 0 = ↑((2 * m).choose m) / (↑m + 1)
+'PaperII.CatalanLimit.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.count (m : ℕ) : PaperII.CatalanLimit.walks (2 * m) 0 = ↑(catalan m)
+'PaperII.CatalanLimit.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.power_lt {m : ℕ} (hm : 0 < m) : catalan m < 2 ^ (2 * m)
+'PaperII.CatalanLimit.power_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperII.CatalanLimit.below {m : ℕ} (hm : 0 < m) : ↑(catalan m) ^ (1 / ↑(2 * m)) < 2
+'PaperII.CatalanLimit.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Axiom checks passed for 241 declarations.

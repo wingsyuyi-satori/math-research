@@ -6,6 +6,19 @@
 
 **wingsyuyi-satori** · OpenAI Codex assisted substantially with mathematical derivation, formalization, testing and writing. These are research preprints. Scope and correspondence to the literature remain open to review.
 
+## [Uniform relations for square-zero pairs and length bounds for two parabolics](uniform-relations/)
+
+[![Paper II verification](https://github.com/wingsyuyi-satori/math-research/actions/workflows/paper-ii.yml/badge.svg?branch=main)](https://github.com/wingsyuyi-satori/math-research/actions/workflows/paper-ii.yml)
+
+[Revised Paper II](uniform-relations/paper/02-uniform-relations.pdf) · [Source](uniform-relations/paper/main.tex) · [Root test](uniform-relations/lean/PaperII.lean#L18-L36) · [Theorem index](uniform-relations/THEOREMS.md) · [241-entry audit](uniform-relations/lean/CheckVolumeTwo.lean#L179-L198) · [Reproduction](uniform-relations/README.md)
+
+The root criterion decides when one word works for all square-zero pairs under a polynomial constraint. The revised article also gives finite and asymptotic bounds on relation lengths for individual rational parameters. Its Lean index covers 22 numbered results and two remarks. The original three comparison statements remain available in the collected project.
+
+~~~sh
+cd uniform-relations/lean
+lake exe cache get && lake build && lake env python3 verify.py
+~~~
+
 ## [Arithmeticity of rational two-parabolic groups](rational-arithmeticity/)
 
 [![Paper IV verification](https://github.com/wingsyuyi-satori/math-research/actions/workflows/paper-iv.yml/badge.svg?branch=main)](https://github.com/wingsyuyi-satori/math-research/actions/workflows/paper-iv.yml)
@@ -34,7 +47,7 @@ For the two standard shears this recovers the rational Lyndon–Ullman criterion
 | Paper | Main question | Lean comparison |
 | --- | --- | --- |
 | [I. Freeness](two-parabolic-groups/output/pdf/01-freeness.pdf) | How does a trace progression detect freeness? | [8 declarations](two-parabolic-groups/Palomar/Freeness/) |
-| [II. Uniform relations](two-parabolic-groups/output/pdf/02-uniform-relations.pdf) | When does one word work over every ring under the same polynomial constraint? | [3 declarations](two-parabolic-groups/Palomar/Laws/) |
+| [II. Uniform relations (collected edition)](two-parabolic-groups/output/pdf/02-uniform-relations.pdf) | When does one word work over every ring under the same polynomial constraint? | [3 declarations](two-parabolic-groups/Palomar/Laws/) |
 | [III. Short relations](two-parabolic-groups/output/pdf/03-short-relations.pdf) | Which lengths and subwords are forced by the parameter? | [4 declarations](two-parabolic-groups/Palomar/Relators/) |
 | [IV. Arithmeticity (collected edition)](two-parabolic-groups/output/pdf/04-arithmeticity.pdf) | Which matrix memberships imply a full family of elementary translations? | [11 declarations](two-parabolic-groups/Palomar/Arithmeticity/) |
 

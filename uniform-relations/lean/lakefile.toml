@@ -1,0 +1,24 @@
+name = "LUPlus"
+version = "1.0.0"
+defaultTargets = ["CheckVolumeTwo"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "LyndonUllman"
+globs = ["LyndonUllman.+"]
+
+[[lean_lib]]
+name = "LUPlus"
+globs = ["LUPlus.+"]
+
+[[lean_lib]]
+name = "Palomar"
+globs = ["Palomar.+"]
+
+[[lean_lib]]
+name = "CheckVolumeTwo"
+roots = ["CheckVolumeTwo", "PaperII", "PaperIIAlphabet", "PaperIIAmplify", "PaperIIAsymRates", "PaperIIAverages", "PaperIIBlockBounds", "PaperIIBoxes", "PaperIIBranch", "PaperIIBudgets", "PaperIICRT", "PaperIICapped", "PaperIICatalanLimitBallot", "PaperIICatalanLimitContinuous", "PaperIICatalanLimitFixed", "PaperIICatalanLimitReturn", "PaperIIChoicesBudget", "PaperIIChoicesDerivative", "PaperIIChoicesFactor", "PaperIIChoicesInterval", "PaperIIChoicesLog", "PaperIIChoicesNumber", "PaperIIChoicesOrder", "PaperIIChoicesRates", "PaperIIChoicesSizes", "PaperIIChoicesVolume", "PaperIIClass", "PaperIICollisions", "PaperIIColumns", "PaperIICommon", "PaperIICompletion", "PaperIIComponents", "PaperIIControl", "PaperIICost", "PaperIICostLaw", "PaperIICutoffs", "PaperIICuts", "PaperIICyclic", "PaperIIDegree", "PaperIIDifference", "PaperIIDigitBounds", "PaperIIDilation", "PaperIIDivisor", "PaperIIElliptic", "PaperIIEncode", "PaperIIExactPairs", "PaperIIExplicit", "PaperIIExtensions", "PaperIIExtract", "PaperIIFibres", "PaperIIFinite", "PaperIIFirst", "PaperIIFirstChoice", "PaperIIFull", "PaperIIGlobal", "PaperIIGrid", "PaperIIGridSum", "PaperIIGridTag", "PaperIIGrowth", "PaperIIHeight", "PaperIIHit", "PaperIIIntegralBranch", "PaperIILayers", "PaperIILeafBounds", "PaperIILevelCode", "PaperIILevelSum", "PaperIILevels", "PaperIILocal", "PaperIILocalError", "PaperIILocalScale", "PaperIILogSlow", "PaperIILoss", "PaperIILost", "PaperIIMandatory", "PaperIIMass", "PaperIIMinimumRate", "PaperIINorm", "PaperIIPackedAction", "PaperIIPackedCutoff", "PaperIIPackedData", "PaperIIPackedDigits", "PaperIIPackedExamples", "PaperIIPackedNumbers", "PaperIIPackedOps", "PaperIIPackedSeeds", "PaperIIPackedSetup", "PaperIIPackedSim", "PaperIIPackedTen", "PaperIIPackedTerm", "PaperIIPackedWeight", "PaperIIPair", "PaperIIPaths", "PaperIIPeriod", "PaperIIPool", "PaperIIPrimeLoss", "PaperIIPrimitiveGrid", "PaperIIProfit", "PaperIIProgression", "PaperIIQuotient", "PaperIIRadius", "PaperIIRawGain", "PaperIIRemainder", "PaperIIResidues", "PaperIIReturns", "PaperIIRotation", "PaperIIRounds", "PaperIIRunCost", "PaperIIRuns", "PaperIIScale", "PaperIIScore", "PaperIISecond", "PaperIISecondChoice", "PaperIISeeds", "PaperIISeq", "PaperIISimultaneous", "PaperIISizes", "PaperIISort", "PaperIISpin", "PaperIIStart", "PaperIIStops", "PaperIITail", "PaperIITelescope", "PaperIITrace", "PaperIITrade", "PaperIITuples", "PaperIIUniform", "PaperIIVolume", "PaperIIWeights", "PaperIIWorst", "PaperIIWorstCase", "Statement"]
