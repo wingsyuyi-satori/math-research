@@ -6,6 +6,12 @@
 
 **wingsyuyi-satori** · OpenAI Codex assisted substantially with mathematical derivation, formalization, testing and writing. These are research preprints. Scope and correspondence to the literature remain open to review.
 
+## [A sixfold Kummer estimate for the signed Nagell–Ljunggren equation](signed-nagell-ljunggren/)
+
+[Submitted manuscript](signed-nagell-ljunggren/paper/signed-nagell-ljunggren.pdf) · [Source](signed-nagell-ljunggren/paper/main.tex) · [Proof scope and reproduction](signed-nagell-ljunggren/README.md) · [Lean audit](signed-nagell-ljunggren/lean/Audit.lean)
+
+The preprint gives a conditional classification for both signs of the base. Lean checks the length-five cube case, the bounded fifth-power and large-exponent obstructions, and the classification from the signed classical reduction and explicit size bounds. The [proof scope](signed-nagell-ljunggren/README.md) distinguishes the remaining spectral and arithmetic inputs from the verified implications.
+
 ## [Uniform relations for square-zero pairs and length bounds for two parabolics](uniform-relations/)
 
 [![Paper II verification](https://github.com/wingsyuyi-satori/math-research/actions/workflows/paper-ii.yml/badge.svg?branch=main)](https://github.com/wingsyuyi-satori/math-research/actions/workflows/paper-ii.yml)
@@ -67,7 +73,7 @@ python3 scripts/check_examples.py
 
 [Verification notes](two-parabolic-groups/VERIFICATION.md) cover the 220-declaration axiom audit, replay of the same export by six checkers and separate [Palomar preflight](two-parabolic-groups/Palomar/README.md). The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The four isolated Challenge files contain the 26 question placeholders used for comparison. The proof modules have no such placeholders.
 
-Each topic owns its build files, manuscripts, scripts and research data. The [archive manifest](SHA256SUMS) covers this checkout. Original material throughout this repository is available under [Apache-2.0](LICENSE). See the [arithmeticity provenance](rational-arithmeticity/lean/provenance/README.md) for the adapted Lean sources. Fetched dependencies retain their own licenses.
+Each topic owns its build files, manuscripts, scripts and research data. The [archive manifest](SHA256SUMS) covers this checkout. The [signed Nagell–Ljunggren manuscript](signed-nagell-ljunggren/paper/) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other original material is available under [Apache-2.0](LICENSE). See the [arithmeticity provenance](rational-arithmeticity/lean/provenance/README.md) for the adapted Lean sources. Fetched dependencies retain their own licenses.
 
 ### Maintaining the manifest
 

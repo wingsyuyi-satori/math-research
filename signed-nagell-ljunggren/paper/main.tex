@@ -1,0 +1,631 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{162F45}
+\definecolor{sea}{HTML}{00655F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={A sixfold Kummer estimate for the signed Nagell--Ljunggren equation},
+pdfauthor={Ziheng Wang (submitting contributor)}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}The signed Nagell--Ljunggren equation}
+\fancyhead[R]{\sffamily\small\color{sea}Number theory}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Ziheng Wang \enspace / \enspace 16 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{hyp}[theorem]{Hypothesis}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\vv}{\mathrm v}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\slabel}[1]{\textsf{\small\bfseries\color{sea}#1}}
+\newcommand{\ph}{\varphi}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent\slabel{NUMBER THEORY \hfill PREPRINT \enspace / \enspace 16 DECEMBER 2026}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}A sixfold Kummer estimate for the\\[3pt]
+signed Nagell--Ljunggren equation\par}
+\medskip
+\noindent{\large\sffamily Ziheng Wang}\quad{\small\color{sea}Submitting contributor}
+\par\smallskip
+\noindent{\small\href{https://orcid.org/0009-0002-4179-4161}{ORCID 0009-0002-4179-4161}\hfill
+No human authorship claimed. See the disclosure at the end.}
+\bigskip
+
+\noindent\textbf{Abstract.}
+Under the spectral height and local estimates of OpenAI specified in Hypothesis~\ref{input}, we classify the solutions of $(x^n-1)/(x-1)=y^q$ in integers $|x|,|y|>1$, $n>2$ and $q\ge 2$. In addition to the three positive-base identities, the only negative-base identity is $((-19)^3-1)/(-20)=7^3$. We apply the height comparison to the six roots of $U^6=x^n$. For $|x|\ge 10^4$, $n\ge 7$ and $\gcd(n,6)=1$, the geometric sum has a prime divisor of multiplicity one or two. At length five a different frequency profile gives explicit bounds for exponents at least five. Two finite congruence arguments and a cyclotomic norm argument complete the reduction of Bennett and Levin. The proof does not require the $abc$ conjecture. The public Lean formalization of Beal's conjecture does not cover all the inputs used here.
+\par\medskip
+\noindent{\small\textit{2020 Mathematics Subject Classification.} 11D61, 11D41, 11R18.}
+
+\section{Statement and relation to earlier work}
+Write $R_n(x)=1+x+\cdots+x^{n-1}$. Call a positive integer $k$-full if
+every prime dividing it occurs to exponent at least $k$.
+Our results use the spectral input stated in Hypothesis~\ref{input}.
+
+\begin{theorem}\label{main}
+Assume Hypothesis~\ref{input}. For $x,y\in\Z$, $|x|,|y|>1$ and integers
+$n>2$, $q\ge2$, the solutions of $R_n(x)=y^q$ are given by
+\[
+ (x,y,n,q)=(3,\pm11,5,2),\quad(7,\pm20,4,2),\quad
+ (18,7,3,3),\quad(-19,7,3,3).
+\]
+\end{theorem}
+
+The positive-base classification appears in \cite[Corollary 8.2]{B}.
+The classical estimates for positive $x$ need care when the sign changes.
+For example, the main equation in \cite{BHM} requires $x>1$.
+We use the following reduction for both signs from
+Bennett and Levin \cite[Proposition 1]{BL}. Outside the four known
+identities, $q$ is odd, the least prime divisor of $n$ is at least five
+and $|x|\ge10^4$. In particular $n$ is odd and $y>0$.
+Only these three restrictions from that proposition enter the argument.
+
+\begin{theorem}\label{strength}
+Assume Hypothesis~\ref{input} and put $u=|x|\ge10^4$.
+\begin{enumerate}
+\item If $n\ge7$ and $(n,6)=1$, then $R_n(x)$ is not $3$-full.
+\item If $R_5(x)$ is $5$-full, then $\log u<92.206$. If it is $7$-full,
+then $\log u<13.872$.
+\end{enumerate}
+\end{theorem}
+
+For positive bases Laishram and Shorey \cite[Theorem 2]{LS} obtained
+the classification under Baker's explicit $abc$ conjecture.
+Our multiplicity bound allows mixed exponents. Under a dihedral
+height hypothesis, Pineda Montoya \cite[Theorem 1.1]{PM} treats
+homogeneous values at every length $n\ge12$. Taking the pair
+$(|x|,\operatorname{sgn}x)$ gives the overlapping odd lengths here.
+Theorem~\ref{strength} also treats $n=7,11$ for large signed bases.
+The bounds at length five concern fullness, which does not require
+a common exponent. For work on powers at prime lengths see
+Chen and Mih\u{a}ilescu \cite{CM} and the sign restriction discussed
+in \cite[Remark 12.6]{SY}. Mih\u{a}ilescu \cite{M} has announced a
+result on homogeneous cyclotomic powers for distinct odd primes.
+Our argument does not use this claim. We make no priority claim
+for the classification.
+
+\section{A comparison on six roots}
+Put $T=x^n$, $L=\log u$ and take all six roots $U$ of $U^6=T$.
+Let $\zeta$ be a primitive cube root of unity, $\rho=\zeta-\zeta^2$
+and
+\[
+ P_U=[1-U:\zeta-\zeta^2U].
+\]
+Use a common finite Galois field $E/\Q$ containing all these data.
+At a finite place $v\mid p$ write $\vv(p)=1$ and
+$n_v=[E_v:\Q_p]/[E:\Q]$. A bar denotes the mean over the six roots
+at a fixed place. In particular, we average over a set of six even
+when the polynomial is reducible.
+
+We use the metric of \cite[Section 3]{B}. Its squared archimedean norm
+on a row $(a,b)$ is $(2/\sqrt3)(|a|^2+|b|^2+\Re(a\bar b))$,
+and the finite norms are maximum norms. The rational flags $P_\omega$
+for $\omega^6=1$ have heights
+\[
+ S_0=\tfrac12\log 2-\tfrac14\log 3,\qquad
+ S_1=\tfrac12\log 2+\tfrac14\log 3
+\]
+for $\omega^3=1$ and $\omega^3=-1$, respectively. We call them short
+and long. These formulas follow by substituting the primitive integral
+rows $(0,1),(1,-1),(1,0)$ and $(2,-1),(1,1),(1,-2)$.
+Every $P_U$ is nonrational. Otherwise the inverse linear fractional
+map gives $U\in\Q(\zeta)$ and complex conjugation of the row gives
+$U=1/\overline U$, whereas $|U|=u^{n/6}>1$.
+
+For a step function $a(z)$ of orders one and two on intervals in
+$[1,5)$, zero elsewhere, write
+\[
+ R=\int a(z)\frac{\dd z}{z^2},\qquad
+ W=\frac1R\int_{a(z)=2}\frac{\dd z}{z^2}.
+\]
+For each place and each mark one may use one flag and one weight
+$w\ge0$, constant across the intervals. In a unimodular integral
+basis starting with the flag write $P_U=[\alpha+s\beta]$, with
+$\vv(s)\ge c\ge0$, $\vv(\partial s)\ge d$ and $d\le c$.
+Here $\partial$ is the first-order coefficient of
+\cite[Section 4, First-order coefficients]{B}, with the normalization
+of that paper. For flag height $S$ put
+\begin{align}
+ I_1(t)&=\min(t/2,c-t/2),&
+ I_2(t)&=\min(t,d,2c-t),& I_0(t)&=0,\notag\\
+ g_v&=\frac1R\left(\int I_{a(z)}(wz)\frac{\dd z}{z^2}-Sw\right).
+ \label{gain}
+\end{align}
+At zero weight any integral coordinate chart suffices. Set
+$\delta_v=\min(\vv(1-U),\vv(\zeta-\zeta^2U))$.
+This is zero away from three and equals $\min(\vv(1-U),1/2)$ at three.
+
+\begin{hyp}[Spectral and local input]\label{input}
+We assume the unrestricted-weight theorem of \cite[Theorem 3.3]{H}
+and its isolated-layer bounds and separation rule, together with the
+first-order coefficient rules, the zero-weight bounds for profile $X$
+and the cube-root estimate near a sign in \cite[Sections 4--6]{B}.
+We use the zero-weight bounds only in the form \eqref{paired} below.
+These are results of the cited preprints. The public Lean development
+for Beal's conjecture \cite{guide} does not cover this full input.
+In particular, we need unrestricted weights for nonrational marks
+and a profile of mixed orders one and two.
+\end{hyp}
+
+\begin{lemma}\label{comp}
+Under Hypothesis~\ref{input}, for weights of finite support,
+\begin{equation}\label{master}
+ \sum_p\log p\sum_{v\mid p} n_v\av{g_v+\delta_v}
+ \le \frac n6 L+\frac12\log(1+u^{-n/3})+\frac14\log3+\Phi(a).
+\end{equation}
+Here $g_v$ may also be replaced by the improved zero-weight bounds
+below. The constant $\Phi(a)$ is evaluated in Section~\ref{constants}.
+\end{lemma}
+\begin{proof}
+The two coefficient rows of the map in $U$ are orthogonal of length
+$3^{1/4}$. Thus the archimedean term of the height at every embedding
+is the sum of the first three terms on the right. The finite terms
+subtract $\delta_v\log p$ with local weights $n_v$.
+Apply the cited unrestricted-weight theorem to each constant mark
+separately. The flag charge is $S w$ since $S>0$. The isolated tests
+give \eqref{gain} by the separation rule, with a single flag charge.
+Bound all reflection signs by $+1$ and move the scalar contacts to
+the right as in \cite[Section 4]{B}. Dividing by $R$ and averaging
+gives \eqref{master}. We never require stability of a joint family of
+different marks.
+\end{proof}
+
+
+\section{Two profiles and their constants}\label{constants}
+We use the order functions
+\begin{align*}
+ X&=2\,\mathbf1_{[1,4)},\\
+ P&=\mathbf1_{[1,9/5)}+2\,\mathbf1_{[9/5,21/5)}
+                    +\mathbf1_{[21/5,22/5)} .
+\end{align*}
+The first is the profile $X$ of \cite{B}, now used on the sixth-root
+map. The second retains a one-layer interval at each end. The first
+of these intervals makes it profitable to measure simple factors of
+$x-1$ at length five.
+
+Here are full formulas for checking the constants. Use reciprocal
+intervals $[l_i,h_i]$ in $1/z$ with orders $b_i$, indexed from left to
+right. Write $F(t)=t\log t$, $F(0)=0$, and
+$\Gamma=\gamma+\log(2\pi)$ with $\gamma$ Euler's constant. The
+same-sign, reflection and scalar terms of \cite[Section 2]{H} give
+\begin{align*}
+ C={}&\tfrac12\sum_i b_i^2
+ [F(h_i)-F(l_i)-F(h_i-l_i)-(h_i-l_i)\Gamma]\\
+ &-\tfrac12\sum_{i<j} b_i b_j
+ [F(h_j-l_i)-F(l_j-l_i)-F(h_j-h_i)+F(l_j-h_i)],\\
+ D_+={}&\tfrac14\sum_{i,j} b_i b_j
+ [F(h_i+h_j)-F(h_i+l_j)-F(l_i+h_j)+F(l_i+l_j)],\\
+ C^0={}&\sum_{(r,p)=(2,2),(3,3),(4,2)}\log p
+       \sum_{i,j} b_i b_j \big|[l_i,h_i]\cap[l_j/r,h_j/r]\big|,\\
+ \Phi={}&(C+D_++C^0)/(2R).
+\end{align*}
+Indeed a pair of slots of ratio $r=p^k>1$ contributes its overlap
+in the reciprocal of the higher frequency. Only the three indicated
+ratios have positive overlap. The interval terms follow by integrating
+$F''(t)=1/t$, with continuity at zero. Using $\Gamma>2.41509272$
+as verified in \cite[Section 4]{B} gives
+\[
+\begin{array}{c|cc|rrr|r}
+ &R&W&C\ \text{(upper)}&D_+\ \text{(upper)}&C^0\ \text{(upper)}&\Phi\ \text{(upper)}\\ \midrule
+ X&3/2&1/2&-2.49796879&.48186190&1.05935128&-.31891\\
+ P&1511/1386&440/1511&-1.52860402&.29324232&.67824629&-.25551
+\end{array}
+\]
+In particular $\Phi(P)+\tfrac14\log3<.0192$.
+
+\paragraph{Local rates.}
+For $c>0$ a lower bound $d/c\ge1-1/k$ permits the use of the
+following table. The weights are $w_j=c\,t_j$ for a flag of type
+$j$. The two gain columns give lower bounds divided by $c$, followed
+by a lower bound for their mean.
+\[
+\begin{array}{cc|cc|rr|r}
+ a&k&t_0&t_1&g_0/c&g_1/c&\mathrm{mean}\\ \midrule
+ X&3&136/300&104/300&.273002&.127381&.20018\\
+ P&1&.570&0&.105684&0&.0528\\
+ P&2&.395&.300&.225745&.059049&.1420\\
+ P&5&.395&.300&.295152&.121749&.2084\\
+ P&7&.395&.300&.302472&.127308&.2148
+\end{array}
+\]
+For verification put $c=1$, $d=1-1/k$ by homogeneity and monotonicity.
+For $w>0$ split the order-one intervals at $1/w$ and the order-two
+intervals at $d/w,(2-d)/w$, discarding cuts outside the interval.
+A piece $Az+B$ on $[s,t]$ contributes
+$A\log(t/s)+B(1/s-1/t)$ before the charge and division by $R$.
+For $w=0$, $d\ge0$ gives zero. All bounds in the tables can be
+checked with rational operations. Reduce each logarithm by powers
+of two to $\log t$ with $1\le t\le2$. For $z=(t-1)/(t+1)$ use
+\[
+ 0\le\log t-2\sum_{i=0}^{15}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2z^{33}}{33(1-z^2)}.
+\]
+The bounds for $\Phi$ and the means use the unrounded expressions.
+
+\paragraph{Zero weight.}
+If $\vv(\partial s)\ge-\ell$ with $\ell\ge0$, formula \eqref{gain}
+gives $g_v\ge-W\ell$. On profile $X$ we also use the following
+two estimates from the zero-weight lemma of \cite[Section 5]{B},
+which depend only on the frequency profile and the chart bound:
+\begin{equation}\label{paired}
+ g_v\ \ge\
+ \begin{cases}
+ \min(0,1/3-\ell/2),&p=2,\\
+ -5\ell/18+\min(0,(1-2\ell)/9),&p=3.
+ \end{cases}
+\end{equation}
+For profile $P$ no improvement over $-W\ell$ is used.
+
+\section{The local estimates}
+In this section $(n,6)=1$ and $n\ge5$. Put $B=|x^n-1|$,
+$D=|x-1|$, $N=B/D=R_n(x)$. For $p=2,3$ one has $p\nmid N$,
+as is seen at $x\equiv 0,1,-1\pmod p$. We treat two cases.
+\begin{itemize}
+\item With $X$ take $n\ge7$ and $N$ $3$-full. Set $g=.20018$ and $r=0$.
+\item With $P$ take $n=5$ and $N$ $k$-full, $k=5$ or $7$. Set
+$g=.2084$ or $.2148$, respectively, and $r=.0528$.
+\end{itemize}
+For each rational prime put
+\[
+ A_p=g\,\vv_p(N)+r\,\vv_p(D)-W(1-n/6)_+\,\vv_p(u),
+ \qquad b_+=\max(0,b).
+\]
+
+\begin{lemma}\label{loc}
+At every $v\mid p$ there are choices with
+$\av{g_v+\delta_v}\ge A_p-E_p$, where $E_p=0$ for $p>3$ and
+\[
+\begin{array}{c|cc}
+ &E_2&E_3\\ \midrule
+ X&1/6&5/36\\
+ P&W+r&W/2
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+We recall the first-order rules used below. For a polynomial relation
+over $\Z_p$ among integral arguments its formally differentiated
+relation holds modulo integral error. In a tame field of ramification
+index $e$, integral $s$ has
+$\vv(\partial s)\ge\max(\vv(s)-1,-1+1/e)$.
+In particular $\vv(\partial\zeta)\ge-1/2$ at three and the coefficient
+is integral elsewhere. These are the first-order rules of
+Hypothesis~\ref{input}. In any integral flag chart the coordinate
+valuation is the contact with the primitive flag, given by the
+valuation of the two-row determinant after both rows are made
+primitive. For the displayed linear map that determinant before
+normalization is $\rho$ times $U-\omega$ up to sign.
+
+\paragraph{Primes above three in size.}
+Suppose $p>3$. The extension generated locally by $\zeta$ and $U$
+is tame, since the sixth roots of unity are unramified and adjoining
+a sixth root thereafter has degree dividing six.
+If $m=\vv_p(B)>0$, then each $U$ reduces to a unique sixth root
+$\omega$ of unity. Factoring $U^6-1$ gives $\vv(U-\omega)=m$.
+The six roots use the six flags once each. We may take $c=m,d=m-1$.
+When $p\mid N$ use the row for $k=3,5$ or $7$ as appropriate,
+giving at least $gm\ge A_p$. When $p\nmid N$ use the row for $k=1$
+on $P$ and zero weight on $X$. This argument does not require
+$(N,D)=1$.
+
+If $p\nmid B$ and $p\nmid u$, all roots are unramified and the
+zero-weight test gives zero. For $p\mid u$ put
+$b=n\vv_p(u)/6$. The chart
+\begin{equation}\label{chart}
+ s=\zeta^2+\rho/(1-U)
+\end{equation}
+is integral and has first-order valuation at least $\min(0,b-1)$
+by the quotient rule and tameness. Since $(1-b)_+\le
+(1-n/6)_+\vv_p(u)$ this suffices.
+
+\paragraph{At two.}
+For $p\mid u$ and $p=2,3$ we have
+$\vv(\partial U)\ge b-2$. Indeed the logarithmic product rule
+for compatible roots gives $6\partial\log U=\partial\log T$,
+and the rational $T$ has $\vv(\partial\log T)\ge-1$.
+Changes of root systems add integral terms to logarithmic
+coefficients. For $p\nmid u$ one has $\vv(\partial U)\ge-1$
+by differentiating $U^6=T$ with unit $U$.
+
+At two the chart \eqref{chart} for even $u$ therefore allows
+$\ell=(2-b)_+$. For $X$ this is at most $5/6$. For $P$ it is at most
+$1+\vv_2(u)/6$, so the stated loss suffices.
+For odd $u$ write $m=\vv_2(B)=\vv_2(D)\ge1$. A unit coordinate
+of the primitive row gives a chart with $\ell=1$, proving the
+$X$ bound by \eqref{paired} and settling $m=1$ on $P$.
+When $m\ge2$, $\sqrt T$ lies in an unramified extension of $\Q_2$:
+the equation $z^2+z=(T-1)/4$ has separable reduction. Adjoining
+the cube roots then remains unramified. This settles $m=2$ by
+zero weight. For $m\ge3$ each cube $U^3$ is at distance of valuation
+$m-1$ from a unique sign, by factoring $T-1$. The corresponding
+six contacts with the flags are $c=m-1$ with $d=c-1$. The row
+$P,k=2$ gives at least $.142(m-1)\ge rm$.
+
+\paragraph{At three when $3\mid u$.}
+Write $s=\zeta^2+s'$ in \eqref{chart}.
+Since $s'(1-U)=\rho$ and $\vv(s')=1/2$, differentiation gives
+$\ell=\max(1/2,3/2-b)$. This equals $1/2$ for $X$ and is at most
+$1/2+\vv_3(u)/6$ for $P$. Equations \eqref{gain} and
+\eqref{paired} now give the claims.
+
+\paragraph{At three when $3\nmid u$.}
+Set $m=\vv_3(B)=\vv_3(D)$. Whenever $1-U$ is a unit the preceding
+calculation with $\vv(\partial U)\ge-1$ gives $\ell=1/2$.
+This treats $m=0$. If $m=1$, the two square roots $U^3$ reduce
+to opposite signs, each differing from its sign to order one.
+For the three roots above the negative sign, $1-U$ is a unit.
+Above the positive sign $\vv(1-U)=1/3$, by expanding $U^3-1$.
+Thus $\delta_v=1/3$ there and $\vv(s')=1/6$.
+Differentiating $s'(1-U)=\rho$ now gives
+$\vv(\partial s')\ge\min(-1/2,1/6-1)-1/3=-7/6$.
+For $X$ both branches have $g_v+\delta_v\ge-5/36$ by
+\eqref{paired}. For $P$ the loss against $rm$ is at most
+$r+5W/6-1/6<W/2$.
+
+For $m\ge2$ apply the cube-root lemma of \cite[Section 6]{B}
+to the square roots of $T$ near the two signs. With $j=0,1$
+for the positive and negative branches it supplies
+\[
+ c=m-3/2+j,\qquad d=c-1,\qquad\delta_v=(1-j)/2.
+\]
+Here the square roots are unramified at three, and $\zeta$ lies
+in a tame quadratic extension. Equivalently, for a cube near a sign
+substitution of $(1+\rho z)^3$ reduces the divided equation to
+$z^3-z$ modulo the maximal ideal. The closest sixth root has
+distance of valuation $m-1$ before the row and flag normalizations.
+For $m=2$ zero weight gives mean at least $(1/2-W/2)/2$, enough
+for either profile. For $m\ge3$ zero weight already gives $1/4$,
+sufficient on $X$ and for $m=3$ on $P$. For $m\ge4$ both contacts
+are at least $m/2$ and at least two, so the row $P,k=2$ gives
+at least $.142m/2>rm$ after averaging. This proves the lemma.
+\end{proof}
+
+
+\section{Height bounds}
+\begin{proof}[Proof of Theorem~\ref{strength}]
+Sum Lemma~\ref{loc} with logarithmic weights and apply
+Lemma~\ref{comp}. Since $B=ND$, this gives
+\[
+ g\log B-(g-r)\log D-W(1-n/6)_+L
+ \le \frac n6 L+\frac12\log(1+u^{-n/3})+\frac14\log3+
+ \Phi+E_2\log2+E_3\log3 .
+\]
+Use $\log B\ge nL-1/(u^n-1)$ and $\log D\le L+1/u$.
+As $u\ge10^4$, the sum of the archimedean remainder and the two
+errors is less than $.0001$. Thus
+\begin{equation}\label{final}
+ \big[(n-1)g+r-n/6-W(1-n/6)_+\big]L
+ <\tfrac14\log3+\Phi+E_2\log2+E_3\log3+.0001 .
+\end{equation}
+For $X$ the left coefficient is at least
+$6(.20018)-7/6>.0344$, and the right side is less than $.225$.
+This is impossible since $L>9.21$.
+For $P$ we use $W<.2912$. The right side is less than
+\[
+ .0192+.344\log2+.1456\log3+.0001<.418.
+\]
+The coefficients on the left are greater than $17/3750$ and
+$113/3750$ for $k=5$ and $7$, respectively. Division proves both
+claims. In particular we may use $u<2^{140}$ and $u<2^{21}$,
+respectively.
+\end{proof}
+
+\section{Length five}
+We write $f(X)=X^4+X^3+X^2+X+1$. The next arguments are elementary
+or cyclotomic and do not use the spectral hypothesis.
+The cyclotomic and congruence arguments are related to
+\cite[Sections 5--6]{BHM}. For $n=5$, $q=3$, see also
+Son \cite[Theorem 3]{S44} in the range $|x|>1$ considered here.
+Son \cite[Corollary 1]{S104} gives further signed exclusions modulo
+nine. The two ATLAS cube results \cite{AT} cover positive bases with
+$5\mid n$ and integer bases in four residue classes, respectively. We include the norm argument for the range needed below.
+
+\subsection{An obstruction for large exponents}
+There is no integer $x$ with $f(x)=y^q<2^{84}$, $y\ge2$, $q\ge7$.
+For clarity, here is a complete finite certificate. Start with the
+pairs $7\le q<84$, $2\le y<4096$ for which $y^q<2^{84}$.
+The two strict cutoffs follow from $2^{84}$ and $4096^7=2^{84}$.
+For each modulus $m$ in the table retain a pair only if $y^q\bmod m$
+belongs to $\{f(t)\bmod m:0\le t<m\}$. The counts are cumulative.
+\[
+\begin{array}{c|r|rrrrrrrrr}
+ m &\text{start}&150&161&41&209&211&31&241&61&197\\ \midrule
+ \# &7350&830&372&182&99&49&24&10&4&0
+\end{array}
+\]
+This is an image test in residue rings, and works for both signs of
+$x$. For $u<2^{21}$ we have $f(x)<(u+1)^4\le2^{84}$.
+
+\subsection{Cyclotomic preliminaries}
+Let $\xi$ be a primitive fifth root of unity, $K=\Q(\xi)$ and
+$\OO=\Z[\xi]$. We give details of the unit calculation so that the
+rational residue tests below can be reproduced independently.
+The discriminant of $K$ is $125$, and the Minkowski bound
+$(4/\pi)^2(4!/4^4)\sqrt{125}<2$ gives class number one.
+These uses of the ring of integers and discriminant are the standard
+prime cyclotomic formulas, see \cite{W}. Choose
+$\xi=\exp(2\pi i/5)$ and put $\ph=1+\xi+\xi^{-1}=(1+\sqrt5)/2$.
+Every unit is of the form $\pm\xi^i\ph^j$.
+Indeed the quotient of a unit by its conjugate is a root of unity
+by Kronecker's theorem. The roots of unity of $K$ are $\pm\xi^i$,
+and the quotient reduces to $1$ modulo $1-\xi$, hence is a power
+of $\xi$. Multiplying the unit by a power of $\xi$ makes it real.
+The real units are $\pm\ph^j$: rescale a positive real unit into
+$[1,\ph)$ and use its integral trace $t+1/t$ or $t-1/t$ to obtain
+$t=1$.
+
+Suppose $f(x)=y^q$ with $q=3$ or $5$. Then $x\not\equiv1\pmod5$,
+since $f(1+5t)\equiv5\pmod{25}$. Differences of distinct fifth
+roots have norm $5$. The four ideals $(x-\xi^i)$, $1\le i\le4$,
+are therefore pairwise coprime. Their product is $(y)^q$, so
+\begin{equation}\label{cyc}
+ x-\xi=\eta\alpha^q,\qquad
+ \alpha\in\OO,\quad \eta\in\OO^\times,\quad
+ \mathrm N_{K/\Q}(\alpha)=y .
+\end{equation}
+
+\subsection{Cubes}
+Assume $q=3$ and $u\ge10^4$. Absorb a power of $\xi$ into $\alpha$
+to make $\eta$ real, using $(3,5)=1$. Subtract complex conjugates
+in \eqref{cyc}. The element $\alpha-\bar\alpha$ divides
+$\xi-\xi^{-1}$ up to a unit and is itself divisible by $1-\xi$.
+It is nonzero, so it has norm exactly five.
+For $j=1,2$ let $\alpha_j$ be the image of $\alpha$ under
+$\xi\mapsto\xi^j$, and put $d_j=|\alpha_j-\bar\alpha_j|/|\alpha_j|$.
+Then
+\[
+ d_1^2d_2^2=5/y,\qquad
+ d_j|3-d_j^2|=\frac{|\xi^j-\xi^{-j}|}{|x-\xi^j|}
+ \le \frac{2}{u-1}.
+\]
+The identity follows by dividing the difference of the two cubes by
+$|\alpha_j|^3$. If both $d_j>1$, then $y<5$, contrary to
+$y^3\ge(u-1)^4$. Otherwise some $d_j\le1/(u-1)$ and the other is
+at most two. This would give $5(u-1)^2\le4y\le4(u+1)^{4/3}$,
+impossible for $u\ge10^4$.
+
+\subsection{Fifth powers}
+Let $q=5$ and $10^4\le |x|<2^{140}$. Absorb the sign and fifth
+powers of units in \eqref{cyc} so that $\eta=\xi^i\ph^j$, $0\le i,j<5$.
+Modulo $5$ every fifth power in $\OO$ is a scalar, by Frobenius
+and $\xi^5=1$. Since $x-\xi$ is a unit modulo $5$ this scalar
+is nonzero. The solutions of
+\[
+ b-Z=cZ^i(-Z^2-Z^3)^j\quad\text{in }\mathbb F_5[Z]/(f(Z)),
+ \quad b,i,j\in\{0,\ldots,4\},\quad c\in\{1,\ldots,4\}
+\]
+are $(b,i,j,c)=(0,1,0,4),(4,3,1,1)$.
+For a check, reduce powers first modulo $Z^5=1$, then subtract the
+coefficient of $Z^4$ from each of the four lower coefficients.
+These $500$ comparisons use $\ph=-\xi^2-\xi^3$.
+Since $\xi^3\ph=-1-\xi$, in the first case with $a=0$ and the
+second with $a=-1$ we obtain
+\begin{equation}\label{five}
+ x-\xi=(a-\xi)\beta^5,\qquad\beta\in\OO.
+\end{equation}
+
+For a prime $\ell$ in the indicated row below let
+$T_\ell=\{z^5\bmod\ell:0\le z<\ell\}$ and
+$Z_\ell=\{z:0\le z<\ell,\ f(z)\equiv0\pmod\ell\}$.
+Applying every evaluation map $\OO\to\mathbb F_\ell$ to \eqref{five}
+forces $x\bmod\ell$ into
+\[
+ \bigcap_{z\in Z_\ell}\big(z+(a-z)T_\ell\big).
+\]
+For every listed prime this intersection consists of $a\bmod\ell$
+alone.
+\[
+\begin{array}{r|l}
+ a&\ell\\ \midrule
+ 0&11,31,41,61,71,101,151,181,191,241,251,271,281,401,421,431,661,751,811\\
+ -1&11,31,41,61,71,101,131,151,191,241,251,271,311,401,431,491,601,701,761
+\end{array}
+\]
+Here is a second description of the verification, using only integer
+arithmetic. Each row contains distinct primes congruent to $1$ modulo
+five, as checked by trial division. For each entry count the integers
+$0\le h<\ell$ different from $a\bmod\ell$ for which all four roots
+$z$ satisfy
+\[
+ h=z\quad\text{or}\quad
+ (h-z)^{(\ell-1)/5}\equiv (a-z)^{(\ell-1)/5}\pmod\ell .
+\]
+The count is zero in each case. The two descriptions agree by cyclicity
+of $\mathbb F_\ell^\times$ and $f(a)=1$.
+The row products are respectively
+\[
+\begin{gathered}
+ 4307934057030442693205932120032193566693641,\\
+ 3205015461923794158816734585812219045691531.
+\end{gathered}
+\]
+Each exceeds $2^{141}$ and divides $x-a$. This contradicts
+$0<|x-a|\le |x|+1<2^{141}$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Substitution verifies the four identities. In any other solution the
+reduction of \cite[Proposition 1]{BL} applies. Since $q$ is odd and
+at least three, $R_n(x)$ is $3$-full. Theorem~\ref{strength} forces
+$n=5$. For $q=3$ the norm argument applies. For $q=5$ and $q\ge7$
+the second part of Theorem~\ref{strength} gives exactly the bounds
+needed in the two finite arguments. These cases exhaust odd $q$.
+\end{proof}
+
+\section*{Disclosure and verification}
+The submitting contributor selected the research direction and requested the preparation of this preprint. OpenAI Codex developed the argument, searched the literature, wrote the manuscript and ran the numerical and congruence checks. No claim of full human verification or end-to-end formal verification is made. Local Lean 4 checks cover two results at length five.
+For $f(x)=x^4+x^3+x^2+x+1$, the declaration
+\texttt{SignedNL.no\_fifth} excludes $f(x)=y^5$ for
+$1<|x|<2^{140}$ and $y\in\mathbb N$.
+The declaration \texttt{SignedNL.no\_large\_exp} excludes
+$f(x)=y^q$ for integer $x$, $y\ge2$, $q\ge7$ and $y^q<2^{84}$.
+These checks do not establish the height bounds or the full classification.
+We cite Bennett and Levin \cite[Proposition 1]{BL} for the signed
+reduction. The spectral and local results in Hypothesis~\ref{input}
+are taken from \cite{H,B}. The public Lean proof of Beal's conjecture
+\cite{guide} uses a different argument and does not establish all
+the inputs to this paper.
+
+\begin{thebibliography}{99}\small
+\bibitem{BL} M.~A. Bennett and A. Levin.
+\href{https://arxiv.org/abs/1312.4037}{The Nagell--Ljunggren equation via Runge's method}.
+\textit{Monatsh. Math.} \textbf{177} (2015), 15--31.
+\bibitem{BHM} Y. Bugeaud, G. Hanrot and M. Mignotte.
+\href{https://doi.org/10.1112/plms/84.1.59}{Sur l'\'equation diophantienne
+$(x^n-1)/(x-1)=y^q$, III}.
+\textit{Proc. London Math. Soc.} (3) \textbf{84} (2002), 59--78.
+\bibitem{M} P. Mih\u{a}ilescu.
+\href{https://arxiv.org/abs/2509.18275}{The strong Fermat--Catalan equation}.
+Preprint, 2025.
+\bibitem{H} OpenAI.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex}{Absolute spectral height inequalities on the projective line}.
+Preprint, 14 December 2026, Theorem 3.3 and Section 2.
+\bibitem{B} OpenAI.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex}{Beal's conjecture and primes of order three}.
+Preprint, 14 December 2026, Sections 3--6 and 8.
+\bibitem{guide} OpenAI.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md}{Lean formalization guide for family 385}.
+The three OpenAI references are pinned to revision \texttt{d8a83e95f278}.
+\bibitem{PM} S. Pineda Montoya.
+\href{https://hexagonmath.org/2612.02704v1}{Small multiplicities in homogeneous cyclotomic values}.
+Hexagon 2612.02704v1, 2026.
+\bibitem{W} L.~C. Washington.
+\textit{Introduction to Cyclotomic Fields}. Second edition, Graduate
+Texts in Mathematics 83, Springer, 1997.
+\bibitem{LS} S. Laishram and T.~N. Shorey.
+\href{https://doi.org/10.4064/aa155-4-6}{Baker's explicit
+$abc$-conjecture and applications}.
+\textit{Acta Arith.} \textbf{155} (2012), 419--429.
+\bibitem{CM} H. Chen and P. Mih\u{a}ilescu.
+\href{https://doi.org/10.1007/s11401-026-0018-7}{New conditions on
+the Nagell--Ljunggren equation $(x^p-1)/(x-1)=y^q$}.
+\textit{Chinese Ann. Math. Ser. B} \textbf{47} (2026), 389--412.
+\bibitem{SY} W. Shi and Y. Yang.
+\href{https://arxiv.org/abs/2612.00065v1}{Finite simple $C_{pp}$-groups
+for arbitrary primes}. Preprint, 2026.
+\bibitem{S44} T.~D. Son.
+\href{https://math.colgate.edu/~integers/aa44/aa44.pdf}{On the
+Nagell--Ljunggren equation $(x^5-1)/(x-1)=y^3$}.
+\textit{Integers} \textbf{26} (2026), A44.
+\bibitem{S104} T.~D. Son.
+\href{https://math.colgate.edu/~integers/aa104/aa104.pdf}{A note on
+the Nagell--Ljunggren equation $(x^n-1)/(x-1)=y^3$}.
+\textit{Integers} \textbf{26} (2026), A104.
+\bibitem{AT} Meta, ATLAS.
+\href{https://github.com/facebookresearch/atlas-lean/blob/8db14a162f3f21dbbf817d8d02b2f6ac8fde2d2e/MathlibExt/NumberTheory/NagellLjunggrenFiveCube.lean\#L702-L715}{Cubes when $5\mid n$}
+and \href{https://github.com/facebookresearch/atlas-lean/blob/8db14a162f3f21dbbf817d8d02b2f6ac8fde2d2e/MathlibExt/NumberTheory/NagellLjunggrenCubeNoSolution.lean\#L502-L523}{cubes in four residue classes}.
+Lean sources, revision \texttt{8db14a162f3f}.
+\end{thebibliography}
+\end{document}
