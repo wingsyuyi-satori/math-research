@@ -1,6 +1,6 @@
 # A sixfold Kummer estimate for the signed Nagell–Ljunggren equation
 
-[Submitted PDF](paper/signed-nagell-ljunggren.pdf) · [LaTeX source](paper/main.tex) · [Original upload](paper/Signed-Nagell-Ljunggren-Ziheng-Wang.zip) · [Lean statements](lean/SignedNL/Statement.lean) · [Axiom audit](lean/Audit.lean)
+[Repository PDF](paper/signed-nagell-ljunggren.pdf) · [LaTeX source](paper/main.tex) · [Lean statements](lean/SignedNL/Statement.lean) · [Axiom audit](lean/Audit.lean)
 
 The preprint studies $1+x+\cdots+x^{n-1}=y^q$ for integers $|x|,|y|>1$, $n>2$ and $q\ge 2$. Its classification **assumes Hypothesis 2.1**. It also uses [Bennett and Levin, Proposition 1](https://arxiv.org/pdf/1312.4037#page=2) for the signed reduction. The companion Lean project is a partial formalization.
 
@@ -42,8 +42,8 @@ python3 certificates/sieves.py
 
 The first script bounds logarithms by rational intervals and checks the profile calculations, using the cited lower bound on $\gamma+\log(2\pi)$. The second checks the successive sieve counts, the unit calculation modulo five and both prime products. Neither script is an input to Lean.
 
-## Submission record
+## Repository edition
 
-The upload of 16 December 2026 contains one file, `main.tex`. Its SHA-256 digest is `6a466d2272d60256377d55109c45d8bad92d06961da455eccc9ad2ced606c5cf`. The original ZIP has SHA-256 digest `f0dcb952133dd190bb290a8ee424af8e771c5c6af1266799c91670265a252788`. Two pdfLaTeX passes reproduce the manuscript from the source. The submitted text is preserved separately from later advances in the code.
+The repository edition uses the contributor name **wingsyuyi-satori** and links to these proofs. Its mathematical text is identical to the submission of 16 December 2026. Run pdfLaTeX twice on [main.tex](paper/main.tex) to reproduce the paper.
 
-Ziheng Wang is the submitting contributor. The manuscript records the role of OpenAI Codex and makes no claim of human authorship. The manuscript and upload are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The accompanying code uses the repository’s [Apache-2.0 license](../LICENSE).
+The manuscript records the role of OpenAI Codex and makes no claim of human authorship. It is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The accompanying code uses the repository’s [Apache-2.0 license](../LICENSE).

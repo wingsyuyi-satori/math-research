@@ -8,7 +8,7 @@
 
 ## [A sixfold Kummer estimate for the signed Nagell–Ljunggren equation](signed-nagell-ljunggren/)
 
-[Submitted manuscript](signed-nagell-ljunggren/paper/signed-nagell-ljunggren.pdf) · [Source](signed-nagell-ljunggren/paper/main.tex) · [Proof scope and reproduction](signed-nagell-ljunggren/README.md) · [Lean audit](signed-nagell-ljunggren/lean/Audit.lean)
+[Repository manuscript](signed-nagell-ljunggren/paper/signed-nagell-ljunggren.pdf) · [Source](signed-nagell-ljunggren/paper/main.tex) · [Proof scope and reproduction](signed-nagell-ljunggren/README.md) · [Lean audit](signed-nagell-ljunggren/lean/Audit.lean)
 
 The preprint gives a conditional classification for both signs of the base. Lean checks the length-five cube case, the bounded fifth-power and large-exponent obstructions, and the classification from the signed classical reduction and explicit size bounds. The [proof scope](signed-nagell-ljunggren/README.md) distinguishes the remaining spectral and arithmetic inputs from the verified implications.
 
