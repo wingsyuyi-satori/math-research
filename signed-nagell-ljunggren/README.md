@@ -17,8 +17,14 @@ Write $f(x)=x^4+x^3+x^2+x+1$. All the following declarations belong to the `Sign
 | [length_five](lean/SignedNL/Reduction.lean) | Combines all odd exponents at length five given the two discrete bounds on $\lvert x\rvert$. |
 | [known_solves](lean/SignedNL/Statement.lean) | Checks every listed identity, including both signs of the square roots. |
 | [classification_of_size](lean/SignedNL/Reduction.lean) | Proves the signed classification assuming `BennettLevin` and `SizeBounds`. |
+| [gamma_pi](lean/SignedNL/Gamma.lean) | Proves $\gamma+\log(2\pi)\ge 2.41509272$ from a harmonic approximation and rational logarithm bounds. |
+| [Profile.cost_le](lean/SignedNL/FeeTable.lean) | Bounds all three cost terms for both profiles using the reciprocal intervals and the explicit logarithm certificates. |
+| [Row.table](lean/SignedNL/Table.lean) | Checks all five paired rates by integrating the piecewise linear tests. |
+| [local_estimate](lean/SignedNL/Local.lean) | Prices each prime using the list of candidate local tests, with no coprimality assumption on $N,D$. |
+| [height_of_comparison](lean/SignedNL/Comparison.lean) | Proves Theorem 1.2, including the bounds $92.206$ and $13.872$, from the six-root comparison. |
+| [classification_of_comparison](lean/SignedNL/Comparison.lean) | Proves the classification from the comparison and Bennett–Levin. |
 
-**Boundary of the formalization.** [SizeBounds](lean/SignedNL/Statement.lean) contains three arithmetic consequences of Theorem 1.2. Its proof from Hypothesis 2.1 remains open in this snapshot. [The public OpenAI proof of Beal’s conjecture](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md) has a different scope. In particular, the [Lean spectral interface](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean) uses a stability condition and one band. The paper invokes unrestricted weights and a profile with orders one and two. The classical reduction and the discrete bounds occur as explicit hypotheses in the printed types.
+**Boundary of the formalization.** [SixRootComparison](lean/SignedNL/Comparison.lean) bounds the score of any collection of [local tests](lean/SignedNL/LocalTests.lean). It contains no fullness condition or numerical cutoff on the solutions. Its derivation from Hypothesis 2.1 still requires the geometric and first-order arguments in Sections 2 and 4. The estimates and all subsequent arithmetic, including [SizeBounds](lean/SignedNL/Statement.lean), have been checked from this explicit intermediate premise. [The public OpenAI proof of Beal’s conjecture](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md) has a different scope. In particular, the [Lean spectral interface](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean) uses a stability condition and one band. The paper invokes unrestricted weights and a profile with orders one and two. Both hypotheses of the current classification theorem are printed by the audit.
 
 ## Reproduce the checks
 

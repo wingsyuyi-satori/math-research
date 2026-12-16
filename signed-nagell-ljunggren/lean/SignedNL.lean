@@ -1,1 +1,1 @@
-import SignedNL.Reduction
+import SignedNL.Comparison
