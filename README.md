@@ -10,7 +10,7 @@
 
 [Repository manuscript](signed-nagell-ljunggren/paper/signed-nagell-ljunggren.pdf) · [Source](signed-nagell-ljunggren/paper/main.tex) · [Proof scope and reproduction](signed-nagell-ljunggren/README.md) · [Lean audit](signed-nagell-ljunggren/lean/Audit.lean)
 
-The preprint gives a conditional classification for both signs of the base. Lean checks the passage from a six-root comparison to the multiplicity bounds, the signed length-five arguments, and the classification given the comparison and Bennett–Levin. The [proof scope](signed-nagell-ljunggren/README.md) documents which inputs remain open.
+The preprint gives a conditional classification for both signs of the base. Lean checks the multiplicity theorem under the spectral and local input, and the classification with the additional signed reduction of Bennett and Levin. The [proof map](signed-nagell-ljunggren/VERIFICATION.md) details the two explicit hypotheses and the verified steps.
 
 ## [Uniform relations for square-zero pairs and length bounds for two parabolics](uniform-relations/)
 

@@ -1,8 +1,8 @@
 # A sixfold Kummer estimate for the signed Nagell–Ljunggren equation
 
-[Repository PDF](paper/signed-nagell-ljunggren.pdf) · [LaTeX source](paper/main.tex) · [Lean statements](lean/SignedNL/Statement.lean) · [Axiom audit](lean/Audit.lean)
+[Repository PDF](paper/signed-nagell-ljunggren.pdf) · [LaTeX source](paper/main.tex) · [Lean endpoints](lean/SignedNL/Main.lean) · [Proof map](VERIFICATION.md) · [Axiom audit](lean/Audit.lean)
 
-The preprint studies $1+x+\cdots+x^{n-1}=y^q$ for integers $|x|,|y|>1$, $n>2$ and $q\ge 2$. Its classification **assumes Hypothesis 2.1**. It also uses [Bennett and Levin, Proposition 1](https://arxiv.org/pdf/1312.4037#page=2) for the signed reduction. The companion Lean project is a partial formalization.
+The preprint studies $1+x+\cdots+x^{n-1}=y^q$ for integers $|x|,|y|>1$, $n>2$ and $q\ge 2$. Its classification **assumes Hypothesis 2.1**. It also uses [Bennett and Levin, Proposition 1](https://arxiv.org/pdf/1312.4037#page=2) for the signed reduction. Lean now checks the conditional derivation of **both Theorem 1.1 and Theorem 1.2**. The manuscript’s verification paragraph records the earlier checks available at submission.
 
 ## What Lean checks
 
@@ -20,11 +20,19 @@ Write $f(x)=x^4+x^3+x^2+x+1$. All the following declarations belong to the `Sign
 | [gamma_pi](lean/SignedNL/Gamma.lean) | Proves $\gamma+\log(2\pi)\ge 2.41509272$ from a harmonic approximation and rational logarithm bounds. |
 | [Profile.cost_le](lean/SignedNL/FeeTable.lean) | Bounds all three cost terms for both profiles using the reciprocal intervals and the explicit logarithm certificates. |
 | [Row.table](lean/SignedNL/Table.lean) | Checks all five paired rates by integrating the piecewise linear tests. |
-| [local_estimate](lean/SignedNL/Local.lean) | Prices each prime using the list of candidate local tests, with no coprimality assumption on $N,D$. |
+| [local_estimate](lean/SignedNL/Local.lean) | Bounds the contribution at each prime using the local tests, with no coprimality assumption on $N,D$. |
 | [height_of_comparison](lean/SignedNL/Comparison.lean) | Proves Theorem 1.2, including the bounds $92.206$ and $13.872$, from the six-root comparison. |
 | [classification_of_comparison](lean/SignedNL/Comparison.lean) | Proves the classification from the comparison and Bennett–Levin. |
+| [mark_bounds](lean/SignedNL/Arch.lean) | Verifies nonrationality and the archimedean height at every embedding. |
+| [master](lean/SignedNL/Fibre.lean) | Checks the comparison averaged over all six roots, including reducible fibres. |
+| [Jets.realize](lean/SignedNL/Realize.lean) | Constructs the local choices for all ten cases from the first-order rules. |
+| [constant_of_hypothesis](lean/SignedNL/Spectral.lean) | Combines the unrestricted inequality with separated layer bounds, the flag charge, scalar contacts and the finite part of the height. |
+| [theorem_1_2](lean/SignedNL/Main.lean) | Derives the full multiplicity and logarithmic bounds from `Hypothesis21`. |
+| [signed_nagell_ljunggren](lean/SignedNL/Main.lean) | Proves the explicit equivalence with the four listed families from `Hypothesis21` and `BennettLevin`. |
 
-**Boundary of the formalization.** [SixRootComparison](lean/SignedNL/Comparison.lean) bounds the score of any collection of [local tests](lean/SignedNL/LocalTests.lean). It contains no fullness condition or numerical cutoff on the solutions. Its derivation from Hypothesis 2.1 still requires the geometric and first-order arguments in Sections 2 and 4. The estimates and all subsequent arithmetic, including [SizeBounds](lean/SignedNL/Statement.lean), have been checked from this explicit intermediate premise. [The public OpenAI proof of Beal’s conjecture](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md) has a different scope. In particular, the [Lean spectral interface](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean) uses a stability condition and one band. The paper invokes unrestricted weights and a profile with orders one and two. Both hypotheses of the current classification theorem are printed by the audit.
+**External inputs.** [Hypothesis21](lean/SignedNL/Spectral.lean) states the constant-mark specialization of the cited spectral and local results used here. [BennettLevin](lean/SignedNL/Statement.lean) states the three restrictions used from the signed classical reduction. The six-root comparison and the size bounds are derived inside Lean. [The proof map](VERIFICATION.md) explains the specialization and how it relates to the paper. The two external inputs are assumed. Their derivation from literature or from upstream Lean theorems remains outside this project.
+
+[The public OpenAI proof of Beal’s conjecture](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md) has a different scope. In particular, the [Lean spectral interface](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Spectral.lean) uses a stability condition and one band. The paper invokes unrestricted weights and a profile with orders one and two. Both hypotheses of the current classification theorem are printed by the audit.
 
 ## Reproduce the checks
 
@@ -37,6 +45,12 @@ lake build
 lake env lean -DautoImplicit=false Audit.lean
 ```
 
+For an automated check of the audit output and a kernel replay of the project, run the following in `lean/` after building. Python 3.11 or later suffices.
+
+```sh
+lake env python3 verify.py --replay
+```
+
 The audit prints the types and transitive axioms of the public results. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Check the hypotheses as well as the axioms. The finite certificates use kernel evaluation. The proofs use Mathlib’s principal ideal theorem for the fifth cyclotomic field and an explicit descent for real units.
 
 Run the independent arithmetic checks from the topic directory with Python 3.11 or later. They use only the standard library.
@@ -46,7 +60,7 @@ python3 certificates/profiles.py
 python3 certificates/sieves.py
 ```
 
-The first script bounds logarithms by rational intervals and checks the profile calculations, using the cited lower bound on $\gamma+\log(2\pi)$. The second checks the successive sieve counts, the unit calculation modulo five and both prime products. Neither script is an input to Lean.
+The first script bounds logarithms by rational intervals and checks the profile calculations. Its input bound on $\gamma+\log(2\pi)$ also has a separate Lean proof. The second checks the successive sieve counts, the unit calculation modulo five and both prime products. Neither script is an input to Lean.
 
 ## Repository edition
 
