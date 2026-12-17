@@ -6,6 +6,14 @@
 
 **wingsyuyi-satori** · OpenAI Codex assisted substantially with mathematical derivation, formalization, testing and writing. These are research preprints. Scope and correspondence to the literature remain open to review.
 
+## [The shuffle equation on primitive Pythagorean triples](miyazaki-shuffle/)
+
+[Lean classification](miyazaki-shuffle/lean/Result.lean) with the Beal theorem and an explicit spectral hypothesis, `SingleSlot`.
+
+## [Bounded continued fractions for powers of seven](zaremba-seven/)
+
+[Multiplicity bounds](zaremba-seven/lean/Seven/Counts.lean), a prescribed-lift obstruction and independently checkable witnesses.
+
 ## [A sixfold Kummer estimate for the signed Nagell–Ljunggren equation](signed-nagell-ljunggren/)
 
 [Repository manuscript](signed-nagell-ljunggren/paper/signed-nagell-ljunggren.pdf) · [Source](signed-nagell-ljunggren/paper/main.tex) · [Proof scope and reproduction](signed-nagell-ljunggren/README.md) · [Lean audit](signed-nagell-ljunggren/lean/Audit.lean)

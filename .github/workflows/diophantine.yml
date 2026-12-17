@@ -1,0 +1,44 @@
+name: Diophantine Lean checks
+on:
+  push:
+    paths: ['miyazaki-shuffle/**', 'zaremba-seven/**', '.github/workflows/diophantine.yml']
+  pull_request:
+    paths: ['miyazaki-shuffle/**', 'zaremba-seven/**', '.github/workflows/diophantine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [miyazaki-shuffle, zaremba-seven]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}/lean
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Elan from a verified release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - name: Verify witnesses and audit Seven
+        if: matrix.project == 'zaremba-seven'
+        run: |
+          python3 -B ../verify.py
+          lake build
+          lake env lean Audit.lean
+      - name: Verify Shuffle through Slots (without the external Beal build)
+        if: matrix.project == 'miyazaki-shuffle'
+        run: lake env python3 replay.py
